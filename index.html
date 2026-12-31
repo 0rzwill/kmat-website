@@ -150,6 +150,13 @@
   .honor-list li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--text-2)}
   .honor-list li:before{content:"✓";flex:0 0 20px;height:20px;background:var(--teal);color:#fff;border-radius:50%;text-align:center;line-height:20px;font-size:12px;font-weight:700;margin-top:2px}
   .honor-note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .cert-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .cert-card .cert-img{background:#fff;aspect-ratio:3/4;padding:10px;display:flex;align-items:center;justify-content:center}
+  .cert-card .cert-img img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:4px}
+  .cert-cap{padding:12px 14px}
+  .cert-cap h5{font-size:13px;font-weight:600;color:var(--text)}
+  .cert-cap p{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5}
 
   .service{background:linear-gradient(135deg,var(--deep) 0%,var(--navy) 100%);color:#F4F1E8}
   .service h2{color:#fff}
@@ -202,6 +209,7 @@
     .line-grid,.sol-grid,.adv-grid,.ai-grid{grid-template-columns:1fr 1fr}
     .app-grid,.prod-grid,.facility-grid,.c-grid,.about-grid{grid-template-columns:1fr}
     .detail-grid{grid-template-columns:1fr 1fr}
+    .cert-grid{grid-template-columns:repeat(2,1fr)}
     .std-table{display:block;overflow-x:auto}
     .std-table .t-img{width:96px}
     .std-table .t-img img{width:96px;height:70px}
@@ -209,7 +217,7 @@
     .service-grid{grid-template-columns:1fr}
   }
   @media(max-width:640px){
-    .line-grid,.sol-grid,.adv-grid,.detail-grid,.ai-grid{grid-template-columns:1fr}
+    .line-grid,.sol-grid,.adv-grid,.detail-grid,.ai-grid,.cert-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -219,8 +227,8 @@
 <div class="topbar">
   <div class="topbar-in">
     <div class="contacts">
+      <a href="https://wa.me/8618875018254"><span class="en">WhatsApp / WeChat +86 188 7501 8254</span><span class="zh">微信 / WhatsApp +86 188 7501 8254</span><span class="ko">WhatsApp / WeChat +86 188 7501 8254</span><span class="th">WhatsApp / WeChat +86 188 7501 8254</span></a>
       <a href="tel:+660644832026"><span class="en">+66 064 483 2026</span><span class="zh">+66 064 483 2026（泰国）</span><span class="ko">+66 064 483 2026 (태국)</span><span class="th">+66 064 483 2026 (ไทย)</span></a>
-      <a href="https://wa.me/8618875018254"><span class="en">WhatsApp +86 188 7501 8254</span><span class="zh">WhatsApp +86 188 7501 8254</span><span class="ko">WhatsApp +86 188 7501 8254</span><span class="th">WhatsApp +86 188 7501 8254</span></a>
       <a href="mailto:Davwill@foxmail.com"><span class="en">Davwill@foxmail.com</span><span class="zh">Davwill@foxmail.com</span><span class="ko">Davwill@foxmail.com</span><span class="th">Davwill@foxmail.com</span></a>
     </div>
     <div class="lang">
@@ -278,7 +286,7 @@
           <div><b>In-house</b><span><span class="en">R&D and manufacturing</span><span class="zh">自主研发制造</span><span class="ko">자체 R&D·제조</span><span class="th">วิจัยและผลิตเอง</span></span></div>
         </div>
       </div>
-      <div class="hero-img"><img src="assets/kmf-hero.png" alt="KMAT AI visual sorter"></div>
+      <div class="hero-img"><img src="assets/korea/kma_machine_front.jpg" alt="KMAT complete vision sorting line, feeder and main sorter"></div>
     </div>
   </div>
 </section>
@@ -639,9 +647,18 @@
       <li><span class="en">ISO 9001 Quality Management System</span><span class="zh">ISO 9001 质量管理体系认证</span><span class="ko">ISO 9001 품질경영시스템 인증</span><span class="th">ใบรับรองระบบบริหารคุณภาพ ISO 9001</span></li>
       <li><span class="en">CE Conformity Declaration</span><span class="zh">CE 符合性声明</span><span class="ko">CE 적합성 선언</span><span class="th">ใบรับรองความสอดคล้อง CE</span></li>
       <li><span class="en">National High-Tech Enterprise</span><span class="zh">国家高新技术企业</span><span class="ko">국가급 하이테크기업</span><span class="th">วิสาหกิจเทคโนโลยีชั้นสูงระดับชาติ</span></li>
-      <li><span class="en">Utility-model patents: sorting mechanism, conveyor, detection assembly, feeding device</span><span class="zh">实用新型专利：分选机构、输送机构、检测总成、上料装置</span><span class="ko">실용신안 특허: 선별기구·컨베이어·검출 어셈블리·투입장치</span><span class="th">สิทธิบัตรรุ่นประโยชน์: กลไกคัดแยก สายพาน ชุดตรวจสอบ ถาดป้อนวัสดุ</span></li>
+      <li><span class="en">Utility-model patents: sorting mechanism, conveyor, detection assembly</span><span class="zh">实用新型专利：分选机构、输送机构、检测总成</span><span class="ko">실용신안 특허: 선별기구·컨베이어·검출 어셈블리</span><span class="th">สิทธิบัตรรุ่นประโยชน์: กลไกคัดแยก สายพาน ชุดตรวจสอบ</span></li>
       <li><span class="en">Software Copyright: AI Auto-Training System V1.0</span><span class="zh">软件著作权：AI 自动训练系统 V1.0</span><span class="ko">소프트웨어 저작권: AI 자동 학습 시스템 V1.0</span><span class="th">ลิขสิทธิ์ซอฟต์แวร์: ระบบฝึกโมเดลอัตโนมัติ V1.0</span></li>
     </ul>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_ce.jpg" alt="CE Declaration of Conformity"></div><div class="cert-cap"><h5>CE Declaration of Conformity</h5><p><span class="en">Machinery Directive</span><span class="zh">机械指令符合性声明</span><span class="ko">기계 지침 적합성 선언</span><span class="th">ประกาศความสอดคล้องตามคำสั่งเครื่องจักร</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_iso9001.jpg" alt="ISO 9001 Quality Management Certificate"></div><div class="cert-cap"><h5>ISO 9001 Quality Management</h5><p><span class="en">Quality Management System</span><span class="zh">质量管理体系认证</span><span class="ko">품질경영시스템 인증</span><span class="th">ใบรับรองระบบบริหารคุณภาพ</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_hightech.jpg" alt="National High-Tech Enterprise Certificate"></div><div class="cert-cap"><h5>National High-Tech Enterprise</h5><p><span class="en">High-tech Enterprise Certificate</span><span class="zh">国家高新技术企业证书</span><span class="ko">국가급 하이테크기업 인증</span><span class="th">ใบรับรองวิสาหกิจเทคโนโลยีชั้นสูง</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img src="assets/certs/patent_1.jpg" alt="Utility model patent: sorting mechanism"></div><div class="cert-cap"><h5>Utility Model · Sorting Mechanism</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 分选机构</span><span class="ko">실용신안 · 선별기구</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · กลไกคัดแยก</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img src="assets/certs/patent_2.jpg" alt="Utility model patent: conveyor"></div><div class="cert-cap"><h5>Utility Model · Conveyor</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 输送机构</span><span class="ko">실용신안 · 컨베이어</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · สายพาน</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img src="assets/certs/patent_3.jpg" alt="Utility model patent: detection assembly"></div><div class="cert-cap"><h5>Utility Model · Detection Assembly</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 检测总成</span><span class="ko">실용신안 · 검출 어셈블리</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · ชุดตรวจสอบ</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img src="assets/certs/software_copyright.jpg" alt="Software copyright certificate, AI auto-training system"></div><div class="cert-cap"><h5>Software Copyright</h5><p><span class="en">AI Auto-Training System</span><span class="zh">软件著作权 · AI 自动训练系统</span><span class="ko">소프트웨어 저작권 · AI 자동 학습 시스템</span><span class="th">ลิขสิทธิ์ซอฟต์แวร์ · ระบบฝึกโมเดลอัตโนมัติ</span></p></div></div>
+    </div>
     <p class="honor-note"><span class="en">Certificates and patents are issued to Langfang Qianmu Technology Co., Ltd.; KMAT is the export brand.</span><span class="zh">证书与专利由廊坊千目科技有限公司持有；KMAT 为出口品牌。</span><span class="ko">인증·특허는 Langfang Qianmu Technology Co., Ltd. 명의로 발급되었으며 KMAT는 수출 브랜드입니다.</span><span class="th">ใบรับรองและสิทธิบัตรออกในนาม Langfang Qianmu Technology Co., Ltd.; KMAT เป็นแบรนด์ส่งออก</span></p>
   </div>
 </section>
