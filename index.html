@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KMAT · AI Visual Sorting Specialist</title>
+<meta name="description" content="KMAT manufactures AI optical sorters and graders for food and industry — dehydrated vegetables, nuts, herbs, produce, meat, seafood, pickled foods, candies, pet food and nori.">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+:root{
+  --ink:#0C1E26; --ink-2:#122E38; --paper:#F6F7F5; --white:#FFFFFF;
+  --teal:#0E7077; --teal-d:#0A555B; --blue:#2B7FBF; --blue-l:#E8F2F9;
+  --line:#E3E7E4; --muted:#5E6B73; --gold:#C9A44C;
+  --serif:"Noto Serif SC",Georgia,serif;
+  --sans:"Noto Sans SC","Noto Sans KR","Noto Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --maxw:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+body[data-lang="en"] .zh,body[data-lang="en"] .ko,body[data-lang="en"] .th{display:none!important}
+body[data-lang="zh"] .en,body[data-lang="zh"] .ko,body[data-lang="zh"] .th{display:none!important}
+body[data-lang="ko"] .en,body[data-lang="ko"] .zh,body[data-lang="ko"] .th{display:none!important}
+body[data-lang="th"] .en,body[data-lang="th"] .zh,body[data-lang="th"] .ko{display:none!important}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+section{padding:92px 0}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.25;color:var(--ink)}
+h3{font-size:18px;color:var(--ink)}
+.lead{font-size:16.5px;color:var(--muted);max-width:64ch}
+
+/* ===== top bar ===== */
+.topbar{background:var(--ink);color:rgba(255,255,255,.72);font-size:12.5px}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;padding:7px 28px;max-width:var(--maxw);margin:0 auto;gap:16px}
+.topbar .contacts{display:flex;gap:18px;flex-wrap:wrap}
+.topbar a:hover{color:#fff}
+.lang{display:flex;gap:2px}
+.lang button{background:transparent;border:0;color:rgba(255,255,255,.72);font:inherit;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:32px;min-width:44px}
+.lang button.on{background:var(--teal);color:#fff}
+
+/* ===== nav ===== */
+header.nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{height:36px;width:auto}
+.brand .bt{display:flex;flex-direction:column;line-height:1.2}
+.brand .bt b{font-size:13px;letter-spacing:.14em}
+.brand .bt span{font-size:10.5px;color:var(--muted);letter-spacing:.05em}
+nav.links{margin-left:auto;display:flex;gap:24px;align-items:center}
+nav.links a{font-size:14px;font-weight:500;color:var(--ink-2);padding:10px 4px;border-bottom:2px solid transparent;min-height:44px;display:inline-flex;align-items:center}
+nav.links a:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.nav-cta{background:var(--teal);color:#fff!important;padding:10px 20px!important;border-radius:12px}
+.nav-cta:hover{background:var(--teal-d)}
+@media(max-width:960px){nav.links a:not(.nav-cta){display:none}}
+
+/* ===== hero ===== */
+.hero{background:linear-gradient(135deg,#0C1E26 0%,#12323B 55%,#0E4A52 100%);color:#F4F1E8;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:80px 0 72px}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(32px,4vw,52px);font-weight:900;line-height:1.2;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:#7FD1C8}
+.hero p{font-size:16px;color:rgba(244,241,232,.78);max-width:54ch;margin-bottom:30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:12px;font-size:14.5px;font-weight:600;transition:.2s;border:1px solid transparent;min-height:44px}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-d)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#F4F1E8}
+.btn-ghost:hover{border-color:#fff}
+.hero-img{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:26px}
+.hero-img img{border-radius:10px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid rgba(255,255,255,.14);padding:26px 0 0;margin-top:40px}
+.hero-stats div b{font-size:26px;display:block}
+.hero-stats div span{font-size:12.5px;color:rgba(244,241,232,.6)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:1fr 1fr}}
+
+/* ===== about ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-grid img{border-radius:12px;box-shadow:0 24px 50px -30px rgba(12,30,38,.4)}
+.about-grid p{margin-top:16px;color:#33454F}
+.mission{margin-top:22px;padding:18px 22px;border-left:3px solid var(--gold);background:#FBF7EC;font-family:var(--serif);font-size:16px;color:var(--ink-2)}
+.timeline{margin-top:34px;display:grid;gap:0;border-left:1px solid var(--line)}
+.tl{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:14px 0 14px 22px;position:relative}
+.tl:before{content:"";position:absolute;left:-4.5px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.tl b{font-family:var(--serif);color:var(--teal)}
+.tl p{font-size:14px;color:#33454F}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+
+/* ===== advantages ===== */
+.adv{background:#fff}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.adv-card{border:1px solid var(--line);border-radius:12px;padding:30px 28px}
+.adv-card .n{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.14em}
+.adv-card h3{margin:10px 0 10px}
+.adv-card p{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.adv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.adv-grid{grid-template-columns:1fr}}
+
+/* ===== products ===== */
+.sec-head{max-width:760px;margin-bottom:48px}
+.sec-head p{margin-top:14px;color:var(--muted)}
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.prod:hover{box-shadow:0 22px 44px -24px rgba(12,30,38,.35);transform:translateY(-2px)}
+.prod .ph{background:#F2F5F4;padding:22px;display:flex;align-items:center;min-height:230px}
+.prod .ph img{margin:0 auto;max-height:210px;width:auto}
+.prod .body{padding:26px 26px 22px;display:flex;flex-direction:column;flex:1}
+.prod .tag{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#1A558A;font-weight:700}
+.prod h3{margin:8px 0 10px}
+.prod p{font-size:14px;color:var(--muted);flex:1}
+table.spec{width:100%;border-collapse:collapse;margin-top:16px;font-size:12.5px}
+table.spec th{background:var(--blue-l);color:var(--ink-2);font-weight:600;text-align:left;padding:7px 9px}
+table.spec td{padding:7px 9px;border-top:1px solid var(--line)}
+table.spec td:first-child{font-weight:600;color:var(--teal-d)}
+.prod .foot{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){.prod-grid{grid-template-columns:1fr}}
+
+/* ===== solutions ===== */
+.sol{background:#fff}
+.sol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sol-card{border:1px solid var(--line);border-radius:12px;padding:26px 24px;background:#FBFCFB}
+.sol-card h3{font-size:16px;margin-bottom:8px}
+.sol-card p{font-size:13.5px;color:var(--muted)}
+@media(max-width:900px){.sol-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.sol-grid{grid-template-columns:1fr}}
+
+/* ===== honors ===== */
+.honor-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px;margin-top:36px;list-style:none}
+.honor-list li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#33454F}
+.honor-list li:before{content:"✓";flex:0 0 20px;height:20px;background:var(--teal);color:#fff;border-radius:50%;text-align:center;line-height:20px;font-size:12px;font-weight:700;margin-top:2px}
+@media(max-width:700px){.honor-list{grid-template-columns:1fr}}
+.honor-note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* ===== service ===== */
+.service{background:linear-gradient(135deg,var(--ink) 0%,var(--ink-2) 100%);color:#F4F1E8}
+.service h2{color:#fff}
+.service p{color:rgba(244,241,232,.78);margin-top:14px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.svc{border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:26px}
+.svc h3{color:#fff;margin-bottom:8px}
+.svc p{font-size:14px;margin-top:0}
+.quote{margin-top:38px;font-family:var(--serif);font-size:18px;color:#E6CC86;border-top:1px solid rgba(255,255,255,.15);padding-top:26px}
+@media(max-width:900px){.service-grid{grid-template-columns:1fr}}
+
+/* ===== contact ===== */
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.c-card{background:var(--ink);color:#F4F1E8;border-radius:12px;padding:38px 36px}
+.c-card h3{color:#fff;font-size:22px}
+.c-card .role{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light,#E6CC86);margin:6px 0 24px}
+.c-row{display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px}
+.c-row b{flex:0 0 110px;color:rgba(244,241,232,.5);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.c-row a:hover{color:var(--gold-light,#E6CC86)}
+.c-btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+form.inq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:34px 32px}
+form.inq h3{margin-bottom:4px}
+form.inq .hint{font-size:13px;color:var(--muted);margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);padding:11px 12px;font:inherit;font-size:14px;border-radius:10px;outline:none;background:#fff;min-height:44px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,112,119,.15)}
+.f textarea{resize:vertical;min-height:90px}
+form.inq button{width:100%;cursor:pointer}
+@media(max-width:900px){.c-grid{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}}
+
+/* ===== footer ===== */
+footer{background:#07131A;color:rgba(255,255,255,.6);padding:46px 0 30px;font-size:13px}
+.f-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-top img{height:32px}
+.f-links{display:flex;gap:22px;flex-wrap:wrap}
+.f-links a:hover{color:#fff}
+.f-bot{padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.9}
+</style>
+</head>
+<body data-lang="en">
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="contacts">
+      <a href="tel:+660644832026"><span class="en">+66 064 483 2026</span><span class="zh">+66 064 483 2026（泰国）</span><span class="ko">+66 064 483 2026 (태국)</span><span class="th">+66 064 483 2026 (ไทย)</span></a>
+      <a href="https://wa.me/8618875018254"><span class="en">WhatsApp +86 188 7501 8254</span><span class="zh">WhatsApp +86 188 7501 8254</span><span class="ko">WhatsApp +86 188 7501 8254</span><span class="th">WhatsApp +86 188 7501 8254</span></a>
+      <a href="mailto:Davwill@foxmail.com"><span class="en">Davwill@foxmail.com</span><span class="zh">Davwill@foxmail.com</span><span class="ko">Davwill@foxmail.com</span><span class="th">Davwill@foxmail.com</span></a>
+    </div>
+    <div class="lang">
+      <button data-l="en" class="on" onclick="setLang('en')">EN</button>
+      <button data-l="zh" onclick="setLang('zh')">中文</button>
+      <button data-l="ko" onclick="setLang('ko')">한국어</button>
+      <button data-l="th" onclick="setLang('th')">ไทย</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <img src="assets/logo-kmat.png" alt="KMAT">
+      <span class="bt">
+        <b>KMAT</b>
+        <span>AI Visual Sorting</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="#about"><span class="en">About</span><span class="zh">关于我们</span><span class="ko">회사 소개</span><span class="th">เกี่ยวกับเรา</span></a>
+      <a href="#products"><span class="en">Products</span><span class="zh">核心产品</span><span class="ko">제품</span><span class="th">ผลิตภัณฑ์</span></a>
+      <a href="#solutions"><span class="en">Solutions</span><span class="zh">应用行业</span><span class="ko">적용 분야</span><span class="th">การประยุกต์ใช้</span></a>
+      <a href="#service"><span class="en">Service</span><span class="zh">售后服务</span><span class="ko">서비스</span><span class="th">บริการ</span></a>
+      <a href="#contact" class="nav-cta"><span class="en">Get a Quote</span><span class="zh">获取报价</span><span class="ko">견적 문의</span><span class="th">ขอใบเสนอราคา</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">KMAT · AI VISUAL SORTING SPECIALIST</div>
+        <h1>
+          <span class="en">The eyes that keep your <em>food and industry</em> quality consistent.</span>
+          <span class="zh">用 AI 之眼，守住 <em>食品与工业</em> 产品的品质稳定。</span>
+          <span class="ko">식품과 산업의 <em>품질 일관성</em>을 지키는 AI의 눈.</span>
+          <span class="th">ดวงตาของ AI ที่รักษาคุณภาพ <em>อาหารและอุตสาหกรรม</em> ให้สม่ำเสมอ</span>
+        </h1>
+        <p>
+          <span class="en">KMAT designs and manufactures AI optical sorters and graders. Our machines remove foreign material and grade by quality for dehydrated vegetables, nuts, herbs, fresh-cut produce, meat, seafood, pickled foods, candies, pet food and nori.</span>
+          <span class="zh">KMAT 自主研发并制造 AI 光学分选机与分级机，为脱水果蔬、坚果、中草药、净菜、肉制品、海鲜、腌菜、糖果、宠物粮、海苔等物料剔除异物、按品级分选。</span>
+          <span class="ko">KMAT는 AI 비전 선별기·등급선별기를 설계·제조합니다. 탈수 채소, 견과류, 약재, 신선 채소, 육류, 수산물, 절임식품, 사탕, 반려동물 사료, 김 등의 이물을 제거하고 품질별로 선별합니다.</span>
+          <span class="th">KMAT ออกแบบและผลิตเครื่องคัดแยกและคัดเกรดด้วย AI คัดสิ่งแปลกปลอมและแบ่งเกรดให้ผักผลไม้อบแห้ง ถั่ว สมุนไพร ผักสด เนื้อสัตว์ อาหารทะเล ผักดอง ลูกอม อาหารสัตว์ และแผ่นสาหร่าย</span>
+        </p>
+        <div class="btns">
+          <a class="btn btn-teal" href="#contact"><span class="en">Request a demo / quote</span><span class="zh">索取演示与报价</span><span class="ko">데모·견적 요청</span><span class="th">ขอดูเครื่องและใบเสนอราคา</span></a>
+          <a class="btn btn-ghost" href="#products"><span class="en">Browse machines</span><span class="zh">浏览机型</span><span class="ko">제품 보기</span><span class="th">ดูเครื่องจักร</span></a>
+        </div>
+        <div class="hero-stats">
+          <div><b>2022</b><span><span class="en">Founded, Langfang</span><span class="zh">2022 年成立于廊坊</span><span class="ko">2022년 랑팡 설립</span><span class="th">ก่อตั้งปี 2022 หลางฟาง</span></span></div>
+          <div><b>8</b><span><span class="en">Machine families</span><span class="zh">机型系列</span><span class="ko">기종 시리즈</span><span class="th">ซีรีส์เครื่องจักร</span></span></div>
+          <div><b>APAC</b><span><span class="en">Overseas focus</span><span class="zh">面向海外市场</span><span class="ko">해외 시장 중심</span><span class="th">เน้นตลาดต่างประเทศ</span></span></div>
+          <div><b>Custom</b><span><span class="en">Grading criteria</span><span class="zh">可定制分级标准</span><span class="ko">등급 기준 커스텀</span><span class="th">ปรับเกณฑ์การแบ่งเกรดได้</span></span></div>
+        </div>
+      </div>
+      <div class="hero-img"><img src="assets/kmf-hero.png" alt="KMAT AI visual sorter"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <img src="assets/factory.jpg" alt="KMAT factory, Langfang">
+    </div>
+    <div>
+      <div class="eyebrow"><span class="en">01 — About KMAT</span><span class="zh">01 · 关于 KMAT</span><span class="ko">01 · 회사 소개</span><span class="th">01 · เกี่ยวกับ KMAT</span></div>
+      <h2 style="margin-top:14px">
+        <span class="en">Independent R&D and manufacturing of AI sorting technology.</span>
+        <span class="zh">自主研发、自主制造的 AI 分选技术企业。</span>
+        <span class="ko">독자 연구개발과 제조를 하는 AI 선별 기술 기업.</span>
+        <span class="th">บริษัทพัฒนาและผลิตเทคโนโลยีคัดแยกด้วย AI ด้วยตนเอง</span>
+      </h2>
+      <p>
+        <span class="en">Founded in 2022 and headquartered in Langfang, Hebei, KMAT specializes in AI-powered visual inspection and sorting technology. Our AI sorters are widely used in dehydrated vegetables, nuts, herbs, fresh-cut produce, pre-made meals and meat processing — helping to ease labour shortages, low efficiency and inconsistent quality.</span>
+        <span class="zh">KMAT 成立于 2022 年，总部位于河北省廊坊市龙河高新区，专注人工智能视觉检测与分选技术。AI 分选设备广泛用于脱水菜、坚果、中草药、净菜、预制菜、肉制品加工等领域，缓解用工难、效率低、质量不稳定的问题。</span>
+        <span class="ko">KMAT는 2022년 허베이성 랑팡시에 본사를 두고 설립된 AI 비전 검사·선별 전문 기업입니다. 탈수 채소, 견과류, 약재, 신선 채소, 밀키트, 육가공 등에 적용되어 인력 부족, 낮은 효율, 품질 편차를 해소합니다.</span>
+        <span class="th">KMAT ก่อตั้งปี 2022 สำนักงานใหญ่ที่หลางฟาง มณฑลเหอเป่ย เชี่ยวชาญด้านการตรวจสอบและคัดแยกด้วยภาพ AI ใช้ในผักอบแห้ง ถั่ว สมุนไพร ผักสด อาหารพร้อมทาน และเนื้อสัตว์ ช่วยลดปัญหาขาดแคลนแรงงาน ประสิทธิภาพต่ำ และคุณภาพไม่สม่ำเสมอ</span>
+      </p>
+      <div class="mission">
+        <span class="en">“Building practical AI sorting technology for dependable quality control.”</span>
+        <span class="zh">“以实用的 AI 分选技术，为客户稳住品质标准。”</span>
+        <span class="ko">“실용적인 AI 선별 기술로 신뢰할 품질 관리에 기여합니다.”</span>
+        <span class="th">“พัฒนาเทคโนโลยีคัดแยก AI ที่ใช้งานได้จริง เพื่อการควบคุมคุณภาพที่มั่นคง”</span>
+      </div>
+      <div class="timeline">
+        <div class="tl"><b>2022.07</b><p><span class="en">Company founded; AI vision technology moved into industrial use.</span><span class="zh">公司成立，AI 视觉技术落地工业场景。</span><span class="ko">회사 설립, AI 비전 기술을 산업 현장에 적용.</span><span class="th">ก่อตั้งบริษัท นำเทคโนโลยีภาพ AI สู่การผลิตจริง</span></p></div>
+        <div class="tl"><b>2023</b><p><span class="en">Dedicated models for common food materials were finalized.</span><span class="zh">常用食品物料专用机型陆续定型。</span><span class="ko">주요 식품 원료별 전용 모델을 확정했습니다.</span><span class="th">พัฒนาโมเดลเฉพาะสำหรับวัตถุดิบอาหารทั่วไปให้ได้มาตรฐาน</span></p></div>
+        <div class="tl"><b>2024</b><p><span class="en">After-sales service system upgraded; service coverage expanded.</span><span class="zh">售后服务体系升级，服务覆盖扩大。</span><span class="ko">A/S 체계를 고도화하고 서비스 범위를 확대했습니다.</span><span class="th">ยกระดับระบบบริการหลังการขายและขยายพื้นที่ให้บริการ</span></p></div>
+        <div class="tl"><b>2025</b><p><span class="en">Specialized sorters for pickled foods, fillings and candies launched; entering global markets.</span><span class="zh">推出腌菜、馅料、糖果专用分选机，进军国际市场。</span><span class="ko">절임채소·속·사탕 전용기 출시, 해외 시장 진출.</span><span class="th">เปิดตัวเครื่องสำหรับผักดอง ไส้ และขนม ก้าวสู่ตลาดสากล</span></p></div>
+        <div class="tl"><b>2026</b><p><span class="en">Deepening presence and accelerating overseas market expansion.</span><span class="zh">深化布局，加速海外市场扩展。</span><span class="ko">해외 시장 확대 가속화.</span><span class="th">เร่งการขยายตลาดต่างประเทศ</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="adv">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">02 — Core advantages</span><span class="zh">02 · 核心优势</span><span class="ko">02 · 핵심 강점</span><span class="th">02 · จุดเด่น</span></div>
+      <h2><span class="en">Six reasons processors choose KMAT.</span><span class="zh">加工客户选择 KMAT 的六个理由。</span><span class="ko">가공 고객이 KMAT를 선택하는 여섯 가지 이유.</span><span class="th">เหตุผล 6 ประการที่โรงงานเลือกใช้ KMAT</span></h2>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="n">01</div><h3><span class="en">Versatility</span><span class="zh">泛用</span><span class="ko">범용성</span><span class="th">ใช้ได้หลายวัตถุดิบ</span></h3><p><span class="en">One machine adapts to multiple products with one-click model switching.</span><span class="zh">一台设备分选多种物料，一键切换模型。</span><span class="ko">한 대로 다양한 원료를 선별, 모델 원클릭 전환.</span><span class="th">เครื่องเดียวคัดแยกได้หลายวัตถุดิบ สลับโมเดลในคลิกเดียว</span></p></div>
+      <div class="adv-card"><div class="n">02</div><h3><span class="en">Smart Detection</span><span class="zh">智检智选</span><span class="ko">스마트 검사·선별</span><span class="th">ตรวจจับอัจฉริยะ</span></h3><p><span class="en">Deep-learning AI models on high-performance hardware; heuristic feature extraction finds hidden defects.</span><span class="zh">深度学习 AI 大模型搭配强算力，启发式归纳特征，发掘隐含瑕疵。</span><span class="ko">딥러닝 AI 모델과 고성능 연산, 휴리스틱 특징 추출로 숨은 결함 포착.</span><span class="th">โมเดล AI แบบ deep learning กับประมวลผลสูง สกัดคุณลักษณะพบข้อบกพร่องที่ซ่อนอยู่</span></p></div>
+      <div class="adv-card"><div class="n">03</div><h3><span class="en">Remote Support</span><span class="zh">远程支持</span><span class="ko">원격 지원</span><span class="th">สนับสนุนระยะไกล</span></h3><p><span class="en">Remote diagnostics and troubleshooting available on request.</span><span class="zh">可按需提供远程诊断与故障排查。</span><span class="ko">요청 시 원격 진단 및 장애 해결을 지원합니다.</span><span class="th">ให้บริการวินิจฉัยและแก้ปัญหาจากระยะไกลเมื่อแจ้ง</span></p></div>
+      <div class="adv-card"><div class="n">04</div><h3><span class="en">Durability</span><span class="zh">恒稳</span><span class="ko">안정성</span><span class="th">เสถียรภาพ</span></h3><p><span class="en">Designed for continuous operation; alerts on overheating and hardware faults.</span><span class="zh">按连续生产工况设计，过热与部件故障自动告警。</span><span class="ko">연속 운전 설계, 과열·부품 고장 시 자동 경보.</span><span class="th">ออกแบบเพื่อการทำงานต่อเนื่อง แจ้งเตือนเมื่อความร้อนเกินหรืออุปกรณ์ขัดข้อง</span></p></div>
+      <div class="adv-card"><div class="n">05</div><h3><span class="en">Sharp Vision</span><span class="zh">锐视</span><span class="ko">정밀 비전</span><span class="th">ความละเอียดของภาพ</span></h3><p><span class="en">High-resolution industrial cameras identify visible defects and contaminants.</span><span class="zh">高清工业相机识别可见瑕疵与异物。</span><span class="ko">고해상도 산업용 카메라로 눈에 보이는 결함과 이물을 식별합니다.</span><span class="th">กล้องอุตสาหกรรมความละเอียดสูงระบุข้อบกพร่องและสิ่งแปลกปลอมที่มองเห็น</span></p></div>
+      <div class="adv-card"><div class="n">06</div><h3><span class="en">Hygienic Design</span><span class="zh">卫生设计</span><span class="ko">위생 설계</span><span class="th">การออกแบบเพื่อสุขอนามัย</span></h3><p><span class="en">Open quick-release construction for easy disassembly and cleaning.</span><span class="zh">开放式快拆结构，便于拆解清洗。</span><span class="ko">개방형 퀵 릴리스 구조로 분해·세척이 쉽습니다.</span><span class="th">โครงแบบถอดเร็วเปิดกว้าง ทำให้แยกประกอบและทำความสะอาดง่าย</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">03 — Core products</span><span class="zh">03 · 核心产品</span><span class="ko">03 · 핵심 제품</span><span class="th">03 · ผลิตภัณฑ์หลัก</span></div>
+      <h2><span class="en">Eight machine families for every material and inspection task.</span><span class="zh">八大机型系列，覆盖各类物料与检测场景。</span><span class="ko">여덟 개 기종 시리즈, 모든 원료·검사 과제에 대응.</span><span class="th">เครื่องจักร 8 ซีรีส์ ครอบคลุมทุกวัตถุดิบและการตรวจสอบ</span></p>
+    </div>
+    <div class="prod-grid">
+
+      <!-- P1 -->
+      <article class="prod">
+        <div class="ph"><img src="assets/kmd-light.png" alt="KMD Series lightweight material AI sorter"></div>
+        <div class="body">
+          <div class="tag"><span class="en">KMD Series · Lightweight</span><span class="zh">KMD 系列 · 轻质物料</span><span class="ko">KMD 시리즈 · 경량 원료</span><span class="th">ซีรีส์ KMD · วัตถุดิบเบา</span></div>
+          <h3><span class="en">KMD Single-View AI Sorter</span><span class="zh">KMD 单视角 AI 分选机</span><span class="ko">KMD 싱글뷰 AI 선별기</span><span class="th">KMD เครื่องคัดแยก AI มุมมองเดียว</span></h3>
+          <p><span class="en">Professional sorting for lightweight materials; removes hair, strings, plastic pieces, insects and rubber. For fillings, dehydrated fruit &amp; vegetables, meat and spices. Optional feed system and reject conveyor.</span><span class="zh">轻质物料专用分选方案，剔除毛发、线绳、塑料片、虫子、橡胶；适用于馅料、脱水果蔬、肉制品、香辛料；可选配布料设备与废料输送带。</span><span class="ko">경량 원료 전용: 머리카락, 실, 플라스틱 조각, 벌레, 고무 제거. 속, 탈수 채소, 육가공, 향신료에 적합. 전용 공급장치·불량품 컨베이어 옵션.</span><span class="th">คัดแยกวัตถุดิบเบา กำจัดเส้นผม เชือก เศษพลาสติก แมลง ยาง เหมาะกับไส้ ผักผลไม้อบแห้ง เนื้อแปรรูป เครื่องเทศ มีอุปกรณ์ป้อนและสายพานของเสียเป็นออปชัน</span></p>
+        </div>
+      </article>
+
+      <!-- P2 -->
+      <article class="prod">
+        <div class="ph"><img src="assets/kms-dual.png" alt="KMS dual-view AI sorter"></div>
+        <div class="body">
+          <div class="tag"><span class="en">KMS Series · Dual View</span><span class="zh">KMS 系列 · 双视角</span><span class="ko">KMS 시리즈 · 듀얼뷰</span><span class="th">ซีรีส์ KMS · สองมุมมอง</span></div>
+          <h3><span class="en">KMS Dual-View AI Sorter</span><span class="zh">KMS 双视角 AI 分选机</span><span class="ko">KMS 듀얼뷰 AI 선별기</span><span class="th">KMS เครื่องคัดแยก AI สองมุมมอง</span></h3>
+          <p><span class="en">Top and bottom cameras with HD lenses and high-frequency solenoid valves remove adhered contaminants, black spots, mold and dents. For pet food, meat, candies, preserved fruit, mushrooms and sliced produce. Optional upgraded HD cameras, reject conveyor and feed system.</span><span class="zh">上下双视角相机配合高清镜头与高频电磁喷气阀，选净粘连异物、黑斑、霉点、凹陷；适合宠物粮、肉制品、糖果、蜜饯、菌菇、果蔬段/片；可选升级高清相机、废料输送带与布料设备。</span><span class="ko">상·하단 듀얼뷰 카메라, 고해상도 렌즈, 고주파 전자 밸브로 부착 이물·흑점·곰팡이·참침 제거. 반려동물 사료, 육류, 사탕, 절임, 버섯, 채소 절편에 적합. 고화질 카메라·불량품 컨베이어·공급장치 옵션.</span><span class="th">กล้องบน-ล่างพร้อมเลนส์ชัดและวาล์วลมความถี่สูง คัดสิ่งติด ข้าวเป็น จุดดำ รา รอยบุ่ม เหมาะกับอาหารสัตว์ เนื้อ ลูกอม ผลไม้อบหวาน เห็ด ผักผลไม้หั่นชิ้น มีกล้องความละเอียดสูง สายพานของเสีย และอุปกรณ์ป้อนเป็นออปชัน</span></p>
+        </div>
+      </article>
+
+      <!-- P3 -->
+      <article class="prod">
+        <div class="ph"><img src="assets/kmt-multi.png" alt="KMT/KMF multi-view AI sorter"></div>
+        <div class="body">
+          <div class="tag"><span class="en">KMT / KMF Series · Multi View</span><span class="zh">KMT/KMF 系列 · 多视角</span><span class="ko">KMT/KMF 시리즈 · 멀티뷰</span><span class="th">ซีรีส์ KMT/KMF · หลายมุมมอง</span></div>
+          <h3><span class="en">KMT/KMF Multi-View AI Sorter</span><span class="zh">KMT/KMF 多视角 AI 分选机</span><span class="ko">KMT/KMF 멀티뷰 AI 선별기</span><span class="th">KMT/KMF เครื่องคัดแยก AI หลายมุมมอง</span></h3>
+          <p><span class="en">Multi-camera arrays capture top, side and bottom images at once, removing blind spots. For 3D multi-face materials: fish balls, beef balls, cylindrical catalysts, candies.</span><span class="zh">多视角相机组合同步采集顶面、侧面与底面图像，消除检测盲区；适合鱼丸、牛肉丸、圆柱催化剂、糖果等立体多面物料。</span><span class="ko">멀티뷰 카메라가 상·측·하면을 동시 촬영해 사각지대 제거. 어묵, 소고기 완자, 원통형 촉매, 사탕 등 입체 원료에 적합.</span><span class="th">กล้องหลายมุมมองจับภาพบน ข้าง ล่างพร้อมกัน ลดจุดบอด เหมาะกับวัตถุดิบสามมิติ เช่น ลูกชิ้นปลา ลูกชิ้นเนื้อ ตัวเร่งปฏิกิริยา ลูกอม</span></p>
+        </div>
+      </article>
+
+      <!-- P4 -->
+      <article class="prod">
+        <div class="ph"><img src="assets/kmd-corrosive.png" alt="KMD corrosive material AI sorter"></div>
+        <div class="body">
+          <div class="tag"><span class="en">KMD Series · Corrosive</span><span class="zh">KMD 系列 · 腐蚀物料</span><span class="ko">KMD 시리즈 · 부식 원료</span><span class="th">ซีรีส์ KMD · วัตถุดิบกัดกร่อน</span></div>
+          <h3><span class="en">KMD Corrosive-Material AI Sorter</span><span class="zh">KMD 腐蚀物料专用 AI 分选机</span><span class="ko">KMD 부식 원료 AI 선별기</span><span class="th">KMD เครื่องคัดแยก AI วัตถุดิบกัดกร่อน</span></h3>
+          <p><span class="en">Corrosion-resistant design for salty and acidic environments; anti-stick belt for sticky materials. For chopped chili, pickled mustard greens, pickled cabbage.</span><span class="zh">防腐设计，适配含盐含酸环境；防粘连皮带处理粘性物料；适合剁椒、雪菜、酸菜等细碎粘性物料。</span><span class="ko">방식 설계로 염분·산성 환경 적합, 점착 방지 벨트로 점착 원료 처리. 다진 고추, 절임 채소, 절임 양배추에 적합.</span><span class="th">ออกแบบกันกัดกร่อน ใช้กับสภาพเค็มและกรด สายพานกันติดสำหรับวัตถุดิบเหนียว เหมาะกับพริกสับ ผักดอง กะหล่ำปลีดอง</span></p>
+        </div>
+      </article>
+
+      <!-- P5 -->
+      <article class="prod">
+        <div class="ph"><img src="assets/kms-corrosive.png" alt="KMS corrosive dual-view sorter"></div>
+        <div class="body">
+          <div class="tag"><span class="en">KMS Series · Corrosive Dual View</span><span class="zh">KMS 系列 · 腐蚀物料双视角</span><span class="ko">KMS 시리즈 · 부식 듀얼뷰</span><span class="th">ซีรีส์ KMS · สองมุมมองกันกัดกร่อน</span></div>
+          <h3><span class="en">KMS Corrosive Dual-View Sorter</span><span class="zh">KMS 腐蚀物料双视角分选机</span><span class="ko">KMS 부식 듀얼뷰 선별기</span><span class="th">KMS เครื่องคัดแยกสองมุมมองกันกัดกร่อน</span></h3>
+          <p><span class="en">Corrosion-resistant design; dual-view HD cameras and anti-stick belt identify contaminants from multiple angles. For pickled peppers, fish and shrimp, pickled mustard root, wet kelp.</span><span class="zh">防腐设计，双视角高清相机配防粘连皮带，多角度识别粘性物料异物；适合泡椒、鱼虾海产、榨菜、湿海带等较完整含盐含酸物料。</span><span class="ko">방식 설계, 듀얼뷰 고해상도 카메라와 점착 방지 벨트로 다각도 인식. 절임 고추, 생선·새우, 절임 무, 생김 등에 적합.</span><span class="th">ออกแบบกันกัดกร่อน กล้องสองมุมมองพร้อมสายพานกันติด ตรวจหลายมุม เหมาะกับพริกดอง อาหารทะเล ผักดอง สาหร่ายสด</span></p>
+        </div>
+      </article>
+
+      <!-- P6 -->
+      <article class="prod">
+        <div class="ph"><img src="assets/kmz-rs.png" alt="KMZ-RS meat floss sorter"></div>
+        <div class="body">
+          <div class="tag"><span class="en">KMZ-RS Series · Meat Floss</span><span class="zh">KMZ-RS 系列 · 肉松专用</span><span class="ko">KMZ-RS 시리즈 · 육송</span><span class="th">ซีรีส์ KMZ-RS · หมูหยอง</span></div>
+          <h3><span class="en">KMZ-RS Meat Floss Sorter</span><span class="zh">KMZ-RS 肉松专用 AI 分选机</span><span class="ko">KMZ-RS 육송 AI 선별기</span><span class="th">KMZ-RS เครื่องคัดแยกหมูหยอง</span></h3>
+          <p><span class="en">Optimized for lightweight, sticky, small-contaminant meat floss and shredded meat. Detects low-contrast plastics, threads, coloured fibres, burnt particles and clumps. Self-developed feeding and dispersing system; hygienic quick-release construction.</span><span class="zh">针对肉松轻盈、易粘连、异物细小的特点优化；识别低对比度塑料/丝线、异色纤维、焦化颗粒、结块；自主研发布料与打散装置，快拆卫生结构。</span><span class="ko">가볍고 달라붙기 쉬운 육송·육세 전용. 저대비 플라스틱·실, 이색 섬유, 탄 입자, 덩어리 식별. 자체 개발 공급·해쇄 장치, 위생형 퀵 릴리스 구조.</span><span class="th">ปรับสำหรับเนื้อฝอยที่เบา ติดกันง่าย สิ่งแปลกปลอมเล็ก ตรวจพลาสติก/เส้นด้ายความเปรียบต่างต่ำ เส้นใยต่างสี เศษไหม้ ก้อน อุปกรณ์ป้อนและกระจายพัฒนเอง โครงถอดเร็วสะอาด</span></p>
+        </div>
+      </article>
+
+      <!-- P7 -->
+      <article class="prod">
+        <div class="ph"><img src="assets/kmz-nori.png" alt="KMZ-NORI nori sorter"></div>
+        <div class="body">
+          <div class="tag"><span class="en">KMZ-NORI Series · Nori</span><span class="zh">KMZ-NORI 系列 · 海苔片专用</span><span class="ko">KMZ-NORI 시리즈 · 김</span><span class="th">ซีรีส์ KMZ-NORI · แผ่นสาหร่าย</span></div>
+          <h3><span class="en">KMZ-NORI Nori Sheet Sorter</span><span class="zh">KMZ-NORI 海苔片专用分级机</span><span class="ko">KMZ-NORI 김 전용 등급선별기</span><span class="th">KMZ-NORI เครื่องคัดเกรดแผ่นสาหร่าย</span></h3>
+          <p><span class="en">Dedicated grader for dried laver sheets (sushi nori): detects surface and embedded contaminants, broken pieces and overlaps.</span><span class="zh">条斑海苔片（寿司海苔）专用分级：检测表面异物、嵌入异物、破损与叠张。</span><span class="ko">김(스시 김) 전용 등급선별기: 표면·내재 이물, 파손, 겹침 검출.</span><span class="th">เครื่องคัดเกรดแผ่นสาหร่าย (นูริซูชิ) ตรวจสิ่งแปลกปลอมบนผิวและในเนื้อ แผ่นแตก แผ่นซ้อน</span></p>
+        </div>
+      </article>
+
+      <!-- P8 -->
+      <article class="prod">
+        <div class="ph"><img src="assets/kmht-grader.png" alt="KMHT AI grader"></div>
+        <div class="body">
+          <div class="tag"><span class="en">KMHT Series · Grader</span><span class="zh">KMHT 系列 · AI 分级机</span><span class="ko">KMHT 시리즈 · 등급기</span><span class="th">ซีรีส์ KMHT · คัดเกรด</span></div>
+          <h3><span class="en">KMHT Multi-Channel AI Grader</span><span class="zh">KMHT 多通道 AI 分级机</span><span class="ko">KMHT 다채널 AI 등급기</span><span class="th">KMHT เครื่องคัดเกรด AI หลายช่องทาง</span></h3>
+          <p><span class="en">Multi-channel grading for nuts (walnuts, peanuts, cashews) and mushrooms (morels), with customizable grades. Customizable discharge strategies and grading criteria; anti-spill design with dust collection.</span><span class="zh">坚果（核桃、花生、腰果等）与菌菇（羊肚菌）多通道分级，品级可定制；可自定出料策略与分级标准；防撒漏设计，配集尘装置。</span><span class="ko">견과류(호두, 땅콩, 캐슈넛)·버섯(양버섯) 다채널 등급선별, 등급 커스텀 가능. 배출 전략·등급 기준 커스텀 가능, 비산 방지 및 집진 장치.</span><span class="th">คัดเกรดถั่วและเห็ดหลายช่องทาง ปรับเกรดได้เอง ปรับกลยุทธ์การแยกออกและเกณฑ์ได้เอง ออกแบบกันของรั่ว มีเครื่องดูดฝุ่น</span></p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sol" id="solutions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">04 — Solutions</span><span class="zh">04 · 应用行业</span><span class="ko">04 · 적용 분야</span><span class="th">04 · การประยุกต์ใช้</span></div>
+      <h2><span class="en">Nine food and industry categories, one sorting workflow.</span><span class="zh">九大类食品与工业物料，一套分选方案。</span><span class="ko">9개 식품·산업 카테고리에 대응하는 선별 솔루션.</span><span class="th">9 กลุ่มอาหารและอุตสาหกรรม พร้อมโซลูชันการคัดแยก</span></h2>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card"><h3><span class="en">Dehydrated Fruit &amp; Vegetables</span><span class="zh">脱水果蔬</span><span class="ko">탈수 과일·채소</span><span class="th">ผักผลไม้อบแห้ง</span></h3><p><span class="en">Dried scallion, carrot slices, garlic slices, chili rings, basil, strawberry slices, nori flakes…</span><span class="zh">脱水大葱、胡萝卜片、蒜片、辣椒圈、罗勒碎、草莓片、海苔碎等。</span><span class="ko">건조 파, 당근 슬라이스, 마늘 슬라이스, 고추 링, 바질, 딸기 슬라이스, 김 가루 등.</span><span class="th">หัวหอมอบแห้ง แคร์รอตชิ้น กระเทียมชิ้น พริกแว่น โหระพา สตรอว์เบอร์รีชิ้น สาหร่ายฝอย ฯลฯ</span></p></div>
+      <div class="sol-card"><h3><span class="en">Pickled Foods</span><span class="zh">腌制食品</span><span class="ko">절임식품</span><span class="th">อาหารดอง</span></h3><p><span class="en">Chopped chili, pickled peppers, mustard greens, dried mustard, fermented beans, salted fiddlehead, pickled garlic, pickled cabbage.</span><span class="zh">剁椒、泡椒、雪菜、梅干菜、豆豉、腌豆角、腌蒜、酸菜。</span><span class="ko">다진 고추, 절임 고추, 절임 채소, 된장 콩, 절임 콩나물, 절임 마늘, 절임 양배추.</span><span class="th">พริกสับ พริกดอง ผักดอง ผักดองแห้ง ถั่วหมัก ถั่วฝักยาวดอง กระเทียมดอง กะหล่ำปลีดอง</span></p></div>
+      <div class="sol-card"><h3><span class="en">Meat Products</span><span class="zh">肉制品</span><span class="ko">육가공품</span><span class="th">เนื้อสัตว์แปรรูป</span></h3><p><span class="en">Beef and chicken floss, chicken drumettes, fish balls, beef dices, grilled sausages.</span><span class="zh">牛肉松、鸡肉松、鸡翅根、鱼丸、牛肉粒、烤肠。</span><span class="ko">소고기·닭고기 육송, 닭날개, 어묵, 소고기 알, 그릴 소시지.</span><span class="th">หมูหยองเนื้อวัว/ไก่ น่องไก่ ลูกชิ้นปลา เนื้อวัวหั่นลูกชิ้น ไส้กรอกย่าง</span></p></div>
+      <div class="sol-card"><h3><span class="en">Seafood</span><span class="zh">海鲜</span><span class="ko">수산물</span><span class="th">อาหารทะเล</span></h3><p><span class="en">Clams, crab legs, fried fish, boiled shrimp.</span><span class="zh">蛤肉、蟹腿、炸鱼、水煮虾。</span><span class="ko">조개, 게 다리, 튀김 생선, 삶은 새우.</span><span class="th">หอย แข้งปู ปลาชุบแป้งทอด กุ้งต้ม</span></p></div>
+      <div class="sol-card"><h3><span class="en">Candies</span><span class="zh">糖果</span><span class="ko">사탕</span><span class="th">ลูกอม</span></h3><p><span class="en">Chewing gum, fruit hard candy, melon candy, polished candy, mint, milk candy, fruit gummy, cartoon gummy.</span><span class="zh">口香糖、果味硬糖、西瓜糖、抛光糖、薄荷糖、奶糖、水果软糖、卡通造型软糖。</span><span class="ko">껌, 과일 하드캔디, 폴리시드 캔디, 민트, 밀크 캔디, 젤리, 캐릭터 젤리.</span><span class="th">หมากฝรั่ง ลูกอมแข้งรสผลไม้ ลูกอมเมลอน ลูกอมขัดเงา ลูกอมมินต์ ลูกอมนม เยลลี่ผลไม้ เยลลี่การ์ตูน</span></p></div>
+      <div class="sol-card"><h3><span class="en">Fillings</span><span class="zh">馅料</span><span class="ko">속</span><span class="th">ไส้</span></h3><p><span class="en">Leek, shepherd's purse, bok choy filling, fresh-cut cabbage, carrot dices, frozen corn, dried small shrimp, mushroom granules.</span><span class="zh">韭菜馅、荠菜馅、青菜馅、鲜切白菜段、胡萝卜丁、冻玉米粒、虾皮、香菇粒。</span><span class="ko">부추 속, 냉이 속, 배추 속, 신선 절편, 당근 알, 냉동 옥수수, 새우 가루, 버섯 알.</span><span class="th">ไส้ใบกุยช่าย ผักชีเฉียง ไส้ผักกวางตุ้ง กะหล่ำปลีสดหั่น แคร์รอตเต๋า ข้าวโพดแช่แข็ง กุ้งแห้งเล็ก เห็ดหั่นเม็ด</span></p></div>
+      <div class="sol-card"><h3><span class="en">Pet Food</span><span class="zh">宠物食品</span><span class="ko">반려동물 사료</span><span class="th">อาหารสัตว์เลี้ยง</span></h3><p><span class="en">Raw bone pet food, diced duck, shredded chicken, chicken tenders.</span><span class="zh">生骨肉、鸭肉粒、鸡肉碎、鸡小胸。</span><span class="ko">생골 반려식품, 오리 알, 닭고기 채, 닭 가슴살.</span><span class="th">อาหารสัตว์เนื้อ-กระดิบดิบ เนื้อเป็ดหั่นลูกชิ้น ไก่สับ ไก่เส้นใอก</span></p></div>
+      <div class="sol-card"><h3><span class="en">Nori Sheets</span><span class="zh">海苔片</span><span class="ko">김(해태)</span><span class="th">แผ่นสาหร่าย</span></h3><p><span class="en">Striped laver (sushi nori) grading: surface contaminants, embedded foreign material, shells, feathers, threads, cotton.</span><span class="zh">条斑海苔片分级：表面异物、嵌入异物、贝壳、羽毛、丝线、棉线。</span><span class="ko">김 등급선별: 표면 이물, 내재 이물, 조개껍질, 깃털, 실, 면사.</span><span class="th">คัดเกรดแผ่นนูริ: สิ่งแปลกปลอมบนผิว ในเนื้อ เปลือกหอย ขนสัตว์ เส้นด้าย ไหมพรม</span></p></div>
+      <div class="sol-card"><h3><span class="en">Nuts &amp; Mushrooms</span><span class="zh">坚果与菌菇</span><span class="ko">견과류·버섯</span><span class="th">ถั่วและเห็ด</span></h3><p><span class="en">Walnuts, peanuts, cashews, morels — graded by quality, customizable to your criteria.</span><span class="zh">核桃、花生、腰果、羊肚菌等，按品质分级，标准可定制。</span><span class="ko">호두, 땅콩, 캐슈넛, 양버섯, 품질별 등급 분류, 기준 커스텀 가능.</span><span class="th">วอลนัท ถั่วลิสง เม็ดมะม่วงหิมพานต์ เห็ดมอเรล แบ่งเกรดตามคุณภาพ ปรับเกณฑ์ได้</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HONORS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">05 — Honors &amp; Certificates</span><span class="zh">05 · 荣誉资质</span><span class="ko">05 · 인증·수상</span><span class="th">05 · เกียรติประวัติและใบรับรอง</span></div>
+      <h2><span class="en">Certified and patented.</span><span class="zh">资质齐全，专利与软著在握。</span><span class="ko">인증·특허 보유.</span><span class="th">มีใบรับรองและสิทธิบัตร</span></h2>
+    </div>
+    <ul class="honor-list">
+      <li><span class="en">ISO 9001 Quality Management System</span><span class="zh">ISO 9001 质量管理体系认证</span><span class="ko">ISO 9001 품질경영시스템 인증</span><span class="th">ใบรับรองระบบบริหารคุณภาพ ISO 9001</span></li>
+      <li><span class="en">CE Conformity Declaration</span><span class="zh">CE 符合性声明</span><span class="ko">CE 적합성 선언</span><span class="th">ใบรับรองความสอดคล้อง CE</span></li>
+      <li><span class="en">National High-Tech Enterprise</span><span class="zh">国家高新技术企业</span><span class="ko">국가급 하이테크기업</span><span class="th">วิสาหกิจเทคโนโลยีชั้นสูงระดับชาติ</span></li>
+      <li><span class="en">Utility-model patents: sorting mechanism, conveyor, detection assembly, feeding device</span><span class="zh">实用新型专利：分选机构、输送机构、检测总成、上料装置</span><span class="ko">실용신안 특허: 선별기구·컨베이어·검출 어셈블리·투입장치</span><span class="th">สิทธิบัตรรุ่นประโยชน์: กลไกคัดแยก สายพาน ชุดตรวจสอบ ถาดป้อนวัสดุ</span></li>
+      <li><span class="en">Software Copyright: AI Auto-Training System V1.0</span><span class="zh">软件著作权：AI 自动训练系统 V1.0</span><span class="ko">소프트웨어 저작권: AI 자동 학습 시스템 V1.0</span><span class="th">ลิขสิทธิ์ซอฟต์แวร์: ระบบฝึกโมเดลอัตโนมัติ V1.0</span></li>
+    </ul>
+    <p class="honor-note"><span class="en">Certificates and patents are issued to Langfang Qianmu Technology Co., Ltd.; KMAT is the export brand.</span><span class="zh">证书与专利由廊坊千目科技有限公司持有；KMAT 为出口品牌。</span><span class="ko">인증·특허는 Langfang Qianmu Technology Co., Ltd. 명의로 발급되었으며 KMAT는 수출 브랜드입니다.</span><span class="th">ใบรับรองและสิทธิบัตรออกในนาม Langfang Qianmu Technology Co., Ltd.; KMAT เป็นแบรนด์ส่งออก</span></p>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="service" id="service">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--gold-light,#E6CC86)"><span class="en">06 — After-sales service</span><span class="zh">06 · 售后服务</span><span class="ko">06 · A/S 서비스</span><span class="th">06 · บริการหลังการขาย</span></div>
+      <h2><span class="en">Engineers with you from commissioning to maintenance.</span><span class="zh">从安装调试到定期维护，工程师全程跟进。</span><span class="ko">설치부터 정비까지 엔지니어가 함께합니다.</span><span class="th">วิศวกรติดตามตั้งแต่ติดตั้งจนถึงบำรุงรักษา</span></h2>
+      <p><span class="en">A sales and after-sales network with a professional support team. Responsive online support — installation, commissioning, operation guidance, troubleshooting and routine maintenance.</span><span class="zh">销售与售后服务网络，专业售后团队在线响应；安装调试、使用指导、故障排查、定期维护全程跟进。</span><span class="ko">영업·A/S 네트워크와 전문 지원팀, 온라인으로 신속 지원. 설치·시운전, 사용 지도, 장애 진단, 정기 정비까지 함께합니다.</span><span class="th">เครือข่ายขายและบริการหลังการขาย ทีมมืออาชีพตอบสนองออนไลน์ ติดตั้ง เดินเครื่อง แนะนำการใช้งาน วิเคราะห์ปัญหา บำรุงรักษาตามรอบ</span></p>
+    </div>
+    <div class="service-grid">
+      <div class="svc"><h3><span class="en">Installation &amp; commissioning</span><span class="zh">安装调试</span><span class="ko">설치·시운전</span><span class="th">ติดตั้งและเดินเครื่อง</span></h3><p><span class="en">On-site setup and machine run-up before handover.</span><span class="zh">现场装机与投产前试机。</span><span class="ko">현장 설치 및 인도 전 시운전.</span><span class="th">ติดตั้งหน้างานและทดสอบก่อนส่งมอบ</span></p></div>
+      <div class="svc"><h3><span class="en">Operation guidance</span><span class="zh">使用指导</span><span class="ko">사용 지도</span><span class="th">แนะนำการใช้งาน</span></h3><p><span class="en">Training for operators and model selection for your material.</span><span class="zh">操作员培训与物料模型选型。</span><span class="ko">조작자 교육 및 원료 모델 선정.</span><span class="th">ฝึกอบรมผู้ใช้งานและเลือกโมเดลตามวัตถุดิบ</span></p></div>
+      <div class="svc"><h3><span class="en">Troubleshooting &amp; maintenance</span><span class="zh">故障排查与维护</span><span class="ko">장애 진단·정비</span><span class="th">วินิจฉัยปัญหาและบำรุงรักษา</span></h3><p><span class="en">Responsive remote support and scheduled spare-parts follow-up.</span><span class="zh">远程响应支持与备件定期跟进。</span><span class="ko">원격 지원 및 정기 부품 관리.</span><span class="th">สนับสนุนระยะไกลและติดตามอะไหล่ตามรอบ</span></p></div>
+    </div>
+    <div class="quote">
+      <span class="en">“Product is the foundation; service is the soul.”</span>
+      <span class="zh">“产品是基础，服务是灵魂。”</span>
+      <span class="ko">“제품은 기본, 서비스는 영혼입니다.”</span>
+      <span class="th">“ผลิตภัณฑ์คือรากฐาน บริการคือจิตวิญญาณ”</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap c-grid">
+    <div class="c-card">
+      <h3>WANG SHIWEI · 王世偉</h3>
+      <div class="role"><span class="en">Overseas Business</span><span class="zh">海外业务负责人</span><span class="ko">해외 사업 담당</span><span class="th">ฝ่ายธุรกิจต่างประเทศ</span></div>
+      <div class="c-row"><b><span class="en">Thailand</span><span class="zh">泰国</span><span class="ko">태국</span><span class="th">ไทย</span></b><a href="tel:+660644832026">+66 064 483 2026</a></div>
+      <div class="c-row"><b>WhatsApp</b><a href="https://wa.me/8618875018254" target="_blank" rel="noopener">+86 188 7501 8254</a></div>
+      <div class="c-row"><b><span class="en">Email</span><span class="zh">邮箱</span><span class="ko">이메일</span><span class="th">อีเมล</span></b><a href="mailto:Davwill@foxmail.com">Davwill@foxmail.com</a></div>
+      <div class="c-row"><b><span class="en">Thailand</span><span class="zh">泰国办公</span><span class="ko">태국 사무소</span><span class="th">สำนักงานไทย</span></b><span>139/9 Moo 6, Krathum Baen District, Samut Sakhon 74110, Thailand</span></div>
+      <div class="c-row"><b><span class="en">HQ</span><span class="zh">总部</span><span class="ko">본사</span><span class="th">สำนักงานใหญ่</span></b><span>Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China</span></div>
+      <div class="c-btns">
+        <a class="btn btn-teal" href="https://wa.me/8618875018254" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:Davwill@foxmail.com"><span class="en">Email us</span><span class="zh">邮件联系</span><span class="ko">이메일</span><span class="th">ส่งอีเมล</span></a>
+      </div>
+    </div>
+    <form class="inq" id="inqForm" onsubmit="return sendInquiry(event)">
+      <h3><span class="en">Quick inquiry</span><span class="zh">快速询盘</span><span class="ko">빠른 문의</span><span class="th">สอบถามด่วน</span></h3>
+      <div class="hint"><span class="en">Your email app opens with a ready-to-send draft to Davwill@foxmail.com.</span><span class="zh">填好后将打开邮箱，生成发给 Davwill@foxmail.com 的草稿。</span><span class="ko">작성하면 이메일 앱이 열리고 Davwill@foxmail.com 로 보낼 초안이 생성됩니다.</span><span class="th">ระบบจะเปิดอีเมลและสร้างฉบับร่างถึง Davwill@foxmail.com</span></div>
+      <div class="f-row">
+        <div class="f"><label><span class="en">Your name</span><span class="zh">您的姓名</span><span class="ko">성함</span><span class="th">ชื่อของท่าน</span></label><input id="fName" required></div>
+        <div class="f"><label><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="fCo"></div>
+      </div>
+      <div class="f"><label><span class="en">Email / WhatsApp</span><span class="zh">邮箱 / WhatsApp</span><span class="ko">이메일 / WhatsApp</span><span class="th">อีเมล / WhatsApp</span></label><input id="fContact" required></div>
+      <div class="f-row">
+        <div class="f"><label><span class="en">Product line</span><span class="zh">机型系列</span><span class="ko">제품 시리즈</span><span class="th">ซีรีส์เครื่องจักร</span></label>
+          <select id="fLine">
+            <option data-en="KMD Lightweight Sorter" data-zh="KMD 轻质物料分选机" data-ko="KMD 경량 원료 선별기" data-th="KMD เครื่องคัดแยกวัตถุดิบเบา">KMD Lightweight Sorter</option>
+            <option data-en="KMS Dual-View Sorter" data-zh="KMS 双视角分选机" data-ko="KMS 듀얼뷰 선별기" data-th="KMS เครื่องคัดแยกสองมุมมอง">KMS Dual-View Sorter</option>
+            <option data-en="KMT/KMF Multi-View Sorter" data-zh="KMT/KMF 多视角分选机" data-ko="KMT/KMF 멀티뷰 선별기" data-th="KMT/KMF เครื่องคัดแยกหลายมุมมอง">KMT/KMF Multi-View Sorter</option>
+            <option data-en="Corrosive-Material Sorter" data-zh="腐蚀物料分选机" data-ko="부식 원료 선별기" data-th="เครื่องคัดแยกวัตถุดิบกัดกร่อน">Corrosive-Material Sorter</option>
+            <option data-en="KMZ-RS Meat Floss Sorter" data-zh="KMZ-RS 肉松分选机" data-ko="KMZ-RS 육송 선별기" data-th="KMZ-RS เครื่องคัดแยกหมูหยอง">KMZ-RS Meat Floss Sorter</option>
+            <option data-en="KMZ-NORI Nori Sorter" data-zh="KMZ-NORI 海苔分选机" data-ko="KMZ-NORI 김 선별기" data-th="KMZ-NORI เครื่องคัดแยกสาหร่าย">KMZ-NORI Nori Sorter</option>
+            <option data-en="KMHT Grader" data-zh="KMHT 分级机" data-ko="KMHT 등급기" data-th="KMHT เครื่องคัดเกรด">KMHT Grader</option>
+          </select>
+        </div>
+        <div class="f"><label><span class="en">Destination port</span><span class="zh">目的港</span><span class="ko">목적항</span><span class="th">ท่าเรือปลายทาง</span></label><input id="fPort" placeholder="e.g. Bangkok / Busan / Haiphong"></div>
+      </div>
+      <div class="f"><label><span class="en">What do you need?</span><span class="zh">具体需求</span><span class="ko">문의 내용</span><span class="th">รายละเอียดที่ต้องการ</span></label><textarea id="fMsg" placeholder="Material, capacity, quantity, target date…"></textarea></div>
+      <button class="btn btn-teal" type="submit"><span class="en">Open email draft</span><span class="zh">生成邮件草稿</span><span class="ko">이메일 초안 열기</span><span class="th">สร้างฉบับร่างอีเมล</span> →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <img src="assets/logo-kmat-white.png" alt="KMAT">
+      <div class="f-links">
+        <a href="#about"><span class="en">About</span><span class="zh">关于</span><span class="ko">소개</span><span class="th">เกี่ยวกับ</span></a>
+        <a href="#products"><span class="en">Products</span><span class="zh">产品</span><span class="ko">제품</span><span class="th">ผลิตภัณฑ์</span></a>
+        <a href="#solutions"><span class="en">Solutions</span><span class="zh">应用</span><span class="ko">분야</span><span class="th">การใช้งาน</span></a>
+        <a href="#service"><span class="en">Service</span><span class="zh">服务</span><span class="ko">서비스</span><span class="th">บริการ</span></a>
+        <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span><span class="ko">문의</span><span class="th">ติดต่อ</span></a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <div>© 2026 KMAT · AI Visual Sorting · <span class="en">Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China</span><span class="zh">河北省廊坊市安次区瑞雪道 29 号龙河高新区科技成果孵化园 3 号楼</span><span class="ko">중국 허베이성 랑팡시 안치구 루이쉐 도 29번</span><span class="th">Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China</span></div>
+      <div>Davwill@foxmail.com · +86 188 7501 8254 · +66 064 483 2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.body.dataset.lang=l;
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+  document.querySelectorAll('#fLine option').forEach(function(o){
+    o.textContent=o.getAttribute('data-'+l)||o.getAttribute('data-en');
+  });
+  try{localStorage.setItem('dy_lang',l);}catch(e){}
+}
+(function(){try{var s=localStorage.getItem('dy_lang');if(s)setLang(s);}catch(e){}})();
+function sendInquiry(ev){
+  ev.preventDefault();
+  var l=document.body.dataset.lang;
+  var v=function(id){return (document.getElementById(id).value||'').trim();};
+  var line=document.getElementById('fLine');
+  var li=line.options[line.selectedIndex].text;
+  var subj=(l==='zh'?'询盘：':l==='ko'?'문의:':l==='th'?'สอบถาม:':'Inquiry: ')+li+(v('fPort')?' | '+v('fPort'):'');
+  var labels={zh:['姓名：','公司：','联系方式：','产品线：','目的港：','需求：'],ko:['성함:','회사:','연락처:','제품:','목적항:','문의 내용:'],th:['ชื่อ:','บริษัท:','ช่องทางติดต่อ:','ผลิตภัณฑ์:','ท่าเรือ:','รายละเอียด:'],en:['Name: ','Company: ','Contact: ','Product line: ','Destination port: ','Requirement: ']}[l];
+  var rows=[labels[0]+v('fName'),labels[1]+v('fCo'),labels[2]+v('fContact'),labels[3]+li,labels[4]+v('fPort'),labels[5]+v('fMsg')];
+  window.location.href='mailto:Davwill@foxmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(rows.join('\n'));
+  return false;
+}
+</script>
+</body>
+</html>
