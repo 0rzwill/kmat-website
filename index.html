@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KMAT · AI Visual Sorting Specialist</title>
 <meta name="description" content="KMAT manufactures AI optical sorters and graders for food and industry — dehydrated vegetables, nuts, herbs, produce, meat, seafood, pickled foods, candies, pet food and nori.">
-<meta name="theme-color" content="#0B171D">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://www.kmatvision.com/">
 <link rel="icon" type="image/png" href="assets/logo-kmat-HD.png">
 <link rel="apple-touch-icon" href="assets/logo-kmat-HD.png">
@@ -24,9 +24,9 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Serif+SC:wght@600;900&display=swap">
 <style>
   :root{
-    --bg:#0A151B; --deep:#0D1F28; --navy:#12354A; --panel:#172C35; --panel-2:#1C3540;
-    --line:#2A434D; --text:#F3F6F5; --text-2:#D7E3E7; --muted:#A7BEC6;
-    --teal:#0E7077; --teal-d:#0A555B; --blue:#1B5280; --gold:#B99A52;
+    --bg:#FFFFFF; --deep:#F5F5F7; --navy:#ECECEF; --panel:#FFFFFF; --panel-2:#F5F5F7;
+    --line:#E5E5EA; --text:#1D1D1F; --text-2:#3C3C43; --muted:#6E6E73;
+    --teal:#0E7077; --teal-d:#0A555B; --blue:#1B5280; --gold:#8A6D2F;
     --maxw:1200px;
     --sans:"Noto Sans SC","Noto Sans KR","Noto Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
   }
@@ -49,15 +49,15 @@
   .sec-head p{margin-top:12px;color:var(--muted)}
   .sec-head .eyebrow{margin-bottom:12px}
 
-  .topbar{background:var(--deep);color:rgba(255,255,255,.72);font-size:12.5px}
+  .topbar{background:var(--deep);color:var(--text-2);font-size:12.5px}
   .topbar-in{display:flex;justify-content:space-between;align-items:center;padding:7px 28px;max-width:var(--maxw);margin:0 auto;gap:16px;flex-wrap:wrap}
   .topbar .contacts{display:flex;gap:18px;flex-wrap:wrap}
-  .topbar a:hover{color:#fff}
+  .topbar a:hover{color:var(--text)}
   .lang{display:flex;gap:2px}
-  .lang button{background:transparent;border:0;color:rgba(255,255,255,.72);font:inherit;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:32px;min-width:44px}
+  .lang button{background:transparent;border:0;color:var(--text-2);font:inherit;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:32px;min-width:44px}
   .lang button.on{background:var(--teal);color:#fff}
 
-  header.nav{background:rgba(13,31,40,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+  header.nav{background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
   .nav-in{max-width:var(--maxw);margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:30px}
   .brand{display:flex;align-items:center;gap:13px}
   .brand img{height:36px;width:auto}
@@ -66,32 +66,32 @@
   .brand .bt span{font-size:10.5px;color:var(--muted);letter-spacing:.05em}
   nav.links{margin-left:auto;display:flex;gap:24px;align-items:center}
   nav.links a{font-size:14px;font-weight:500;color:var(--text-2);padding:10px 4px;border-bottom:2px solid transparent;min-height:44px;display:inline-flex;align-items:center}
-  nav.links a:hover{color:#fff;border-bottom-color:var(--teal)}
-  nav.links a.active{color:#fff;border-bottom-color:var(--teal)}
+  nav.links a:hover{color:var(--text);border-bottom-color:var(--teal)}
+  nav.links a.active{color:var(--text);border-bottom-color:var(--teal)}
   .nav-cta{background:var(--teal);color:#fff!important;padding:10px 20px!important;border-radius:12px}
   .nav-cta:hover{background:var(--teal-d);border-bottom-color:var(--teal-d)!important}
-  .f-error{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:rgba(176,58,58,.16);border:1px solid rgba(176,58,58,.45);color:#F2B6B6;font-size:13px}
+  .f-error{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:rgba(176,58,58,.10);border:1px solid rgba(176,58,58,.35);color:#B03A3A;font-size:13px}
   .f input.err,.f select.err,.f textarea.err{border-color:#B03A3A!important}
 
-  .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--deep) 0%,var(--navy) 55%,#1B4A5E 100%);color:#F4F1E8}
-  .hero .bg{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:center;opacity:.5;mask-image:linear-gradient(90deg,transparent 0%,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,31,40,.15) 0%,rgba(11,23,29,.95) 100%)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#FFFFFF 0%,#F5F5F7 60%,#ECEFF3 100%);color:var(--text)}
+  .hero .bg{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:center;opacity:.32;mask-image:linear-gradient(90deg,transparent 0%,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.92) 100%)}
   .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:80px 0 72px}
   .hero h1{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.2;margin:18px 0 22px}
-  .hero h1 em{font-style:normal;color:#7FD1C8}
-  .hero p{font-size:16px;color:rgba(244,241,232,.8);max-width:54ch;margin-bottom:30px}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero p{font-size:16px;color:var(--text-2);max-width:54ch;margin-bottom:30px}
   .hero .eyebrow{color:var(--gold)}
   .btns{display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:12px;font-size:14.5px;font-weight:600;transition:.2s;border:1px solid transparent;min-height:44px}
   .btn-teal{background:var(--teal);color:#fff}
   .btn-teal:hover{background:var(--teal-d)}
-  .btn-ghost{border-color:rgba(255,255,255,.35);color:#F4F1E8}
-  .btn-ghost:hover{border-color:#fff}
-  .hero-img{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--teal)}
+  .hero-img{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:22px}
   .hero-img img{border-radius:10px}
-  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid rgba(255,255,255,.12);padding:22px 0 0;margin-top:32px;opacity:.72}
-  .hero-stats div b{font-size:19px;display:block;letter-spacing:.04em}
-  .hero-stats div span{font-size:12.5px;color:rgba(244,241,232,.6)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding:22px 0 0;margin-top:32px;opacity:.9}
+  .hero-stats div b{font-size:19px;display:block;letter-spacing:.04em;color:var(--text)}
+  .hero-stats div span{font-size:12.5px;color:var(--muted)}
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:1fr 1fr}.hero .bg{opacity:.25}}
 
   .line-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
@@ -145,8 +145,8 @@
   .std-table .t-class strong{font-size:13.5px;color:var(--text)}
   .std-table .t-std{color:var(--muted);font-size:12.5px;line-height:1.55}
   .tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-  .tag.eject{background:rgba(178,58,58,.18);color:#E88B8B}
-  .tag.keep{background:rgba(14,112,119,.22);color:#5FC4CB}
+  .tag.eject{background:rgba(178,58,58,.10);color:#B03A3A}
+  .tag.keep{background:rgba(14,112,119,.10);color:#0E7077}
   .note{color:var(--muted);font-size:12.5px;margin-top:14px;line-height:1.6}
 
   .adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
@@ -169,24 +169,24 @@
   .partner-card{border:1px solid var(--line);border-radius:16px;padding:28px 26px;background:var(--panel);position:relative;display:flex;flex-direction:column}
   .p-icon{width:48px;height:48px;border-radius:13px;background:var(--panel-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
   .p-icon svg{width:24px;height:24px}
-  .p-icon.t-teal{color:#2FA9A8}
-  .p-icon.t-blue{color:#5B9BD5}
+  .p-icon.t-teal{color:#0E7077}
+  .p-icon.t-blue{color:#1B5280}
   .p-icon.t-gold{color:var(--gold)}
   .partner-card .p-idx{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
-  .partner-card h3{font-size:17px;margin:10px 0 10px;color:#fff}
+  .partner-card h3{font-size:17px;margin:10px 0 10px;color:var(--text)}
   .partner-card p{font-size:13.5px;color:var(--muted);line-height:1.7}
   .p-points{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);display:grid;gap:11px;list-style:none}
   .p-points li{display:flex;gap:10px;font-size:13px;color:var(--text-2);line-height:1.55}
   .p-points li::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-top:7px}
-  .p-points li b{color:#fff;font-weight:600}
+  .p-points li b{color:var(--text);font-weight:600}
   .partner-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-  .partner-tags span{border:1px solid rgba(14,112,119,.5);background:rgba(14,112,119,.12);color:#9FD9D2;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500}
+  .partner-tags span{border:1px solid rgba(14,112,119,.35);background:rgba(14,112,119,.08);color:var(--teal);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500}
   .partner-note{margin-top:26px;color:var(--text-2);font-size:15px;max-width:760px}
   .partner-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .co-builder{margin-top:26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--panel-2),var(--panel));padding:22px 26px}
   .cb-brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
   .cb-mark{height:34px;width:auto}
-  .cb-name{font-weight:900;font-size:18px;color:#fff;letter-spacing:.02em}
+  .cb-name{font-weight:900;font-size:18px;color:var(--text);letter-spacing:.02em}
   .cb-link{flex:0 0 auto;display:flex;align-items:center;justify-content:center}
   .cb-link svg{width:44px;height:24px}
   .cb-text{flex:1 1 260px;min-width:240px}
@@ -196,7 +196,7 @@
   .cb-badge{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:11px 14px;background:var(--panel-2)}
   .cb-badge svg{width:20px;height:20px;color:var(--teal);flex:0 0 auto}
   .cb-badge .cb-b-txt{font-size:12px;color:var(--muted);line-height:1.35}
-  .cb-badge .cb-b-txt b{display:block;font-size:12.5px;color:#fff;font-weight:700;margin-bottom:2px}
+  .cb-badge .cb-b-txt b{display:block;font-size:12.5px;color:var(--text);font-weight:700;margin-bottom:2px}
 
   /* SOWF build-out model */
   .sowf{margin-top:48px}
@@ -218,7 +218,7 @@
   .sowf-badge{width:46px;height:46px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:var(--teal)}
   .sowf-card.t4 .sowf-badge{background:rgba(201,164,76,.14);border-color:rgba(201,164,76,.5);color:var(--gold)}
   .sowf-tier{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .sowf-card h4{font-size:16px;margin:6px 0 8px;color:#fff}
+  .sowf-card h4{font-size:16px;margin:6px 0 8px;color:var(--text)}
   .sowf-role{font-size:13px;color:var(--muted);line-height:1.65}
   .sowf-split{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:12px}
   .sowf-split .row b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;font-weight:700}
@@ -241,7 +241,7 @@
   .lb-img-wrap{max-width:min(1100px,92vw);max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:12px}
   .lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
   .lb-cap{color:var(--text-2);font-size:14px;text-align:center;line-height:1.5}
-  .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+  .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
   .lb-btn:hover{background:var(--teal-d)}
   .lb-btn.prev{left:18px}.lb-btn.next{right:18px}
   .lb-close{position:absolute;top:20px;right:20px;transform:none;font-size:24px}
@@ -278,7 +278,7 @@
   /* GATE MODAL */
   .gate-overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,15,19,.78);backdrop-filter:blur(4px)}
   .gate-overlay.open{display:flex}
-  .gate-modal{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .gate-modal{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:0 24px 60px rgba(15,30,40,.18)}
   .gate-modal h3{margin-bottom:4px}
   .gate-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:12px 0 20px;padding:12px 14px;background:var(--panel-2);border-left:3px solid var(--gold);border-radius:8px}
   .gate-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--text-2);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -286,7 +286,7 @@
   .gate-actions{display:flex;gap:12px;margin-top:8px}
   .gate-actions .btn{flex:1;min-height:46px;justify-content:center}
   .gate-note-ok{font-size:13px;color:var(--text-2);line-height:1.7;margin:8px 0 0}
-  #toTop{position:fixed;right:24px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--teal);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  #toTop{position:fixed;right:24px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--teal);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(15,30,40,.2)}
   #toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
   #toTop:hover{background:var(--teal-d)}
 
@@ -302,18 +302,18 @@
   .cert-cap h5{font-size:13px;font-weight:600;color:var(--text)}
   .cert-cap p{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5}
 
-  .service{background:linear-gradient(135deg,var(--deep) 0%,var(--navy) 100%);color:#F4F1E8}
-  .service h2{color:#fff}
-  .service p{color:rgba(244,241,232,.78);margin-top:14px}
+  .service{background:var(--deep);color:var(--text)}
+  .service h2{color:var(--text)}
+  .service p{color:var(--muted);margin-top:14px}
   .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
-  .svc{border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:26px}
-  .svc h3{color:#fff;margin-bottom:8px}
-  .svc p{font-size:14px;margin-top:0}
-  .quote{margin-top:34px;font-size:18px;color:#E6CC86;border-top:1px solid rgba(255,255,255,.15);padding-top:26px}
+  .svc{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--panel)}
+  .svc h3{color:var(--text);margin-bottom:8px}
+  .svc p{font-size:14px;margin-top:0;color:var(--text-2)}
+  .quote{margin-top:34px;font-size:18px;color:var(--gold);border-top:1px solid var(--line);padding-top:26px}
 
   .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
   .c-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 32px}
-  .c-card h3{color:#fff;font-size:22px}
+  .c-card h3{color:var(--text);font-size:22px}
   .c-card .role{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:6px 0 24px}
   .c-row{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:14.5px}
   .c-row b{flex:0 0 110px;color:var(--muted);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
@@ -345,14 +345,28 @@
   .f textarea{resize:vertical;min-height:90px}
   form.inq button{width:100%;cursor:pointer}
 
-  footer{background:#07131A;color:rgba(255,255,255,.6);padding:46px 0 30px;font-size:13px}
-  .f-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer{background:var(--deep);color:var(--text-2);padding:46px 0 30px;font-size:13px}
+  .f-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line)}
   .f-top img{height:32px}
   .f-links{display:flex;gap:22px;flex-wrap:wrap}
-  .f-links a:hover{color:#fff}
+  .f-links a:hover{color:var(--text)}
   .f-social{display:flex;gap:20px;flex-wrap:wrap;padding:18px 0 0}
   .f-social a{display:inline-flex;align-items:center;gap:7px;min-height:36px}
-  .f-social a:hover{color:#fff}
+  .f-social a:hover{color:var(--text)}
+
+  /* SOCIAL MATRIX */
+  .social{padding:56px 0}
+  .social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .social-card{display:flex;align-items:center;gap:15px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:transform .25s cubic-bezier(.32,.72,0,1),border-color .25s,box-shadow .25s}
+  .social-card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 10px 28px rgba(15,30,40,.10)}
+  .social-ic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--panel-2)}
+  .social-ic svg{width:26px;height:26px;display:block}
+  .social-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .social-meta b{font-size:15px;font-weight:600;color:var(--text)}
+  .social-meta span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .social-arrow{flex:0 0 auto;color:var(--muted);font-size:18px}
+  .social-card:hover .social-arrow{color:var(--teal)}
+  @media(max-width:760px){.social-grid{grid-template-columns:1fr}}
   .f-bot{padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.9}
 
   @media(max-width:960px){
@@ -431,9 +445,6 @@
 <div class="topbar">
   <div class="topbar-in">
     <div class="contacts">
-      <a href="https://www.youtube.com/@kmat.vision" target="_blank" rel="noopener"><span class="en">YouTube channel</span><span class="zh">YouTube 频道</span><span class="ko">유튜브 채널</span><span class="th">ช่อง YouTube</span></a>
-      <a href="https://x.com/kmatvision" target="_blank" rel="noopener"><span class="en">X (Twitter)</span><span class="zh">X（推特）</span><span class="ko">X (트위터)</span><span class="th">X (Twitter)</span></a>
-      <a href="https://wa.me/8618875018254" target="_blank" rel="noopener"><span class="en">WhatsApp / WeChat +86 188 7501 8254</span><span class="zh">微信 / WhatsApp +86 188 7501 8254</span><span class="ko">WhatsApp / WeChat +86 188 7501 8254</span><span class="th">WhatsApp / WeChat +86 188 7501 8254</span></a>
       <a href="tel:+660644832026"><span class="en">+66 064 483 2026</span><span class="zh">+66 064 483 2026（泰国）</span><span class="ko">+66 064 483 2026 (태국)</span><span class="th">+66 064 483 2026 (ไทย)</span></a>
       <a href="mailto:Davwill@foxmail.com"><span class="en">Davwill@foxmail.com</span><span class="zh">Davwill@foxmail.com</span><span class="ko">Davwill@foxmail.com</span><span class="th">Davwill@foxmail.com</span></a>
       <a href="mailto:orzwill@gmail.com"><span class="en">orzwill@gmail.com</span><span class="zh">orzwill@gmail.com</span><span class="ko">orzwill@gmail.com</span><span class="th">orzwill@gmail.com</span></a>
@@ -451,7 +462,7 @@
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="#top">
-      <img decoding="async" loading="eager" src="assets/logo-kmat-white.png" alt="KMAT">
+      <img decoding="async" loading="eager" src="assets/logo-kmat.png" alt="KMAT">
       <span class="bt"><b>KMAT</b><span>AI Visual Sorting</span></span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
@@ -496,6 +507,40 @@
         </div>
       </div>
       <div class="hero-img"><img decoding="async" loading="eager" src="assets/korea/hero_shot_white.jpg" alt="KMAT AI optical sorting machine, stainless steel unit on clean studio background"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL MATRIX -->
+<section class="social" id="social">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">Follow KMAT</span><span class="zh">关注 KMAT</span><span class="ko">KMAT 팔로우</span><span class="th">ติดตาม KMAT</span></div>
+      <h2><span class="en">Follow KMAT on our channels</span><span class="zh">在我们的官方账号关注 KMAT</span><span class="ko">KMAT 공식 채널을 팔로우하세요</span><span class="th">ติดตาม KMAT ผ่านช่องทางของเรา</span></h2>
+      <p><span class="en">Watch machine footage and latest updates on our channels; reach us on WhatsApp or WeChat.</span><span class="zh">在频道查看设备实拍与最新动态，也可通过 WhatsApp / 微信直接联系。</span><span class="ko">채널에서 기계 실기 영상과 최신 소식을 확인하고 WhatsApp·WeChat으로 문의하세요.</span><span class="th">ชมวิดีโอเครื่องและอัปเดตล่าสุดในช่องทาง ติดต่อได้ทาง WhatsApp หรือ WeChat</span></p>
+    </div>
+    <div class="social-grid">
+      <a class="social-card" href="https://www.youtube.com/@kmat.vision" target="_blank" rel="noopener" aria-label="KMAT on YouTube">
+        <span class="social-ic">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="4" fill="#FF0000"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#fff"/></svg>
+        </span>
+        <span class="social-meta"><b>YouTube</b><span>@kmat.vision</span></span>
+        <span class="social-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="social-card" href="https://x.com/kmatvision" target="_blank" rel="noopener" aria-label="KMAT on X">
+        <span class="social-ic">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.6 4.8H5.8l10.9 14.3z" fill="#1D1D1F"/></svg>
+        </span>
+        <span class="social-meta"><b>X (Twitter)</b><span>@kmatvision</span></span>
+        <span class="social-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="social-card" href="https://wa.me/8618875018254" target="_blank" rel="noopener" aria-label="KMAT on WhatsApp or WeChat">
+        <span class="social-ic">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.9 1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.3.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.2 3.7a11 11 0 0 0 4.3 4.3c1.6.9 2.8.7 3.7.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3z" fill="#25D366"/></svg>
+        </span>
+        <span class="social-meta"><b>WhatsApp / WeChat</b><span>+86 188 7501 8254</span></span>
+        <span class="social-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
@@ -952,14 +997,14 @@
     </div>
     <div class="co-builder">
       <div class="cb-brand">
-        <img class="cb-mark" decoding="async" src="assets/logo-kmat-white.png" alt="KMAT">
+        <img class="cb-mark" decoding="async" src="assets/logo-kmat.png" alt="KMAT">
         <span class="cb-name">KMAT</span>
       </div>
       <div class="cb-link" aria-hidden="true">
         <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <line x1="2" y1="12" x2="17" y2="12" stroke="#0E7077" stroke-width="2"/>
-          <line x1="31" y1="12" x2="46" y2="12" stroke="#263D47" stroke-width="2" stroke-dasharray="3 3"/>
-          <circle cx="24" cy="12" r="5" stroke="#C9A44C" stroke-width="2" fill="#162A33"/>
+          <line x1="31" y1="12" x2="46" y2="12" stroke="#C7CDD2" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="24" cy="12" r="5" stroke="#8A6D2F" stroke-width="2" fill="#FFFFFF"/>
           <path d="M21.6 12h4.8M24 9.6v4.8" stroke="#C9A44C" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
       </div>
@@ -1285,7 +1330,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <img decoding="async" loading="lazy" src="assets/logo-kmat-white.png" alt="KMAT">
+      <img decoding="async" loading="lazy" src="assets/logo-kmat.png" alt="KMAT">
       <div class="f-links">
         <a href="#about"><span class="en">About</span><span class="zh">关于</span><span class="ko">소개</span><span class="th">เกี่ยวกับ</span></a>
         <a href="#products"><span class="en">Products</span><span class="zh">产品</span><span class="ko">제품</span><span class="th">ผลิตภัณฑ์</span></a>
