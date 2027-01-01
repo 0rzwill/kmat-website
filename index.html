@@ -182,7 +182,9 @@
   .cb-text{flex:1 1 260px;min-width:240px}
   .cb-text .cb-tag{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
   .cb-text p{font-size:15px;color:var(--text-2);line-height:1.6}
-  .cb-slot{flex:0 0 auto;width:54px;height:54px;border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px;font-weight:700}
+  .cb-slot{flex:0 0 auto;width:64px;height:64px;border:1.5px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted)}
+  .cb-slot svg{width:24px;height:24px}
+  .cb-slot span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
   /* SOWF build-out model */
   .sowf{margin-top:48px}
@@ -208,6 +210,15 @@
   .sowf-split .row b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;font-weight:700}
   .sowf-split .row span{font-size:12.5px;color:var(--text-2);line-height:1.6}
   .sowf-note{margin-top:22px;color:var(--text-2);font-size:14.5px;max-width:760px}
+  .showroom{margin-top:28px}
+  .showroom-head{margin-bottom:16px;max-width:720px}
+  .showroom-head .eyebrow{margin-bottom:8px}
+  .showroom-head h3{font-size:18px;color:var(--text)}
+  .showroom-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .sh-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .sh-item .sh-img{aspect-ratio:4/3;overflow:hidden;background:var(--panel-2)}
+  .sh-item .sh-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .sh-cap{padding:10px 12px;font-size:12.5px;color:var(--muted);text-align:center}
   #toTop{position:fixed;right:24px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--teal);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   #toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
   #toTop:hover{background:var(--teal-d)}
@@ -276,6 +287,7 @@
     .sowf-card.t2,.sowf-card.t3,.sowf-card.t4{margin-top:0}
     .line-grid,.sol-grid,.partner-grid,.adv-grid,.ai-grid{grid-template-columns:1fr 1fr}
     .app-grid,.prod-grid,.facility-grid,.c-grid,.about-grid{grid-template-columns:1fr}
+    .showroom-grid{grid-template-columns:repeat(3,1fr)}
     .detail-grid{grid-template-columns:1fr 1fr}
     .cert-grid{grid-template-columns:repeat(2,1fr)}
     .std-table{display:block;overflow-x:auto}
@@ -287,6 +299,7 @@
   @media(max-width:640px){
     .sowf-grid{grid-template-columns:1fr}
     .line-grid,.sol-grid,.partner-grid,.adv-grid,.detail-grid,.ai-grid,.cert-grid{grid-template-columns:1fr}
+    .showroom-grid{grid-template-columns:repeat(2,1fr)}
     .co-builder{flex-direction:column;align-items:flex-start;gap:16px}
     .cb-slot{display:none}
   }
@@ -780,7 +793,13 @@
         <p class="cb-tag"><span class="en">Joint build-out</span><span class="zh">联手共建</span><span class="ko">공동 구축</span><span class="th">สร้างร่วมกัน</span></p>
         <p><span class="en">Ready to build the regional system together with our next strategic partner.</span><span class="zh">等待与下一位战略伙伴联手，共建区域合作体系。</span><span class="ko">다음 전략 파트너와 함께 지역 협력 체계를 구축합니다.</span><span class="th">พร้อมร่วมสร้างระบบความร่วมมือภูมิภาคกับพันธมิตรเชิงกลยุทธ์รายต่อไป</span></p>
       </div>
-      <div class="cb-slot" aria-hidden="true">+</div>
+      <div class="cb-slot" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="7" width="9" height="9" rx="1.5" stroke="currentColor" stroke-dasharray="2.5 2.5"/>
+          <rect x="12" y="3" width="9" height="9" rx="1.5" stroke="currentColor" stroke-dasharray="2.5 2.5" opacity=".7"/>
+        </svg>
+        <span>Partner</span>
+      </div>
     </div>
     <div class="partner-grid">
       <div class="partner-card">
@@ -852,6 +871,19 @@
         </div>
       </div>
       <p class="sowf-note"><span class="en">Each level is built jointly — shared investment, shared growth, shared return.</span><span class="zh">每一级都由双方共建：共担投入、共同成长、共享回报。</span><span class="ko">각 단계는 공동으로 구축합니다 — 투자도 함께, 성장도 함께, 성과도 함께.</span><span class="th">แต่ละระดับสร้างร่วมกัน — ลงทุนร่วม เติบโตร่วม แบ่งปันผลตอบแทนร่วม</span></p>
+      <div class="showroom">
+        <div class="showroom-head">
+          <div class="eyebrow">Tier 1 · Showroom</div>
+          <h3><span class="en">Showroom views &amp; samples</span><span class="zh">展厅实拍与样本</span><span class="ko">쇼룸 현장·샘플</span><span class="th">มุมโชว์รูมและตัวอย่าง</span></h3>
+        </div>
+        <div class="showroom-grid">
+          <figure class="sh-item"><div class="sh-img"><img decoding="async" loading="lazy" src="assets/showroom/showroom_brand_banner.jpg" alt="KMAT brand and machine lineup"></div><div class="sh-cap">Brand &amp; machine lineup</div></figure>
+          <figure class="sh-item"><div class="sh-img"><img decoding="async" loading="lazy" src="assets/showroom/showroom_floor_machine.jpg" alt="KMAT sorter on the showroom floor"></div><div class="sh-cap">On-site machine view</div></figure>
+          <figure class="sh-item"><div class="sh-img"><img decoding="async" loading="lazy" src="assets/showroom/showroom_dehydrated.jpg" alt="Dried and dehydrated samples"></div><div class="sh-cap">Dehydrated samples</div></figure>
+          <figure class="sh-item"><div class="sh-img"><img decoding="async" loading="lazy" src="assets/showroom/showroom_bamboo_shoot.jpg" alt="Bamboo shoot strip samples"></div><div class="sh-cap">Bamboo shoot strips</div></figure>
+          <figure class="sh-item"><div class="sh-img"><img decoding="async" loading="lazy" src="assets/showroom/showroom_packaged.jpg" alt="Packaged sample bags"></div><div class="sh-cap">Packaged samples</div></figure>
+        </div>
+      </div>
     </div>
     <div class="partner-tags">
       <span><span class="en">Regional exclusive authorization</span><span class="zh">区域独家排他授权</span><span class="ko">지역 독점·배타적 권한</span><span class="th">สิทธิ์ผู้แทนเฉพาะภูมิภาค</span></span>
