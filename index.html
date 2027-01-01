@@ -1552,7 +1552,7 @@ function sendInquiry(ev){
     var sub=isProd
       ? '<span class="en">Request access to watch this customer line.</span><span class="zh">申请开通后查看该客户产线视频。</span><span class="ko">접근 요청 후 고객 생산 라인 영상을 시청하세요.</span><span class="th">ขอสิทธิ์แล้วจึงดูวิดีโอสายการผลิตของลูกค้า</span>'
       : '<span class="en">Complete the brief form to watch this footage.</span><span class="zh">填写简单表单后即可观看。</span><span class="ko">간단한 폼을 작성하면 시청할 수 있습니다.</span><span class="th">กรอกแบบฟอร์มสั้นๆ เพื่อดูวิดีโอ</span>';
-    var thumb=isProd?'':'<img class="ph-thumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+vid+'/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg\'">';
+    var thumb=isProd?'':'<img class="ph-thumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+vid+'/maxresdefault.jpg" onload="if(this.naturalWidth<200&&/maxresdefault/.test(this.src)){this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg\'}" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg\'">';
     var mask=isProd?'':'<span class="ph-mask"></span>';
     fr.innerHTML='<button class="video-placeholder gate-play" type="button" data-vid="'+vid+'">'+
       thumb+mask+
