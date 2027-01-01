@@ -157,6 +157,16 @@
   .tag.keep{background:rgba(14,112,119,.10);color:#0E7077}
   .note{color:var(--muted);font-size:12.5px;margin-top:14px;line-height:1.6}
 
+  /* REPRESENTATIVE CUSTOMERS */
+  .cust-wrap{margin-top:42px}
+  .cust-head{margin-bottom:20px}
+  .cust-head h3{font-size:19px;color:var(--text);margin-top:10px}
+  .cust-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .cust-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 14px;display:flex;align-items:center;justify-content:center;min-height:88px}
+  .cust-card img{max-width:100%;max-height:50px;object-fit:contain}
+  @media(max-width:1000px){.cust-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.cust-grid{grid-template-columns:repeat(2,1fr)}}
+
   .adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
   .adv-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:28px}
   .adv-card .n{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.14em}
@@ -243,7 +253,8 @@
   .sh-cap{padding:10px 12px;font-size:12.5px;color:var(--muted);text-align:center}
 
   /* LIGHTBOX */
-  .lb-target{cursor:zoom-in}
+  .lb-target{cursor:zoom-in;transition:opacity .2s ease,transform .2s ease}
+  .lb-target:hover{opacity:.9}
   .lb{position:fixed;inset:0;z-index:100;background:rgba(6,15,19,.94);display:none;align-items:center;justify-content:center;padding:32px}
   .lb.open{display:flex}
   .lb-img-wrap{max-width:min(1100px,92vw);max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -1069,6 +1080,27 @@
         </div>
       </div>
     </div>
+    <div class="cust-wrap">
+      <div class="cust-head">
+        <div class="eyebrow"><span class="en">Representative customers</span><span class="zh">代表客户</span><span class="ko">대표 고객</span><span class="th">ลูกค้าตัวแทน</span></div>
+        <h3><span class="en">Producers KMAT works with</span><span class="zh">KMAT 服务过的食品生产企业</span><span class="ko">KMAT과 함께하는 생산 고객</span><span class="th">ผู้ผลิตที่ KMAT ให้บริการ</span></h3>
+      </div>
+      <div class="cust-grid">
+        <div class="cust-card"><img src="assets/partners/cp.png" alt="CP Foods" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/wanchai.png" alt="Wanchai Ferry" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/bcfoods.png" alt="BCFoods" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/uni.png" alt="Uni-President" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/masterkong.png" alt="Master Kong" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/hsintungyang.png" alt="Hsin Tung Yang" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/anjoy.png" alt="Anjoy" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/sanquan.png" alt="Sanquan" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/synear.png" alt="Synear" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/haixin.png" alt="Haixin" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/withme.png" alt="Withme" loading="lazy" decoding="async"></div>
+        <div class="cust-card"><img src="assets/partners/xinxing.png" alt="Xinxing Food" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="note"><span class="en">Representative customers from the KMAT brochure; specific on-site references are available on request.</span><span class="zh">摘自 KMAT 宣传册的代表客户，具体现场案例可按需提供。</span><span class="ko">KMAT 브로셔 기준 대표 고객입니다. 현장 레퍼런스는 요청 시 제공됩니다.</span><span class="th">ลูกค้าตัวแทนจากโบรชัวร์ KMAT กรณีศึกษาจากไซต์งานจริงตามคำขอ</span></div>
+    </div>
     <div class="partner-grid">
       <div class="partner-card">
         <div class="p-icon t-teal">
@@ -1476,8 +1508,8 @@ function sendInquiry(ev){
 (function(){
   var all=[].slice.call(document.querySelectorAll('img')).filter(function(im){
     var s=(im.getAttribute('src')||'').toLowerCase(),cls=(im.className||'').toString().toLowerCase();
-    if(/logo|avatar|icon|qr/.test(s))return false;
-    if(/\bbg\b|bc-logo|cb-mark|ph-thumb/.test(cls))return false;
+    if(/logo|avatar|icon|qr|partners\//.test(s))return false;
+    if(/\bbg\b|bc-logo|cb-mark|ph-thumb|cust-card/.test(cls))return false;
     return true;
   });
   if(!all.length)return;
