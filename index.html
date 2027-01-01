@@ -23,9 +23,9 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Serif+SC:wght@600;900&display=swap">
 <style>
   :root{
-    --bg:#0B171D; --deep:#0D1F28; --navy:#12354A; --panel:#162A33; --panel-2:#1B333D;
-    --line:#263D47; --text:#F3F6F5; --text-2:#D7E3E7; --muted:#9DB4BC;
-    --teal:#0E7077; --teal-d:#0A555B; --blue:#1A558A; --gold:#C9A44C;
+    --bg:#0A151B; --deep:#0D1F28; --navy:#12354A; --panel:#172C35; --panel-2:#1C3540;
+    --line:#2A434D; --text:#F3F6F5; --text-2:#D7E3E7; --muted:#A7BEC6;
+    --teal:#0E7077; --teal-d:#0A555B; --blue:#1B5280; --gold:#B99A52;
     --maxw:1200px;
     --sans:"Noto Sans SC","Noto Sans KR","Noto Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
   }
@@ -88,8 +88,8 @@
   .btn-ghost:hover{border-color:#fff}
   .hero-img{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px}
   .hero-img img{border-radius:10px}
-  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid rgba(255,255,255,.14);padding:26px 0 0;margin-top:40px}
-  .hero-stats div b{font-size:26px;display:block}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid rgba(255,255,255,.12);padding:22px 0 0;margin-top:32px;opacity:.72}
+  .hero-stats div b{font-size:19px;display:block;letter-spacing:.04em}
   .hero-stats div span{font-size:12.5px;color:rgba(244,241,232,.6)}
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:1fr 1fr}.hero .bg{opacity:.25}}
 
@@ -348,6 +348,9 @@
   .f-top img{height:32px}
   .f-links{display:flex;gap:22px;flex-wrap:wrap}
   .f-links a:hover{color:#fff}
+  .f-social{display:flex;gap:20px;flex-wrap:wrap;padding:18px 0 0}
+  .f-social a{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+  .f-social a:hover{color:#fff}
   .f-bot{padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.9}
 
   @media(max-width:960px){
@@ -399,6 +402,7 @@
   "logo": "https://www.kmatvision.com/assets/logo-kmat-HD.png",
   "email": ["Davwill@foxmail.com", "orzwill@gmail.com"],
   "telephone": ["+86 188 7501 8254", "+66 064 483 2026"],
+  "sameAs": ["https://www.youtube.com/@kmat.vision"],
   "address": [
     {
       "@type": "PostalAddress",
@@ -425,6 +429,7 @@
 <div class="topbar">
   <div class="topbar-in">
     <div class="contacts">
+      <a href="https://www.youtube.com/@kmat.vision" target="_blank" rel="noopener"><span class="en">YouTube channel</span><span class="zh">YouTube 频道</span><span class="ko">유튜브 채널</span><span class="th">ช่อง YouTube</span></a>
       <a href="https://wa.me/8618875018254" target="_blank" rel="noopener"><span class="en">WhatsApp / WeChat +86 188 7501 8254</span><span class="zh">微信 / WhatsApp +86 188 7501 8254</span><span class="ko">WhatsApp / WeChat +86 188 7501 8254</span><span class="th">WhatsApp / WeChat +86 188 7501 8254</span></a>
       <a href="tel:+660644832026"><span class="en">+66 064 483 2026</span><span class="zh">+66 064 483 2026（泰国）</span><span class="ko">+66 064 483 2026 (태국)</span><span class="th">+66 064 483 2026 (ไทย)</span></a>
       <a href="mailto:Davwill@foxmail.com"><span class="en">Davwill@foxmail.com</span><span class="zh">Davwill@foxmail.com</span><span class="ko">Davwill@foxmail.com</span><span class="th">Davwill@foxmail.com</span></a>
@@ -584,12 +589,12 @@
     </div>
 
     <div class="video-grid" id="vGrid">
-      <div class="video-cell" data-vtype="trial" data-mat="pickle" data-vid="xUMdYpsgWPo">
-        <div class="video-frame"><iframe title="KMAT sorter running on pickled vegetable chunks" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.youtube.com/embed/xUMdYpsgWPo?rel=0&playsinline=1"></iframe></div>
+      <div class="video-cell" data-vtype="trial" data-mat="pickle" data-vid="xUMdYpsgWPo" data-src="https://www.youtube.com/embed/xUMdYpsgWPo?rel=0&amp;playsinline=1" data-title="KMAT sorter running on pickled vegetable chunks">
+        <div class="video-frame"></div>
         <div class="video-cap"><b>Pickled vegetable chunks</b> — AI vision belt sorter, first feed pass.</div>
       </div>
-      <div class="video-cell" data-vtype="trial" data-mat="pickle" data-vid="sBu1-ocSIP8">
-        <div class="video-frame"><iframe title="KMAT sorter for pickled leafy greens, plastic and foreign rejection" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.youtube.com/embed/sBu1-ocSIP8?rel=0&playsinline=1"></iframe></div>
+      <div class="video-cell" data-vtype="trial" data-mat="pickle" data-vid="sBu1-ocSIP8" data-src="https://www.youtube.com/embed/sBu1-ocSIP8?rel=0&amp;playsinline=1" data-title="KMAT sorter for pickled leafy greens, plastic and foreign rejection">
+        <div class="video-frame"></div>
         <div class="video-cap"><b>Pickled leafy greens</b> — out-grade and foreign material rejection.</div>
       </div>
     </div>
@@ -1165,6 +1170,7 @@
 
       <div class="c-row"><b><span class="en">WhatsApp / WeChat</span><span class="zh">微信 / WhatsApp</span><span class="ko">WhatsApp / WeChat</span><span class="th">WhatsApp / WeChat</span></b><a href="https://wa.me/8618875018254" target="_blank" rel="noopener">+86 188 7501 8254</a></div>
       <div class="c-row"><b><span class="en">Email</span><span class="zh">邮箱</span><span class="ko">이메일</span><span class="th">อีเมล</span></b><span class="c-mails"><a href="mailto:Davwill@foxmail.com">Davwill@foxmail.com</a><span class="c-sep">·</span><a href="mailto:orzwill@gmail.com">orzwill@gmail.com</a></span></div>
+      <div class="c-row"><b><span class="en">YouTube</span><span class="zh">YouTube</span><span class="ko">유튜브</span><span class="th">YouTube</span></b><a href="https://www.youtube.com/@kmat.vision" target="_blank" rel="noopener">@kmat.vision</a></div>
       <div class="addr">
         <b>Headquarters · Langfang, China</b><br>
         Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China
@@ -1236,6 +1242,12 @@
         <a href="#service"><span class="en">Service</span><span class="zh">服务</span><span class="ko">서비스</span><span class="th">บริการ</span></a>
         <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span><span class="ko">문의</span><span class="th">ติดต่อ</span></a>
       </div>
+    </div>
+    <div class="f-social">
+      <a href="https://www.youtube.com/@kmat.vision" target="_blank" rel="noopener"><span class="en">YouTube</span><span class="zh">YouTube</span><span class="ko">유튜브</span><span class="th">YouTube</span></a>
+      <a href="https://wa.me/8618875018254" target="_blank" rel="noopener">WhatsApp / WeChat</a>
+      <a href="mailto:Davwill@foxmail.com">Davwill@foxmail.com</a>
+      <a href="mailto:orzwill@gmail.com">orzwill@gmail.com</a>
     </div>
     <div class="f-bot">
       <div>© 2026 KMAT · AI Visual Sorting · Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China</div>
@@ -1327,8 +1339,12 @@ function sendInquiry(ev){
 
 /* LIGHTBOX */
 (function(){
-  var SEL='.l-img img,.d-img img,.p-img img,.sh-img img,.f-img img,.cert-img img,.about-grid img';
-  var all=[].slice.call(document.querySelectorAll(SEL));
+  var all=[].slice.call(document.querySelectorAll('img')).filter(function(im){
+    var s=(im.getAttribute('src')||'').toLowerCase(),cls=(im.className||'').toString().toLowerCase();
+    if(/logo|avatar|icon|qr/.test(s))return false;
+    if(/\bbg\b|bc-logo|cb-mark/.test(cls))return false;
+    return true;
+  });
   if(!all.length)return;
   var lb=document.createElement('div');lb.className='lb';lb.id='lightbox';
   lb.innerHTML='<div class="lb-count" id="lbCount"></div>'
@@ -1406,7 +1422,7 @@ function sendInquiry(ev){
   overlay.innerHTML=
     '<div class="gate-modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">'+
       '<button class="gate-close" id="gateClose" aria-label="Close">×</button>'+
-      '<h3 id="gateTitle"><span class="en">Watch production footage</span><span class="zh">查看生产现场视频</span><span class="ko">생산 라인 영상 보기</span><span class="th">ดูวิดีโอสายการผลิตจริง</span></h3>'+
+      '<h3 id="gateTitle"><span class="en">Watch the footage</span><span class="zh">查看演示视频</span><span class="ko">영상 시청하기</span><span class="th">ดูวิดีโอ</span></h3>'+
       '<div class="gate-note"><span class="en">This footage is confidential reference material. Please provide your business details below; we grant access right after submission and use your details only for follow-up.</span><span class="zh">以下视频属于客户案例与实测参考资料，受数据保密保护。请填写业务信息，提交后我们将立即为您开通观看权限，信息仅用于业务对接。</span><span class="ko">해당 영상은 기밀 참고 자료입니다. 업무 정보를 입력해 주시면 제출 즉시 접근 권한을 드리고, 입력하신 정보는 후속 협의에만 사용합니다.</span><span class="th">วิดีโอเหล่านี้เป็นข้อมูลอ้างอิงที่เป็นความลับ กรุณากรอกข้อมูลธุรกิจ หลังส่งแล้วเราจะเปิดสิทธิ์ทันที และใช้ข้อมูลเพื่อติดต่อประสานงานเท่านั้น</span></div>'+
       '<form id="gateForm" onsubmit="return submitGate(event)">'+
         '<div class="f-row">'+
@@ -1463,18 +1479,34 @@ function sendInquiry(ev){
   document.getElementById('gCtype').addEventListener('change',syncPtype);
   syncPtype();
 
-  // Production cells: gate before play; trial cells play directly.
-  cells.forEach(function(c){
-    if(c.dataset.vtype!=='production')return;
+  // All footage gated: brief form unlocks; iframe injected after approval.
+  function injectFrame(c){
     var fr=c.querySelector('.video-frame');
-    if(!fr)return;
-    var vid=c.dataset.vid;
-    if(unlocked[vid])return;
+    if(!fr||!c.dataset.src)return;
+    var ifr=document.createElement('iframe');
+    ifr.title=c.dataset.title||'KMAT sorter footage';
+    ifr.loading='lazy';ifr.allowfullscreen='';ifr.referrerpolicy='no-referrer-when-downgrade';
+    ifr.src=c.dataset.src;
+    fr.innerHTML='';fr.appendChild(ifr);
+  }
+  function placeholder(c){
+    var fr=c.querySelector('.video-frame');if(!fr)return;
+    var vid=c.dataset.vid,isProd=c.dataset.vtype==='production';
+    var title=isProd
+      ? '<span class="en">Production line footage</span><span class="zh">生产现场视频</span><span class="ko">생산 라인 영상</span><span class="th">วิดีโอสายการผลิตจริง</span>'
+      : '<span class="en">Trial &amp; demo footage</span><span class="zh">试机演示视频</span><span class="ko">시험·데모 영상</span><span class="th">วิดีโอทดลอง·เดโม</span>';
+    var sub=isProd
+      ? '<span class="en">Request access to watch this customer line.</span><span class="zh">申请开通后查看该客户产线视频。</span><span class="ko">접근 요청 후 고객 생산 라인 영상을 시청하세요.</span><span class="th">ขอสิทธิ์แล้วจึงดูวิดีโอสายการผลิตของลูกค้า</span>'
+      : '<span class="en">Complete the brief form to watch this footage.</span><span class="zh">填写简单表单后即可观看。</span><span class="ko">간단한 폼을 작성하면 시청할 수 있습니다.</span><span class="th">กรอกแบบฟอร์มสั้นๆ เพื่อดูวิดีโอ</span>';
     fr.innerHTML='<button class="video-placeholder gate-play" type="button" data-vid="'+vid+'">'+
-      '<span class="ph-play">▶</span><span class="ph-title"><span class="en">Production line footage</span><span class="zh">生产现场视频</span><span class="ko">생산 라인 영상</span><span class="th">วิดีโอสายการผลิตจริง</span></span>'+
-      '<span class="ph-sub"><span class="en">Request access to watch this customer line.</span><span class="zh">申请开通后查看该客户产线视频。</span><span class="ko">접근 요청 후 고객 생산 라인 영상을 시청하세요.</span><span class="th">ขอสิทธิ์แล้วจึงดูวิดีโอสายการผลิตของลูกค้า</span></span></button>';
+      '<span class="ph-play">▶</span><span class="ph-title">'+title+'</span>'+
+      '<span class="ph-sub">'+sub+'</span></button>';
+  }
+  cells.forEach(function(c){
+    var vid=c.dataset.vid;
+    if(unlocked[vid]){injectFrame(c);}else{placeholder(c);}
   });
-  overlay.addEventListener('click',function(e){
+  document.addEventListener('click',function(e){
     var p=e.target.closest('.gate-play');
     if(p)openGate(p.dataset.vid);
   });
@@ -1501,6 +1533,8 @@ function sendInquiry(ev){
     window.location.href='mailto:Davwill@foxmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(rows.join('\n'));
     unlocked[currentVid]=true;
     try{sessionStorage.setItem(UNLOCK_KEY,JSON.stringify(unlocked));}catch(e){}
+    var cell=cells.find(function(c){return c.dataset.vid===currentVid;});
+    if(cell)injectFrame(cell);
     closeGate();
     return false;
   };
