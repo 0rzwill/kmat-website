@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KMAT · AI Visual Sorting Specialist</title>
 <meta name="description" content="KMAT manufactures AI optical sorters and graders for food and industry — dehydrated vegetables, nuts, herbs, produce, meat, seafood, pickled foods, candies, pet food and nori.">
+<meta name="theme-color" content="#0B171D">
+<link rel="canonical" href="https://0rzwill.github.io/kmat-website/">
+<link rel="icon" type="image/png" href="assets/logo-kmat-HD.png">
+<link rel="apple-touch-icon" href="assets/logo-kmat-HD.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0rzwill.github.io/kmat-website/">
+<meta property="og:title" content="KMAT · AI Visual Sorting Specialist">
+<meta property="og:description" content="KMAT designs and manufactures AI optical sorters and graders that remove foreign material and grade by quality for food and industry.">
+<meta property="og:image" content="https://0rzwill.github.io/kmat-website/assets/korea/hero_shot_white.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KMAT · AI Visual Sorting Specialist">
+<meta name="twitter:description" content="AI optical sorters and graders for food and industry.">
+<meta name="twitter:image" content="https://0rzwill.github.io/kmat-website/assets/korea/hero_shot_white.jpg">
+<link rel="preload" as="image" href="assets/korea/hero_shot_white.jpg">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Serif+SC:wght@600;900&display=swap">
 <style>
   :root{
@@ -53,7 +68,6 @@
   nav.links a:hover{color:#fff;border-bottom-color:var(--teal)}
   .nav-cta{background:var(--teal);color:#fff!important;padding:10px 20px!important;border-radius:12px}
   .nav-cta:hover{background:var(--teal-d);border-bottom-color:var(--teal-d)!important}
-  @media(max-width:960px){nav.links a:not(.nav-cta){display:none}}
 
   .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--deep) 0%,var(--navy) 55%,#1B4A5E 100%);color:#F4F1E8}
   .hero .bg{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:center;opacity:.5;mask-image:linear-gradient(90deg,transparent 0%,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
@@ -219,7 +233,53 @@
   @media(max-width:640px){
     .line-grid,.sol-grid,.adv-grid,.detail-grid,.ai-grid,.cert-grid{grid-template-columns:1fr}
   }
+
+  /* Anchor offset for sticky header */
+  section[id],header[id]{scroll-margin-top:72px}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+
+  /* Mobile navigation */
+  .nav-toggle{display:none;background:transparent;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+  .nav-toggle span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px}
+  @media(max-width:960px){
+    .nav-toggle{display:inline-flex}
+    .nav-in{flex-wrap:wrap;row-gap:4px}
+    nav.links{flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;display:none;padding:8px 0 4px}
+    nav.links.open{display:flex}
+    nav.links a{padding:13px 4px;border-bottom:1px solid var(--line);min-height:48px}
+    nav.links a:last-child{border-bottom:0}
+    nav.links .nav-cta{margin-top:10px;text-align:center}
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "KMAT",
+  "legalName": "Langfang Qianmu Technology Co., Ltd.",
+  "url": "https://0rzwill.github.io/kmat-website/",
+  "logo": "https://0rzwill.github.io/kmat-website/assets/logo-kmat-HD.png",
+  "email": "Davwill@foxmail.com",
+  "telephone": ["+86 188 7501 8254", "+66 064 483 2026"],
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "addressCountry": "CN",
+      "addressRegion": "Hebei",
+      "addressLocality": "Langfang",
+      "streetAddress": "Building #3, 29 Ruixue Road, Anci District"
+    },
+    {
+      "@type": "PostalAddress",
+      "addressCountry": "TH",
+      "addressRegion": "Samut Sakhon",
+      "addressLocality": "Krathum Baen District",
+      "streetAddress": "139/9 Moo 6",
+      "postalCode": "74110"
+    }
+  ]
+}
+</script>
 </head>
 <body data-lang="en">
 
@@ -227,15 +287,15 @@
 <div class="topbar">
   <div class="topbar-in">
     <div class="contacts">
-      <a href="https://wa.me/8618875018254"><span class="en">WhatsApp / WeChat +86 188 7501 8254</span><span class="zh">微信 / WhatsApp +86 188 7501 8254</span><span class="ko">WhatsApp / WeChat +86 188 7501 8254</span><span class="th">WhatsApp / WeChat +86 188 7501 8254</span></a>
+      <a href="https://wa.me/8618875018254" target="_blank" rel="noopener"><span class="en">WhatsApp / WeChat +86 188 7501 8254</span><span class="zh">微信 / WhatsApp +86 188 7501 8254</span><span class="ko">WhatsApp / WeChat +86 188 7501 8254</span><span class="th">WhatsApp / WeChat +86 188 7501 8254</span></a>
       <a href="tel:+660644832026"><span class="en">+66 064 483 2026</span><span class="zh">+66 064 483 2026（泰国）</span><span class="ko">+66 064 483 2026 (태국)</span><span class="th">+66 064 483 2026 (ไทย)</span></a>
       <a href="mailto:Davwill@foxmail.com"><span class="en">Davwill@foxmail.com</span><span class="zh">Davwill@foxmail.com</span><span class="ko">Davwill@foxmail.com</span><span class="th">Davwill@foxmail.com</span></a>
     </div>
-    <div class="lang">
-      <button data-l="en" class="on" onclick="setLang('en')">EN</button>
-      <button data-l="zh" onclick="setLang('zh')">中文</button>
-      <button data-l="ko" onclick="setLang('ko')">한국어</button>
-      <button data-l="th" onclick="setLang('th')">ไทย</button>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="en" class="on" aria-pressed="true" onclick="setLang('en')">EN</button>
+      <button data-l="zh" aria-pressed="false" onclick="setLang('zh')">中文</button>
+      <button data-l="ko" aria-pressed="false" onclick="setLang('ko')">한국어</button>
+      <button data-l="th" aria-pressed="false" onclick="setLang('th')">ไทย</button>
     </div>
   </div>
 </div>
@@ -244,10 +304,11 @@
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="#top">
-      <img src="assets/logo-kmat-white.png" alt="KMAT">
+      <img decoding="async" loading="eager" src="assets/logo-kmat-white.png" alt="KMAT">
       <span class="bt"><b>KMAT</b><span>AI Visual Sorting</span></span>
     </a>
-    <nav class="links">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <nav class="links" id="navLinks">
       <a href="#about"><span class="en">About</span><span class="zh">关于我们</span><span class="ko">회사 소개</span><span class="th">เกี่ยวกับเรา</span></a>
       <a href="#products"><span class="en">Products</span><span class="zh">核心产品</span><span class="ko">제품</span><span class="th">ผลิตภัณฑ์</span></a>
       <a href="#applications"><span class="en">Applications</span><span class="zh">应用物料</span><span class="ko">적용 분야</span><span class="th">การประยุกต์ใช้</span></a>
@@ -259,7 +320,7 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <img class="bg" src="assets/korea/kma_machine_std_full.jpg" alt="KMAT AI vision sorter">
+  <img decoding="async" loading="eager" class="bg" src="assets/korea/kma_machine_std_full.jpg" alt="KMAT AI vision sorter">
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -286,7 +347,7 @@
           <div><b>In-house</b><span><span class="en">R&D and manufacturing</span><span class="zh">自主研发制造</span><span class="ko">자체 R&D·제조</span><span class="th">วิจัยและผลิตเอง</span></span></div>
         </div>
       </div>
-      <div class="hero-img"><img src="assets/korea/hero_shot_white.jpg" alt="KMAT AI optical sorting machine, stainless steel unit on clean studio background"></div>
+      <div class="hero-img"><img decoding="async" loading="eager" src="assets/korea/hero_shot_white.jpg" alt="KMAT AI optical sorting machine, stainless steel unit on clean studio background"></div>
     </div>
   </div>
 </section>
@@ -295,7 +356,7 @@
 <section id="about">
   <div class="wrap about-grid">
     <div>
-      <img src="assets/facility/factory.jpg" alt="KMAT in-house facility, Langfang">
+      <img decoding="async" loading="lazy" src="assets/facility/factory.jpg" alt="KMAT in-house facility, Langfang">
     </div>
     <div>
       <div class="eyebrow"><span class="en">01 — About KMAT</span><span class="zh">01 · 关于 KMAT</span><span class="ko">01 · 회사 소개</span><span class="th">01 · เกี่ยวกับ KMAT</span></div>
@@ -330,27 +391,27 @@
     </div>
     <div class="line-grid">
       <div class="line-card">
-        <div class="l-img"><img src="assets/lines/kmd-light.png" alt="KMD light-material sorter"></div>
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmd-light.png" alt="KMD light-material sorter"></div>
         <div class="l-cap"><h5>KMD Series · Light-material sorter</h5><p>Belt-fed optical sorter for light, loose product.</p></div>
       </div>
       <div class="line-card">
-        <div class="l-img"><img src="assets/lines/kmd-corrosive.png" alt="KMD corrosive-material sorter"></div>
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmd-corrosive.png" alt="KMD corrosive-material sorter"></div>
         <div class="l-cap"><h5>KMD Series · Corrosive-material sorter</h5><p>Stainless build for acidic or aggressive material.</p></div>
       </div>
       <div class="line-card">
-        <div class="l-img"><img src="assets/lines/kmf-hero.png" alt="KMF multi-view belt sorter"></div>
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmf-hero.png" alt="KMF multi-view belt sorter"></div>
         <div class="l-cap"><h5>KMF Series · Multi-view belt sorter</h5><p>Top and bottom cameras on a belt line.</p></div>
       </div>
       <div class="line-card">
-        <div class="l-img"><img src="assets/lines/kmht-grader.png" alt="KMHT grader"></div>
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmht-grader.png" alt="KMHT grader"></div>
         <div class="l-cap"><h5>KMHT Series · Grader</h5><p>Compact grading machine for piece sorting.</p></div>
       </div>
       <div class="line-card">
-        <div class="l-img"><img src="assets/lines/kmt-multi.png" alt="KMT multi-function sorter"></div>
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmt-multi.png" alt="KMT multi-function sorter"></div>
         <div class="l-cap"><h5>KMT Series · Multi-function sorter</h5><p>Configurable ejection and grading lanes.</p></div>
       </div>
       <div class="line-card">
-        <div class="l-img"><img src="assets/lines/kmz-rs.png" alt="KMZ-RS meat-floss sorter"></div>
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmz-rs.png" alt="KMZ-RS meat-floss sorter"></div>
         <div class="l-cap"><h5>KMZ-RS Series · Meat-floss sorting</h5><p>Set up for floss and fine fragmented product.</p></div>
       </div>
     </div>
@@ -368,26 +429,26 @@
     <div class="detail-group">
       <div class="g-title">Vision</div>
       <div class="detail-grid">
-        <div class="d-card"><div class="d-img"><img src="assets/detail/camera_bot.png" alt="Line camera, lower viewing angle"></div><div class="d-cap"><h5>Line camera</h5><p>Mounted for the lower viewing angle.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/camera_chamber.png" alt="Optical chamber interior"></div><div class="d-cap"><h5>Optical chamber</h5><p>Sealed camera bay with lighting and terminals.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/vision_led.jpg" alt="LED illumination bars"></div><div class="d-cap"><h5>LED illumination bars</h5><p>Light bars mounted along the viewing line.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/vision_hopper.jpg" alt="Lower viewing chamber"></div><div class="d-cap"><h5>Viewing hopper</h5><p>Lower viewing chamber with side illumination over the belt.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/camera_bot.png" alt="Line camera, lower viewing angle"></div><div class="d-cap"><h5>Line camera</h5><p>Mounted for the lower viewing angle.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/camera_chamber.png" alt="Optical chamber interior"></div><div class="d-cap"><h5>Optical chamber</h5><p>Sealed camera bay with lighting and terminals.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/vision_led.jpg" alt="LED illumination bars"></div><div class="d-cap"><h5>LED illumination bars</h5><p>Light bars mounted along the viewing line.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/vision_hopper.jpg" alt="Lower viewing chamber"></div><div class="d-cap"><h5>Viewing hopper</h5><p>Lower viewing chamber with side illumination over the belt.</p></div></div>
       </div>
     </div>
 
     <div class="detail-group">
       <div class="g-title">Control</div>
       <div class="detail-grid">
-        <div class="d-card"><div class="d-img"><img src="assets/detail/industrial_pc.jpg" alt="Industrial PC"></div><div class="d-cap"><h5>Industrial PC</h5><p>Rack-mounted computer driving the vision system.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/drive_controller.jpg" alt="Drive controller"></div><div class="d-cap"><h5>Drive controller</h5><p>Routes power and signal to the feed and ejection stages.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/industrial_pc.jpg" alt="Industrial PC"></div><div class="d-cap"><h5>Industrial PC</h5><p>Rack-mounted computer driving the vision system.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/drive_controller.jpg" alt="Drive controller"></div><div class="d-cap"><h5>Drive controller</h5><p>Routes power and signal to the feed and ejection stages.</p></div></div>
       </div>
     </div>
 
     <div class="detail-group">
       <div class="g-title">Construction</div>
       <div class="detail-grid">
-        <div class="d-card"><div class="d-img"><img src="assets/detail/frame.jpg" alt="Welded stainless frame"></div><div class="d-cap"><h5>Stainless frame</h5><p>Welded stainless frame and sheet metal.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/leaf_spring.jpg" alt="Bolted leaf-spring assembly"></div><div class="d-cap"><h5>Leaf-spring damper</h5><p>Bolted leaf-spring assembly on the welded frame.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/frame.jpg" alt="Welded stainless frame"></div><div class="d-cap"><h5>Stainless frame</h5><p>Welded stainless frame and sheet metal.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/leaf_spring.jpg" alt="Bolted leaf-spring assembly"></div><div class="d-cap"><h5>Leaf-spring damper</h5><p>Bolted leaf-spring assembly on the welded frame.</p></div></div>
       </div>
     </div>
 
@@ -395,19 +456,19 @@
       <div class="g-title">Sealing &amp; washdown</div>
       <div class="g-sub">Sealed cabinet doors and lead-throughs keep moisture and washdown spray away from the electronics.</div>
       <div class="detail-grid">
-        <div class="d-card"><div class="d-img"><img src="assets/detail/sealed_cabinet.jpg" alt="Sealed electrical cabinet door"></div><div class="d-cap"><h5>Sealed cabinet door</h5><p>Door seal keeps moisture and spray away from the electronics.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/lower_cabinet.jpg" alt="Lower sealed stainless control cabinet"></div><div class="d-cap"><h5>Lower sealed cabinet</h5><p>Stainless lower control cabinet with sealed door frame.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/upper_cabinet.jpg" alt="Upper sealed cabinet with hose connections"></div><div class="d-cap"><h5>Upper sealed cabinet</h5><p>Upper stainless enclosure with sealed hose and cable connections.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/sealed_lead_through.jpg" alt="Sealed cable and hose lead-through fittings"></div><div class="d-cap"><h5>Sealed lead-throughs</h5><p>Cable and hose entry fittings sealed through the panel.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/sealed_cabinet.jpg" alt="Sealed electrical cabinet door"></div><div class="d-cap"><h5>Sealed cabinet door</h5><p>Door seal keeps moisture and spray away from the electronics.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/lower_cabinet.jpg" alt="Lower sealed stainless control cabinet"></div><div class="d-cap"><h5>Lower sealed cabinet</h5><p>Stainless lower control cabinet with sealed door frame.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/upper_cabinet.jpg" alt="Upper sealed cabinet with hose connections"></div><div class="d-cap"><h5>Upper sealed cabinet</h5><p>Upper stainless enclosure with sealed hose and cable connections.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/sealed_lead_through.jpg" alt="Sealed cable and hose lead-through fittings"></div><div class="d-cap"><h5>Sealed lead-throughs</h5><p>Cable and hose entry fittings sealed through the panel.</p></div></div>
       </div>
     </div>
 
     <div class="detail-group">
       <div class="g-title">Feeding</div>
       <div class="detail-grid">
-        <div class="d-card"><div class="d-img"><img src="assets/detail/feeder_plate.jpg" alt="Patterned feeder contact plate"></div><div class="d-cap"><h5>Patterned contact plate</h5><p>Anti-stick feeder plate, quick-swapped per product.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/feeder_two_stage.jpg" alt="Two-stage vibratory feeder"></div><div class="d-cap"><h5>Two-stage vibratory feeder</h5><p>Upper and lower stages on an anti-resonance deck with dual vibration motors.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/carbon_spring.jpg" alt="Laminated leaf spring assembly"></div><div class="d-cap"><h5>Leaf spring</h5><p>Laminated leaf spring supporting the high-amplitude feeder deck.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/feeder_plate.jpg" alt="Patterned feeder contact plate"></div><div class="d-cap"><h5>Patterned contact plate</h5><p>Anti-stick feeder plate, quick-swapped per product.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/feeder_two_stage.jpg" alt="Two-stage vibratory feeder"></div><div class="d-cap"><h5>Two-stage vibratory feeder</h5><p>Upper and lower stages on an anti-resonance deck with dual vibration motors.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/carbon_spring.jpg" alt="Laminated leaf spring assembly"></div><div class="d-cap"><h5>Leaf spring</h5><p>Laminated leaf spring supporting the high-amplitude feeder deck.</p></div></div>
       </div>
     </div>
 
@@ -415,17 +476,17 @@
       <div class="g-title">Ejection</div>
       <div class="g-sub">High-speed valve array with zone control, fast air-pulse response, firing only the target lane.</div>
       <div class="detail-grid">
-        <div class="d-card"><div class="d-img"><img src="assets/detail/valve_bank.jpg" alt="Solenoid valve bank"></div><div class="d-cap"><h5>Solenoid valve bank</h5><p>High-speed ejection valves with grouped pneumatic air lines.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/io_board.jpg" alt="IO and valve-manifold board"></div><div class="d-cap"><h5>IO / valve-manifold board</h5><p>Wired board array driving the ejection valves.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/air_line_panel.jpg" alt="Sealed pneumatic line entry panel"></div><div class="d-cap"><h5>Air-line connection panel</h5><p>Sealed cable and hose entries routing the compressed-air lines.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/valve_bank.jpg" alt="Solenoid valve bank"></div><div class="d-cap"><h5>Solenoid valve bank</h5><p>High-speed ejection valves with grouped pneumatic air lines.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/io_board.jpg" alt="IO and valve-manifold board"></div><div class="d-cap"><h5>IO / valve-manifold board</h5><p>Wired board array driving the ejection valves.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/air_line_panel.jpg" alt="Sealed pneumatic line entry panel"></div><div class="d-cap"><h5>Air-line connection panel</h5><p>Sealed cable and hose entries routing the compressed-air lines.</p></div></div>
       </div>
     </div>
 
     <div class="detail-group">
       <div class="g-title">Belt &amp; outfeed</div>
       <div class="detail-grid">
-        <div class="d-card"><div class="d-img"><img src="assets/detail/belt_end.jpg" alt="Belt end and adjustment roller"></div><div class="d-cap"><h5>Belt end and guide</h5><p>Quick-access belt adjustment roller.</p></div></div>
-        <div class="d-card"><div class="d-img"><img src="assets/detail/outbelt.jpg" alt="Outfeed belt section"></div><div class="d-cap"><h5>Outfeed belt</h5><p>Good-product discharge section.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/belt_end.jpg" alt="Belt end and adjustment roller"></div><div class="d-cap"><h5>Belt end and guide</h5><p>Quick-access belt adjustment roller.</p></div></div>
+        <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/detail/outbelt.jpg" alt="Outfeed belt section"></div><div class="d-cap"><h5>Outfeed belt</h5><p>Good-product discharge section.</p></div></div>
       </div>
     </div>
   </div>
@@ -439,9 +500,9 @@
       <h2><span class="en">Export packing and on-site preparation.</span><span class="zh">出口包装与现场交付准备。</span><span class="ko">수출 포장 및 현장 준비.</span><span class="th">บรรจุเพื่อส่งออกและเตรียมหน้างาน</span></h2>
     </div>
     <div class="detail-grid">
-      <div class="d-card"><div class="d-img"><img src="assets/packaging/stretch_wrap.jpg" alt="Machine stretch-wrapped before shipment"></div><div class="d-cap"><h5>Stretch-wrapped</h5><p>Machine body sealed and secured for transport.</p></div></div>
-      <div class="d-card"><div class="d-img"><img src="assets/packaging/foil_wrap.jpg" alt="Machine wrapped in moisture barrier"></div><div class="d-cap"><h5>Moisture barrier</h5><p>Foil wrap guards against damp and rust during transit.</p></div></div>
-      <div class="d-card"><div class="d-img"><img src="assets/packaging/crate.jpg" alt="Fumigation-free plywood export crate"></div><div class="d-cap"><h5>Fumigation-free case</h5><p>Export-grade plywood crate for inland and sea freight.</p></div></div>
+      <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/packaging/stretch_wrap.jpg" alt="Machine stretch-wrapped before shipment"></div><div class="d-cap"><h5>Stretch-wrapped</h5><p>Machine body sealed and secured for transport.</p></div></div>
+      <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/packaging/foil_wrap.jpg" alt="Machine wrapped in moisture barrier"></div><div class="d-cap"><h5>Moisture barrier</h5><p>Foil wrap guards against damp and rust during transit.</p></div></div>
+      <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/packaging/crate.jpg" alt="Fumigation-free plywood export crate"></div><div class="d-cap"><h5>Fumigation-free case</h5><p>Export-grade plywood crate for inland and sea freight.</p></div></div>
     </div>
   </div>
 </section>
@@ -455,11 +516,11 @@
     </div>
     <div class="facility-grid">
       <div class="fac-card">
-        <div class="f-img"><img src="assets/facility/factory.jpg" alt="KMAT in-house facility and production building"></div>
+        <div class="f-img"><img decoding="async" loading="lazy" src="assets/facility/factory.jpg" alt="KMAT in-house facility and production building"></div>
         <div class="d-cap"><h5>In-house facility</h5><p>R&amp;D and manufacturing handled in-house, Langfang, China.</p></div>
       </div>
       <div class="fac-card tall">
-        <div class="f-img"><img src="assets/facility/training.jpg" alt="On-site commissioning and knowledge transfer"></div>
+        <div class="f-img"><img decoding="async" loading="lazy" src="assets/facility/training.jpg" alt="On-site commissioning and knowledge transfer"></div>
         <div class="d-cap"><h5>Commissioning &amp; training</h5><p>On-site setup and handover training with the operation team.</p></div>
       </div>
     </div>
@@ -468,9 +529,9 @@
       <p>On-board cameras capture the samples, which are labeled and classified in the annotation tool, then compiled into a training set to iterate the vision model for each product.</p>
     </div>
     <div class="ai-grid">
-      <div class="d-card"><div class="d-img"><img src="assets/facility/ai_field_labeling.jpg" alt="Team members labeling captured samples on-site"></div><div class="d-cap"><h5>On-site data labeling</h5><p>Team members tag good and defective samples from the captured images.</p></div></div>
-      <div class="d-card"><div class="d-img"><img src="assets/facility/ai_labeling_shot.jpg" alt="Defect boxes and labels drawn on a sample"></div><div class="d-cap"><h5>Image annotation</h5><p>Defect boxes and labels are drawn on each sample in the annotation tool.</p></div></div>
-      <div class="d-card"><div class="d-img"><img src="assets/facility/ai_sample_grid.jpg" alt="Compiled training sample images and defect classes"></div><div class="d-cap"><h5>Training sample set</h5><p>Compiled sample images and defect classes used to train and refine the model.</p></div></div>
+      <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/facility/ai_field_labeling.jpg" alt="Team members labeling captured samples on-site"></div><div class="d-cap"><h5>On-site data labeling</h5><p>Team members tag good and defective samples from the captured images.</p></div></div>
+      <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/facility/ai_labeling_shot.jpg" alt="Defect boxes and labels drawn on a sample"></div><div class="d-cap"><h5>Image annotation</h5><p>Defect boxes and labels are drawn on each sample in the annotation tool.</p></div></div>
+      <div class="d-card"><div class="d-img"><img decoding="async" loading="lazy" src="assets/facility/ai_sample_grid.jpg" alt="Compiled training sample images and defect classes"></div><div class="d-cap"><h5>Training sample set</h5><p>Compiled sample images and defect classes used to train and refine the model.</p></div></div>
     </div>
   </div>
 </section>
@@ -510,16 +571,16 @@
       <p>Representative products sorted on the line; other categories are available on request.</p>
     </div>
     <div class="prod-grid">
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_dehydrated.jpg" alt="Dehydrated vegetable sample"></div><div class="prod-cap">Dehydrated vegetables</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_nuts.jpg" alt="Nuts and seeds sample"></div><div class="prod-cap">Nuts &amp; seeds</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_meat_floss.jpg" alt="Meat floss sample"></div><div class="prod-cap">Meat &amp; meat floss</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_seafood.jpg" alt="Dried shrimp seafood sample"></div><div class="prod-cap">Seafood</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_pickled.jpg" alt="Pickled vegetable sample"></div><div class="prod-cap">Pickled vegetables</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_candy.jpg" alt="Candy sample"></div><div class="prod-cap">Candy</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_petfood.jpg" alt="Pet food kibble sample"></div><div class="prod-cap">Pet food</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_nori.jpg" alt="Nori sheet sample"></div><div class="prod-cap">Nori sheets</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_morel.jpg" alt="Dried morel mushroom sample"></div><div class="prod-cap">Morel mushrooms</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/prod_filling.jpg" alt="Filling dices sample"></div><div class="prod-cap">Fillings</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_dehydrated.jpg" alt="Dehydrated vegetable sample"></div><div class="prod-cap">Dehydrated vegetables</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_nuts.jpg" alt="Nuts and seeds sample"></div><div class="prod-cap">Nuts &amp; seeds</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_meat_floss.jpg" alt="Meat floss sample"></div><div class="prod-cap">Meat &amp; meat floss</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_seafood.jpg" alt="Dried shrimp seafood sample"></div><div class="prod-cap">Seafood</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_pickled.jpg" alt="Pickled vegetable sample"></div><div class="prod-cap">Pickled vegetables</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_candy.jpg" alt="Candy sample"></div><div class="prod-cap">Candy</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_petfood.jpg" alt="Pet food kibble sample"></div><div class="prod-cap">Pet food</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_nori.jpg" alt="Nori sheet sample"></div><div class="prod-cap">Nori sheets</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_morel.jpg" alt="Dried morel mushroom sample"></div><div class="prod-cap">Morel mushrooms</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_filling.jpg" alt="Filling dices sample"></div><div class="prod-cap">Fillings</div></div>
     </div>
 
     <div class="prod-intro">
@@ -527,11 +588,11 @@
       <p>Representative products sorted on the line; other categories are available on request.</p>
     </div>
     <div class="prod-grid">
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/greens_chicory.jpg" alt="Chicory frisée sample leaf"></div><div class="prod-cap">Chicory frisée</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/greens_spinach.jpg" alt="Spinach sample leaf"></div><div class="prod-cap">Spinach</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/greens_purple.jpg" alt="Purple leaf spinach sample"></div><div class="prod-cap">Purple leaf spinach</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/greens_bokchoy.jpg" alt="Bok choy sample"></div><div class="prod-cap">Bok choy</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/greens_romaine.jpg" alt="Romaine lettuce sample"></div><div class="prod-cap">Romaine lettuce</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_chicory.jpg" alt="Chicory frisée sample leaf"></div><div class="prod-cap">Chicory frisée</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_spinach.jpg" alt="Spinach sample leaf"></div><div class="prod-cap">Spinach</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_purple.jpg" alt="Purple leaf spinach sample"></div><div class="prod-cap">Purple leaf spinach</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_bokchoy.jpg" alt="Bok choy sample"></div><div class="prod-cap">Bok choy</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_romaine.jpg" alt="Romaine lettuce sample"></div><div class="prod-cap">Romaine lettuce</div></div>
     </div>
 
     <div class="prod-intro">
@@ -539,13 +600,13 @@
       <p>Common foreign items flagged by the vision system and ejected from the product flow.</p>
     </div>
     <div class="prod-grid">
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/foreign_caterpillar.jpg" alt="Caterpillar insect on a leaf"></div><div class="prod-cap">Caterpillar</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/foreign_slug.jpg" alt="Slug on leafy greens"></div><div class="prod-cap">Slug</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/foreign_snail.jpg" alt="Snail with shell on leafy greens"></div><div class="prod-cap">Snail / shell</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/foreign_string.jpg" alt="String or wire-like contaminant"></div><div class="prod-cap">String</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/foreign_plastic.jpg" alt="Plastic piece contaminant"></div><div class="prod-cap">Plastic piece</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/foreign_rubber.jpg" alt="Rubber piece contaminant"></div><div class="prod-cap">Rubber piece</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/foreign_feather.jpg" alt="Feather contaminant"></div><div class="prod-cap">Feather</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_caterpillar.jpg" alt="Caterpillar insect on a leaf"></div><div class="prod-cap">Caterpillar</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_slug.jpg" alt="Slug on leafy greens"></div><div class="prod-cap">Slug</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_snail.jpg" alt="Snail with shell on leafy greens"></div><div class="prod-cap">Snail / shell</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_string.jpg" alt="String or wire-like contaminant"></div><div class="prod-cap">String</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_plastic.jpg" alt="Plastic piece contaminant"></div><div class="prod-cap">Plastic piece</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_rubber.jpg" alt="Rubber piece contaminant"></div><div class="prod-cap">Rubber piece</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_feather.jpg" alt="Feather contaminant"></div><div class="prod-cap">Feather</div></div>
     </div>
 
     <div class="prod-intro">
@@ -553,10 +614,10 @@
       <p>Typical below-grade pieces flagged and ejected by the system, keeping only conforming product on the line.</p>
     </div>
     <div class="prod-grid">
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/defect_hole.jpg" alt="Leaf with holes from pest damage"></div><div class="prod-cap">Holes / pest damage</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/defect_tear.jpg" alt="Torn and browned leaf edge"></div><div class="prod-cap">Torn edge</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/defect_bruise.jpg" alt="Browned and bruised leaf edge"></div><div class="prod-cap">Browned edge bruising</div></div>
-      <div class="prod-card"><div class="p-img"><img src="assets/applications/defect_yellow.jpg" alt="Yellow and out-grade leaf piece"></div><div class="prod-cap">Yellow leaf</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_hole.jpg" alt="Leaf with holes from pest damage"></div><div class="prod-cap">Holes / pest damage</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_tear.jpg" alt="Torn and browned leaf edge"></div><div class="prod-cap">Torn edge</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_bruise.jpg" alt="Browned and bruised leaf edge"></div><div class="prod-cap">Browned edge bruising</div></div>
+      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_yellow.jpg" alt="Yellow and out-grade leaf piece"></div><div class="prod-cap">Yellow leaf</div></div>
     </div>
   </div>
 </section>
@@ -575,37 +636,37 @@
       <tbody>
         <tr>
           <td class="t-class"><strong>Class 1 · Critical foreign matter</strong></td>
-          <td class="t-img"><img src="assets/applications/foreign_caterpillar.jpg" alt="Critical foreign matter: caterpillar"></td>
+          <td class="t-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_caterpillar.jpg" alt="Critical foreign matter: caterpillar"></td>
           <td class="t-std">Insects, snails, stones and other hard or animal contaminants.</td>
           <td><span class="tag eject">Eject</span></td>
         </tr>
         <tr>
           <td class="t-class"><strong>Class 2 · Lightweight / moving debris</strong></td>
-          <td class="t-img"><img src="assets/applications/foreign_feather.jpg" alt="Lightweight moving debris: feather"></td>
+          <td class="t-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_feather.jpg" alt="Lightweight moving debris: feather"></td>
           <td class="t-std">Plastic film, feathers and loose lightweight debris.</td>
           <td><span class="tag eject">Eject</span></td>
         </tr>
         <tr>
           <td class="t-class"><strong>Class 3 · Pest damage</strong></td>
-          <td class="t-img"><img src="assets/applications/defect_hole.jpg" alt="Leaf with insect holes"></td>
+          <td class="t-img"><img decoding="async" loading="lazy" src="assets/applications/defect_hole.jpg" alt="Leaf with insect holes"></td>
           <td class="t-std">Leaves with holes chewed by insects or pests.</td>
           <td><span class="tag eject">Eject</span></td>
         </tr>
         <tr>
           <td class="t-class"><strong>Class 4 · Wilting / yellowing</strong></td>
-          <td class="t-img"><img src="assets/applications/defect_yellow.jpg" alt="Yellowed out-grade leaf piece"></td>
+          <td class="t-img"><img decoding="async" loading="lazy" src="assets/applications/defect_yellow.jpg" alt="Yellowed out-grade leaf piece"></td>
           <td class="t-std">Wilted or yellowed, out-of-grade pieces.</td>
           <td><span class="tag eject">Eject</span></td>
         </tr>
         <tr>
           <td class="t-class"><strong>Class 5 · Bruising / physical damage</strong></td>
-          <td class="t-img"><img src="assets/applications/defect_bruise.jpg" alt="Bruised and damaged leaf edge"></td>
+          <td class="t-img"><img decoding="async" loading="lazy" src="assets/applications/defect_bruise.jpg" alt="Bruised and damaged leaf edge"></td>
           <td class="t-std">Bruised, torn or physically damaged leaves.</td>
           <td><span class="tag eject">Eject</span></td>
         </tr>
         <tr>
           <td class="t-class"><strong>Good product</strong></td>
-          <td class="t-img"><img src="assets/applications/greens_romaine.jpg" alt="Conforming good romaine lettuce leaf"></td>
+          <td class="t-img"><img decoding="async" loading="lazy" src="assets/applications/greens_romaine.jpg" alt="Conforming good romaine lettuce leaf"></td>
           <td class="t-std">Conforming, sound leaves kept on the line.</td>
           <td><span class="tag keep">Keep</span></td>
         </tr>
@@ -654,16 +715,16 @@
       <li><span class="en">Software Copyright: AI Auto-Training System V1.0</span><span class="zh">软件著作权：AI 自动训练系统 V1.0</span><span class="ko">소프트웨어 저작권: AI 자동 학습 시스템 V1.0</span><span class="th">ลิขสิทธิ์ซอฟต์แวร์: ระบบฝึกโมเดลอัตโนมัติ V1.0</span></li>
     </ul>
     <div class="cert-grid">
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_ce.jpg" alt="CE Declaration of Conformity"></div><div class="cert-cap"><h5>CE Declaration of Conformity</h5><p><span class="en">Machinery Directive</span><span class="zh">机械指令符合性声明</span><span class="ko">기계 지침 적합성 선언</span><span class="th">ประกาศความสอดคล้องตามคำสั่งเครื่องจักร</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_iso9001.jpg" alt="ISO 9001 Quality Management Certificate"></div><div class="cert-cap"><h5>ISO 9001 Quality Management</h5><p><span class="en">Quality Management System</span><span class="zh">质量管理体系认证</span><span class="ko">품질경영시스템 인증</span><span class="th">ใบรับรองระบบบริหารคุณภาพ</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_hightech.jpg" alt="National High-Tech Enterprise Certificate"></div><div class="cert-cap"><h5>National High-Tech Enterprise</h5><p><span class="en">High-tech Enterprise Certificate</span><span class="zh">国家高新技术企业证书</span><span class="ko">국가급 하이테크기업 인증</span><span class="th">ใบรับรองวิสาหกิจเทคโนโลยีชั้นสูง</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_hebei_sme_tech.jpg" alt="Hebei Sci-Tech SME certificate"></div><div class="cert-cap"><h5>Hebei Sci-Tech SME</h5><p><span class="en">Sci-Tech SME Certificate</span><span class="zh">河北省科技型中小企业</span><span class="ko">과학기술 중소기업</span><span class="th">วิสาหกิจวิทย์เทคโนโลยี</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_hebei_sme_innov.jpg" alt="Hebei Innovative SME certificate"></div><div class="cert-cap"><h5>Hebei Innovative SME</h5><p><span class="en">Innovative SME Certificate</span><span class="zh">河北省创新型中小企业</span><span class="ko">혁신형 중소기업</span><span class="th">วิสาหกิจเชิงนวัตกรรม</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/cert_trademark.jpg" alt="Registered trademark certificate"></div><div class="cert-cap"><h5>Trademark Certificate</h5><p><span class="en">Registered Trademark</span><span class="zh">商标注册证</span><span class="ko">등록 상표</span><span class="th">เครื่องหมายการค้าจดทะเบียน</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/patent_1.jpg" alt="Utility model patent: sorting mechanism"></div><div class="cert-cap"><h5>Utility Model · Sorting Mechanism</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 分选机构</span><span class="ko">실용신안 · 선별기구</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · กลไกคัดแยก</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/patent_2.jpg" alt="Utility model patent: conveyor"></div><div class="cert-cap"><h5>Utility Model · Conveyor</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 输送机构</span><span class="ko">실용신안 · 컨베이어</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · สายพาน</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/patent_3.jpg" alt="Utility model patent: detection assembly"></div><div class="cert-cap"><h5>Utility Model · Detection Assembly</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 检测总成</span><span class="ko">실용신안 · 검출 어셈블리</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · ชุดตรวจสอบ</span></p></div></div>
-      <div class="cert-card"><div class="cert-img"><img src="assets/certs/software_copyright.jpg" alt="Software copyright certificate, AI auto-training system"></div><div class="cert-cap"><h5>Software Copyright</h5><p><span class="en">AI Auto-Training System</span><span class="zh">软件著作权 · AI 自动训练系统</span><span class="ko">소프트웨어 저작권 · AI 자동 학습 시스템</span><span class="th">ลิขสิทธิ์ซอฟต์แวร์ · ระบบฝึกโมเดลอัตโนมัติ</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_ce.jpg" alt="CE Declaration of Conformity"></div><div class="cert-cap"><h5>CE Declaration of Conformity</h5><p><span class="en">Machinery Directive</span><span class="zh">机械指令符合性声明</span><span class="ko">기계 지침 적합성 선언</span><span class="th">ประกาศความสอดคล้องตามคำสั่งเครื่องจักร</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_iso9001.jpg" alt="ISO 9001 Quality Management Certificate"></div><div class="cert-cap"><h5>ISO 9001 Quality Management</h5><p><span class="en">Quality Management System</span><span class="zh">质量管理体系认证</span><span class="ko">품질경영시스템 인증</span><span class="th">ใบรับรองระบบบริหารคุณภาพ</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_hightech.jpg" alt="National High-Tech Enterprise Certificate"></div><div class="cert-cap"><h5>National High-Tech Enterprise</h5><p><span class="en">High-tech Enterprise Certificate</span><span class="zh">国家高新技术企业证书</span><span class="ko">국가급 하이테크기업 인증</span><span class="th">ใบรับรองวิสาหกิจเทคโนโลยีชั้นสูง</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_hebei_sme_tech.jpg" alt="Hebei Sci-Tech SME certificate"></div><div class="cert-cap"><h5>Hebei Sci-Tech SME</h5><p><span class="en">Sci-Tech SME Certificate</span><span class="zh">河北省科技型中小企业</span><span class="ko">과학기술 중소기업</span><span class="th">วิสาหกิจวิทย์เทคโนโลยี</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_hebei_sme_innov.jpg" alt="Hebei Innovative SME certificate"></div><div class="cert-cap"><h5>Hebei Innovative SME</h5><p><span class="en">Innovative SME Certificate</span><span class="zh">河北省创新型中小企业</span><span class="ko">혁신형 중소기업</span><span class="th">วิสาหกิจเชิงนวัตกรรม</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_trademark.jpg" alt="Registered trademark certificate"></div><div class="cert-cap"><h5>Trademark Certificate</h5><p><span class="en">Registered Trademark</span><span class="zh">商标注册证</span><span class="ko">등록 상표</span><span class="th">เครื่องหมายการค้าจดทะเบียน</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/patent_1.jpg" alt="Utility model patent: sorting mechanism"></div><div class="cert-cap"><h5>Utility Model · Sorting Mechanism</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 分选机构</span><span class="ko">실용신안 · 선별기구</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · กลไกคัดแยก</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/patent_2.jpg" alt="Utility model patent: conveyor"></div><div class="cert-cap"><h5>Utility Model · Conveyor</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 输送机构</span><span class="ko">실용신안 · 컨베이어</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · สายพาน</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/patent_3.jpg" alt="Utility model patent: detection assembly"></div><div class="cert-cap"><h5>Utility Model · Detection Assembly</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 检测总成</span><span class="ko">실용신안 · 검출 어셈블리</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · ชุดตรวจสอบ</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/software_copyright.jpg" alt="Software copyright certificate, AI auto-training system"></div><div class="cert-cap"><h5>Software Copyright</h5><p><span class="en">AI Auto-Training System</span><span class="zh">软件著作权 · AI 自动训练系统</span><span class="ko">소프트웨어 저작권 · AI 자동 학습 시스템</span><span class="th">ลิขสิทธิ์ซอฟต์แวร์ · ระบบฝึกโมเดลอัตโนมัติ</span></p></div></div>
     </div>
     <p class="honor-note"><span class="en">Certificates and patents are issued to Langfang Qianmu Technology Co., Ltd.; KMAT is the export brand.</span><span class="zh">证书与专利由廊坊千目科技有限公司持有；KMAT 为出口品牌。</span><span class="ko">인증·특허는 Langfang Qianmu Technology Co., Ltd. 명의로 발급되었으며 KMAT는 수출 브랜드입니다.</span><span class="th">ใบรับรองและสิทธิบัตรออกในนาม Langfang Qianmu Technology Co., Ltd.; KMAT เป็นแบรนด์ส่งออก</span></p>
   </div>
@@ -696,7 +757,7 @@
   <div class="wrap c-grid">
     <div class="c-card">
       <div class="biz-card">
-        <img class="bc-logo" src="assets/logo-kmat-HD.png" alt="KMAT logo">
+        <img decoding="async" loading="lazy" class="bc-logo" src="assets/logo-kmat-HD.png" alt="KMAT logo">
         <div class="bc-name">WANG SHIWEI</div>
         <div class="bc-title">CEO · Overseas</div>
         <div class="bc-co">Langfang Qianmu Technology Co., Ltd.</div>
@@ -730,12 +791,12 @@
       <h3><span class="en">Quick inquiry</span><span class="zh">快速询盘</span><span class="ko">빠른 문의</span><span class="th">สอบถามด่วน</span></h3>
       <div class="hint"><span class="en">Your email app opens with a ready-to-send draft to Davwill@foxmail.com.</span><span class="zh">填好后将打开邮箱，生成发给 Davwill@foxmail.com 的草稿。</span><span class="ko">작성하면 이메일 앱이 열리고 Davwill@foxmail.com 로 보낼 초안이 생성됩니다.</span><span class="th">ระบบจะเปิดอีเมลและสร้างฉบับร่างถึง Davwill@foxmail.com</span></div>
       <div class="f-row">
-        <div class="f"><label><span class="en">Your name</span><span class="zh">您的姓名</span><span class="ko">성함</span><span class="th">ชื่อของท่าน</span></label><input id="fName" required></div>
-        <div class="f"><label><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="fCo"></div>
+        <div class="f"><label for="fName"><span class="en">Your name</span><span class="zh">您的姓名</span><span class="ko">성함</span><span class="th">ชื่อของท่าน</span></label><input id="fName" autocomplete="name" required></div>
+        <div class="f"><label for="fCo"><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="fCo" autocomplete="organization"></div>
       </div>
-      <div class="f"><label><span class="en">Email / WhatsApp</span><span class="zh">邮箱 / WhatsApp</span><span class="ko">이메일 / WhatsApp</span><span class="th">อีเมล / WhatsApp</span></label><input id="fContact" required></div>
+      <div class="f"><label for="fContact"><span class="en">Email / WhatsApp</span><span class="zh">邮箱 / WhatsApp</span><span class="ko">이메일 / WhatsApp</span><span class="th">อีเมล / WhatsApp</span></label><input id="fContact" autocomplete="email" required></div>
       <div class="f-row">
-        <div class="f"><label><span class="en">Product line</span><span class="zh">机型系列</span><span class="ko">제품 시리즈</span><span class="th">ซีรีส์เครื่องจักร</span></label>
+        <div class="f"><label for="fLine"><span class="en">Product line</span><span class="zh">机型系列</span><span class="ko">제품 시리즈</span><span class="th">ซีรีส์เครื่องจักร</span></label>
           <select id="fLine">
             <option data-en="KMD Lightweight Sorter" data-zh="KMD 轻质物料分选机" data-ko="KMD 경량 원료 선별기" data-th="KMD เครื่องคัดแยกวัตถุดิบเบา">KMD Lightweight Sorter</option>
             <option data-en="KMF Multi-View Sorter" data-zh="KMF 多视角分选机" data-ko="KMF 멀티뷰 선별기" data-th="KMF เครื่องคัดแยกหลายมุมมอง">KMF Multi-View Sorter</option>
@@ -745,9 +806,9 @@
             <option data-en="KMD Corrosive-material Sorter" data-zh="KMD 腐蚀性物料分选机" data-ko="KMD 부식성 물질 선별기" data-th="KMD เครื่องคัดแยกวัสดุกัดกร่อน">KMD Corrosive-material Sorter</option>
           </select>
         </div>
-        <div class="f"><label><span class="en">Destination port</span><span class="zh">目的港</span><span class="ko">목적항</span><span class="th">ท่าเรือปลายทาง</span></label><input id="fPort" placeholder="e.g. Bangkok / Busan / Haiphong"></div>
+        <div class="f"><label for="fPort"><span class="en">Destination port</span><span class="zh">目的港</span><span class="ko">목적항</span><span class="th">ท่าเรือปลายทาง</span></label><input id="fPort" autocomplete="off" placeholder="e.g. Bangkok / Busan / Haiphong"></div>
       </div>
-      <div class="f"><label><span class="en">What do you need?</span><span class="zh">具体需求</span><span class="ko">문의 내용</span><span class="th">รายละเอียดที่ต้องการ</span></label><textarea id="fMsg" placeholder="Material, capacity, quantity, target date…"></textarea></div>
+      <div class="f"><label for="fMsg"><span class="en">What do you need?</span><span class="zh">具体需求</span><span class="ko">문의 내용</span><span class="th">รายละเอียดที่ต้องการ</span></label><textarea id="fMsg" autocomplete="off" placeholder="Material, capacity, quantity, target date…"></textarea></div>
       <button class="btn btn-teal" type="submit"><span class="en">Open email draft</span><span class="zh">生成邮件草稿</span><span class="ko">이메일 초안 열기</span><span class="th">สร้างฉบับร่างอีเมล</span> →</button>
     </form>
   </div>
@@ -756,7 +817,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <img src="assets/logo-kmat-white.png" alt="KMAT">
+      <img decoding="async" loading="lazy" src="assets/logo-kmat-white.png" alt="KMAT">
       <div class="f-links">
         <a href="#about"><span class="en">About</span><span class="zh">关于</span><span class="ko">소개</span><span class="th">เกี่ยวกับ</span></a>
         <a href="#products"><span class="en">Products</span><span class="zh">产品</span><span class="ko">제품</span><span class="th">ผลิตภัณฑ์</span></a>
@@ -776,13 +837,29 @@
 function setLang(l){
   document.body.dataset.lang=l;
   document.documentElement.lang=l;
-  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+  document.querySelectorAll('.lang button').forEach(function(b){
+    var on=b.dataset.l===l;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
   document.querySelectorAll('#fLine option').forEach(function(o){
     o.textContent=o.getAttribute('data-'+l)||o.getAttribute('data-en');
   });
   try{localStorage.setItem('dy_lang',l);}catch(e){}
 }
 (function(){try{var s=localStorage.getItem('dy_lang');if(s)setLang(s);}catch(e){}})();
+
+(function(){
+  var t=document.getElementById('navToggle'),n=document.getElementById('navLinks');
+  if(!t||!n)return;
+  t.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    t.setAttribute('aria-expanded',open?'true':'false');
+  });
+  n.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');});
+  });
+})();
 function sendInquiry(ev){
   ev.preventDefault();
   var l=document.body.dataset.lang;
