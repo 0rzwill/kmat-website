@@ -173,6 +173,16 @@
   .partner-tags span{border:1px solid rgba(14,112,119,.5);background:rgba(14,112,119,.12);color:#9FD9D2;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500}
   .partner-note{margin-top:26px;color:var(--text-2);font-size:15px;max-width:760px}
   .partner-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .co-builder{margin-top:26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--panel-2),var(--panel));padding:22px 26px}
+  .cb-brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .cb-mark{height:34px;width:auto}
+  .cb-name{font-weight:900;font-size:18px;color:#fff;letter-spacing:.02em}
+  .cb-link{flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+  .cb-link svg{width:44px;height:24px}
+  .cb-text{flex:1 1 260px;min-width:240px}
+  .cb-text .cb-tag{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .cb-text p{font-size:15px;color:var(--text-2);line-height:1.6}
+  .cb-slot{flex:0 0 auto;width:54px;height:54px;border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px;font-weight:700}
 
   /* SOWF build-out model */
   .sowf{margin-top:48px}
@@ -274,6 +284,8 @@
   @media(max-width:640px){
     .sowf-grid{grid-template-columns:1fr}
     .line-grid,.sol-grid,.partner-grid,.adv-grid,.detail-grid,.ai-grid,.cert-grid{grid-template-columns:1fr}
+    .co-builder{flex-direction:column;align-items:flex-start;gap:16px}
+    .cb-slot{display:none}
   }
 
   /* Anchor offset for sticky header */
@@ -747,6 +759,25 @@
       <div class="eyebrow"><span class="en">09 — Partnership</span><span class="zh">09 · 合作招商</span><span class="ko">09 · 파트너십</span><span class="th">09 · พันธมิตร</span></div>
       <h2><span class="en">Seeking strategic exclusive partners in key regions.</span><span class="zh">诚招各重点区域战略独家合作伙伴。</span><span class="ko">주요 지역의 전략 독점 파트너를 모집합니다.</span><span class="th">ร่วมเป็นพันธมิตรเชิงกลยุทธ์ในภูมิภาคหลัก</span></h2>
       <p><span class="en">Focused on APAC today, with an expanding outlook to the Americas, Europe and the Middle East.</span><span class="zh">现阶段聚焦亚太（APAC），并面向美洲、欧洲、中东持续拓展。</span><span class="ko">현재는 APAC에 집중하며 미주·유럽·중동으로 지속 확장합니다.</span><span class="th">ปัจจุบันมุ่งเน้น APAC และขยายสู่อเมริกา ยุโรป และตะวันออกกลาง</span></p>
+    </div>
+    <div class="co-builder">
+      <div class="cb-brand">
+        <img class="cb-mark" decoding="async" src="assets/logo-kmat-white.png" alt="KMAT">
+        <span class="cb-name">KMAT</span>
+      </div>
+      <div class="cb-link" aria-hidden="true">
+        <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="2" y1="12" x2="17" y2="12" stroke="#0E7077" stroke-width="2"/>
+          <line x1="31" y1="12" x2="46" y2="12" stroke="#263D47" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="24" cy="12" r="5" stroke="#C9A44C" stroke-width="2" fill="#162A33"/>
+          <path d="M21.6 12h4.8M24 9.6v4.8" stroke="#C9A44C" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="cb-text">
+        <p class="cb-tag"><span class="en">Joint build-out</span><span class="zh">联手共建</span><span class="ko">공동 구축</span><span class="th">สร้างร่วมกัน</span></p>
+        <p><span class="en">Ready to build the regional system together with our next strategic partner.</span><span class="zh">等待与下一位战略伙伴联手，共建区域合作体系。</span><span class="ko">다음 전략 파트너와 함께 지역 협력 체계를 구축합니다.</span><span class="th">พร้อมร่วมสร้างระบบความร่วมมือภูมิภาคกับพันธมิตรเชิงกลยุทธ์รายต่อไป</span></p>
+      </div>
+      <div class="cb-slot" aria-hidden="true">+</div>
     </div>
     <div class="partner-grid">
       <div class="partner-card">
