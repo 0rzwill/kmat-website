@@ -219,6 +219,39 @@
   .sh-item .sh-img{aspect-ratio:4/3;overflow:hidden;background:var(--panel-2)}
   .sh-item .sh-img img{width:100%;height:100%;object-fit:cover;display:block}
   .sh-cap{padding:10px 12px;font-size:12.5px;color:var(--muted);text-align:center}
+
+  /* LIGHTBOX */
+  .lb-target{cursor:zoom-in}
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(6,15,19,.94);display:none;align-items:center;justify-content:center;padding:32px}
+  .lb.open{display:flex}
+  .lb-img-wrap{max-width:min(1100px,92vw);max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb-cap{color:var(--text-2);font-size:14px;text-align:center;line-height:1.5}
+  .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+  .lb-btn:hover{background:var(--teal-d)}
+  .lb-btn.prev{left:18px}.lb-btn.next{right:18px}
+  .lb-close{position:absolute;top:20px;right:20px;transform:none;font-size:24px}
+  .lb-count{position:absolute;top:26px;left:26px;color:var(--muted);font-size:13px;letter-spacing:.12em}
+
+  /* CATEGORY FILTER */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+  .filter-btn{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 15px;font:inherit;font-size:13px;color:var(--text-2);cursor:pointer;min-height:40px}
+  .filter-btn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .prod-card.hide{display:none}
+
+  /* VIDEO BLOCK */
+  .video-card{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  .video-placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,var(--panel-2),var(--deep));color:var(--muted);padding:24px;text-align:center}
+  .video-placeholder .ph-play{width:56px;height:56px;border-radius:50%;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .video-placeholder .ph-play svg{width:22px;height:22px}
+  .video-placeholder .ph-title{font-size:15px;color:var(--text-2);font-weight:600}
+  .video-placeholder .ph-sub{font-size:13px;color:var(--muted);max-width:52ch}
+  .video-frame{aspect-ratio:16/9}
+  .video-frame iframe{width:100%;height:100%;border:0;display:block}
+  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.video-grid{grid-template-columns:1fr}}
+  .video-cap{margin-top:10px;font-size:13px;color:var(--muted)}
+  .video-cap b{color:var(--text-2);font-weight:600}
   #toTop{position:fixed;right:24px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--teal);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   #toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
   #toTop:hover{background:var(--teal-d)}
@@ -489,6 +522,26 @@
   </div>
 </section>
 
+<!-- WATCH IN ACTION -->
+<section id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">Watch in action</span><span class="zh">现场演示</span><span class="ko">실제 작동 영상</span><span class="th">ดูการทำงานจริง</span></div>
+      <h2><span class="en">See the sorter running on real material.</span><span class="zh">看分选机在真实物料上运行。</span><span class="ko">실제 원료로 선별기 작동하는 모습.</span><span class="th">ดูเครื่องคัดแยกทำงานกับวัตถุดิบจริง</span></h2>
+    </div>
+    <div class="video-grid">
+      <div class="video-cell">
+        <div class="video-frame"><iframe title="KMAT sorter running on pickled vegetable chunks" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.youtube.com/embed/xUMdYpsgWPo?rel=0&playsinline=1"></iframe></div>
+        <div class="video-cap"><b>Pickled vegetable chunks</b> — AI vision belt sorter, first feed pass.</div>
+      </div>
+      <div class="video-cell">
+        <div class="video-frame"><iframe title="KMAT sorter for pickled leafy greens, plastic and foreign rejection" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.youtube.com/embed/sBu1-ocSIP8?rel=0&playsinline=1"></iframe></div>
+        <div class="video-cap"><b>Pickled leafy greens</b> — out-grade and foreign material rejection.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- MACHINE DETAILS -->
 <section id="details">
   <div class="wrap">
@@ -637,21 +690,29 @@
       </div>
     </div>
 
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filter products">
+      <button class="filter-btn on" data-filter="all"><span class="en">All items</span><span class="zh">全部物料</span><span class="ko">전체</span><span class="th">ทั้งหมด</span></button>
+      <button class="filter-btn" data-filter="cat-prod"><span class="en">Product categories</span><span class="zh">产品品类</span><span class="ko">제품 품목</span><span class="th">หมวดผลิตภัณฑ์</span></button>
+      <button class="filter-btn" data-filter="cat-greens"><span class="en">Leafy greens &amp; fresh-cut</span><span class="zh">叶菜鲜切</span><span class="ko">신선 채소</span><span class="th">ผักสดและผักสับ</span></button>
+      <button class="filter-btn" data-filter="cat-foreign"><span class="en">Foreign material</span><span class="zh">异物检出</span><span class="ko">이물 검출</span><span class="th">สิ่งแปลกปลอม</span></button>
+      <button class="filter-btn" data-filter="cat-defect"><span class="en">Defective pieces</span><span class="zh">次品分级</span><span class="ko">불량품</span><span class="th">ชิ้นส่วนไม่ได้เกรด</span></button>
+    </div>
+
     <div class="prod-intro">
       <h5>Product categories</h5>
       <p>Representative products sorted on the line; other categories are available on request.</p>
     </div>
     <div class="prod-grid">
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_dehydrated.jpg" alt="Dehydrated vegetable sample"></div><div class="prod-cap">Dehydrated vegetables</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_nuts.jpg" alt="Nuts and seeds sample"></div><div class="prod-cap">Nuts &amp; seeds</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_meat_floss.jpg" alt="Meat floss sample"></div><div class="prod-cap">Meat &amp; meat floss</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_seafood.jpg" alt="Dried shrimp seafood sample"></div><div class="prod-cap">Seafood</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_pickled.jpg" alt="Pickled vegetable sample"></div><div class="prod-cap">Pickled vegetables</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_candy.jpg" alt="Candy sample"></div><div class="prod-cap">Candy</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_petfood.jpg" alt="Pet food kibble sample"></div><div class="prod-cap">Pet food</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_nori.jpg" alt="Nori sheet sample"></div><div class="prod-cap">Nori sheets</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_morel.jpg" alt="Dried morel mushroom sample"></div><div class="prod-cap">Morel mushrooms</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_filling.jpg" alt="Filling dices sample"></div><div class="prod-cap">Fillings</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_dehydrated.jpg" alt="Dehydrated vegetable sample"></div><div class="prod-cap">Dehydrated vegetables</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_nuts.jpg" alt="Nuts and seeds sample"></div><div class="prod-cap">Nuts &amp; seeds</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_meat_floss.jpg" alt="Meat floss sample"></div><div class="prod-cap">Meat &amp; meat floss</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_seafood.jpg" alt="Dried shrimp seafood sample"></div><div class="prod-cap">Seafood</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_pickled.jpg" alt="Pickled vegetable sample"></div><div class="prod-cap">Pickled vegetables</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_candy.jpg" alt="Candy sample"></div><div class="prod-cap">Candy</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_petfood.jpg" alt="Pet food kibble sample"></div><div class="prod-cap">Pet food</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_nori.jpg" alt="Nori sheet sample"></div><div class="prod-cap">Nori sheets</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_morel.jpg" alt="Dried morel mushroom sample"></div><div class="prod-cap">Morel mushrooms</div></div>
+      <div class="prod-card" data-cat="cat-prod"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/prod_filling.jpg" alt="Filling dices sample"></div><div class="prod-cap">Fillings</div></div>
     </div>
 
     <div class="prod-intro">
@@ -659,11 +720,11 @@
       <p>Representative products sorted on the line; other categories are available on request.</p>
     </div>
     <div class="prod-grid">
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_chicory.jpg" alt="Chicory frisée sample leaf"></div><div class="prod-cap">Chicory frisée</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_spinach.jpg" alt="Spinach sample leaf"></div><div class="prod-cap">Spinach</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_purple.jpg" alt="Purple leaf spinach sample"></div><div class="prod-cap">Purple leaf spinach</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_bokchoy.jpg" alt="Bok choy sample"></div><div class="prod-cap">Bok choy</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_romaine.jpg" alt="Romaine lettuce sample"></div><div class="prod-cap">Romaine lettuce</div></div>
+      <div class="prod-card" data-cat="cat-greens"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_chicory.jpg" alt="Chicory frisée sample leaf"></div><div class="prod-cap">Chicory frisée</div></div>
+      <div class="prod-card" data-cat="cat-greens"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_spinach.jpg" alt="Spinach sample leaf"></div><div class="prod-cap">Spinach</div></div>
+      <div class="prod-card" data-cat="cat-greens"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_purple.jpg" alt="Purple leaf spinach sample"></div><div class="prod-cap">Purple leaf spinach</div></div>
+      <div class="prod-card" data-cat="cat-greens"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_bokchoy.jpg" alt="Bok choy sample"></div><div class="prod-cap">Bok choy</div></div>
+      <div class="prod-card" data-cat="cat-greens"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/greens_romaine.jpg" alt="Romaine lettuce sample"></div><div class="prod-cap">Romaine lettuce</div></div>
     </div>
 
     <div class="prod-intro">
@@ -671,13 +732,13 @@
       <p>Common foreign items flagged by the vision system and ejected from the product flow.</p>
     </div>
     <div class="prod-grid">
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_caterpillar.jpg" alt="Caterpillar insect on a leaf"></div><div class="prod-cap">Caterpillar</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_slug.jpg" alt="Slug on leafy greens"></div><div class="prod-cap">Slug</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_snail.jpg" alt="Snail with shell on leafy greens"></div><div class="prod-cap">Snail / shell</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_string.jpg" alt="String or wire-like contaminant"></div><div class="prod-cap">String</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_plastic.jpg" alt="Plastic piece contaminant"></div><div class="prod-cap">Plastic piece</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_rubber.jpg" alt="Rubber piece contaminant"></div><div class="prod-cap">Rubber piece</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_feather.jpg" alt="Feather contaminant"></div><div class="prod-cap">Feather</div></div>
+      <div class="prod-card" data-cat="cat-foreign"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_caterpillar.jpg" alt="Caterpillar insect on a leaf"></div><div class="prod-cap">Caterpillar</div></div>
+      <div class="prod-card" data-cat="cat-foreign"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_slug.jpg" alt="Slug on leafy greens"></div><div class="prod-cap">Slug</div></div>
+      <div class="prod-card" data-cat="cat-foreign"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_snail.jpg" alt="Snail with shell on leafy greens"></div><div class="prod-cap">Snail / shell</div></div>
+      <div class="prod-card" data-cat="cat-foreign"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_string.jpg" alt="String or wire-like contaminant"></div><div class="prod-cap">String</div></div>
+      <div class="prod-card" data-cat="cat-foreign"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_plastic.jpg" alt="Plastic piece contaminant"></div><div class="prod-cap">Plastic piece</div></div>
+      <div class="prod-card" data-cat="cat-foreign"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_rubber.jpg" alt="Rubber piece contaminant"></div><div class="prod-cap">Rubber piece</div></div>
+      <div class="prod-card" data-cat="cat-foreign"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/foreign_feather.jpg" alt="Feather contaminant"></div><div class="prod-cap">Feather</div></div>
     </div>
 
     <div class="prod-intro">
@@ -685,10 +746,10 @@
       <p>Typical below-grade pieces flagged and ejected by the system, keeping only conforming product on the line.</p>
     </div>
     <div class="prod-grid">
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_hole.jpg" alt="Leaf with holes from pest damage"></div><div class="prod-cap">Holes / pest damage</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_tear.jpg" alt="Torn and browned leaf edge"></div><div class="prod-cap">Torn edge</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_bruise.jpg" alt="Browned and bruised leaf edge"></div><div class="prod-cap">Browned edge bruising</div></div>
-      <div class="prod-card"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_yellow.jpg" alt="Yellow and out-grade leaf piece"></div><div class="prod-cap">Yellow leaf</div></div>
+      <div class="prod-card" data-cat="cat-defect"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_hole.jpg" alt="Leaf with holes from pest damage"></div><div class="prod-cap">Holes / pest damage</div></div>
+      <div class="prod-card" data-cat="cat-defect"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_tear.jpg" alt="Torn and browned leaf edge"></div><div class="prod-cap">Torn edge</div></div>
+      <div class="prod-card" data-cat="cat-defect"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_bruise.jpg" alt="Browned and bruised leaf edge"></div><div class="prod-cap">Browned edge bruising</div></div>
+      <div class="prod-card" data-cat="cat-defect"><div class="p-img"><img decoding="async" loading="lazy" src="assets/applications/defect_yellow.jpg" alt="Yellow and out-grade leaf piece"></div><div class="prod-cap">Yellow leaf</div></div>
     </div>
   </div>
 </section>
@@ -1018,6 +1079,7 @@
         </div>
         <div class="f"><label for="fPort"><span class="en">Destination port</span><span class="zh">目的港</span><span class="ko">목적항</span><span class="th">ท่าเรือปลายทาง</span></label><input id="fPort" autocomplete="off" placeholder="e.g. Bangkok / Busan / Haiphong"></div>
       </div>
+      <div class="f"><label for="fRegion"><span class="en">Region / country</span><span class="zh">所在地区 / 国家</span><span class="ko">지역 / 국가</span><span class="th">ภูมิภาค / ประเทศ</span></label><input id="fRegion" autocomplete="address-level1" placeholder="e.g. Thailand / South Korea / Vietnam / Middle East"></div>
       <div class="f"><label for="fMsg"><span class="en">What do you need?</span><span class="zh">具体需求</span><span class="ko">문의 내용</span><span class="th">รายละเอียดที่ต้องการ</span></label><textarea id="fMsg" autocomplete="off" placeholder="Material, capacity, quantity, target date…"></textarea></div>
       <button class="btn btn-teal" type="submit"><span class="en">Open email draft</span><span class="zh">生成邮件草稿</span><span class="ko">이메일 초안 열기</span><span class="th">สร้างฉบับร่างอีเมล</span> →</button>
     </form>
@@ -1119,11 +1181,51 @@ function sendInquiry(ev){
   var role=document.getElementById('fRole');
   var ri=role.options[role.selectedIndex].text;
   var subj=(l==='zh'?'询盘：':l==='ko'?'문의:':l==='th'?'สอบถาม:':'Inquiry: ')+ri+(li?' | '+li:'')+(v('fPort')?' | '+v('fPort'):'');
-  var labels={zh:['姓名：','公司：','联系方式：','合作意向：','产品线：','目的港：','需求：'],ko:['성함:','회사:','연락처:','협력 유형:','제품:','목적항:','문의 내용:'],th:['ชื่อ:','บริษัท:','ช่องทางติดต่อ:','ประเภทความร่วมมือ:','ผลิตภัณฑ์:','ท่าเรือ:','รายละเอียด:'],en:['Name: ','Company: ','Contact: ','Partnership type: ','Product line: ','Destination port: ','Requirement: ']}[l];
-  var rows=[labels[0]+v('fName'),labels[1]+v('fCo'),labels[2]+v('fContact'),labels[3]+ri,labels[4]+li,labels[5]+v('fPort'),labels[6]+v('fMsg')];
+  var labels={zh:['姓名：','公司：','联系方式：','合作意向：','产品线：','目的港：','地区/国家：','需求：'],ko:['성함:','회사:','연락처:','협력 유형:','제품:','목적항:','지역/국가:','문의 내용:'],th:['ชื่อ:','บริษัท:','ช่องทางติดต่อ:','ประเภทความร่วมมือ:','ผลิตภัณฑ์:','ท่าเรือ:','ภูมิภาค/ประเทศ:','รายละเอียด:'],en:['Name: ','Company: ','Contact: ','Partnership type: ','Product line: ','Destination port: ','Region / country: ','Requirement: ']}[l];
+  var rows=[labels[0]+v('fName'),labels[1]+v('fCo'),labels[2]+v('fContact'),labels[3]+ri,labels[4]+li,labels[5]+v('fPort'),labels[6]+v('fRegion'),labels[7]+v('fMsg')];
   window.location.href='mailto:Davwill@foxmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(rows.join('\n'));
   return false;
 }
+
+/* LIGHTBOX */
+(function(){
+  var SEL='.l-img img,.d-img img,.p-img img,.sh-img img,.f-img img,.cert-img img,.about-grid img';
+  var all=[].slice.call(document.querySelectorAll(SEL));
+  if(!all.length)return;
+  var lb=document.createElement('div');lb.className='lb';lb.id='lightbox';
+  lb.innerHTML='<div class="lb-count" id="lbCount"></div>'
+    +'<button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>'
+    +'<button class="lb-btn prev" id="lbPrev" aria-label="Previous">‹</button>'
+    +'<button class="lb-btn next" id="lbNext" aria-label="Next">›</button>'
+    +'<div class="lb-img-wrap"><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></div>';
+  document.body.appendChild(lb);
+  var lbImg=lb.querySelector('#lbImg'),lbCap=lb.querySelector('#lbCap'),lbCount=lb.querySelector('#lbCount');
+  var pool=[],cur=0;
+  function visible(im){return !im.closest('.prod-card.hide,.sh-item.hide');}
+  function collect(){pool=all.filter(visible);}
+  function show(i){if(!pool.length)return;cur=(i+pool.length)%pool.length;var im=pool[cur];lbImg.src=im.src;lbCap.textContent=im.alt||'';lbCount.textContent=(cur+1)+' / '+pool.length;}
+  all.forEach(function(im){im.classList.add('lb-target');im.addEventListener('click',function(){collect();cur=pool.indexOf(im);if(cur<0)return;show(cur);lb.classList.add('open');document.body.style.overflow='hidden';});});
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  lb.querySelector('#lbClose').addEventListener('click',close);
+  lb.querySelector('#lbPrev').addEventListener('click',function(){show(cur-1);});
+  lb.querySelector('#lbNext').addEventListener('click',function(){show(cur+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+})();
+
+/* CATEGORY FILTER */
+(function(){
+  var bar=document.getElementById('filterBar');if(!bar)return;
+  var cards=[].slice.call(document.querySelectorAll('#applications .prod-card'));
+  bar.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      bar.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on');
+      var f=btn.dataset.filter;
+      cards.forEach(function(c){c.classList.toggle('hide',!(f==='all'||c.dataset.cat===f));});
+    });
+  });
+})();
 </script>
 </body>
 </html>
