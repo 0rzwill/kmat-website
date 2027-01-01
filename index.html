@@ -173,6 +173,28 @@
   .partner-tags span{border:1px solid rgba(14,112,119,.5);background:rgba(14,112,119,.12);color:#9FD9D2;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500}
   .partner-note{margin-top:26px;color:var(--text-2);font-size:15px;max-width:760px}
   .partner-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+  /* SOWF build-out model */
+  .sowf{margin-top:48px}
+  .sowf-head{margin-bottom:22px;max-width:720px}
+  .sowf-head .eyebrow{margin-bottom:10px}
+  .sowf-head h3{font-size:21px;color:var(--text)}
+  .sowf-head p{margin-top:8px;color:var(--muted)}
+  .sowf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
+  .sowf-card{border:1px solid var(--line);border-radius:16px;padding:24px 22px;background:var(--panel);position:relative;transition:transform .25s cubic-bezier(.32,.72,0,1),border-color .25s}
+  .sowf-card:hover{transform:translateY(-6px);border-color:var(--teal)}
+  .sowf-card.t2{margin-top:20px}
+  .sowf-card.t3{margin-top:40px}
+  .sowf-card.t4{margin-top:60px;border-color:rgba(201,164,76,.55)}
+  .sowf-badge{width:46px;height:46px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:var(--teal)}
+  .sowf-card.t4 .sowf-badge{background:rgba(201,164,76,.14);border-color:rgba(201,164,76,.5);color:var(--gold)}
+  .sowf-tier{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .sowf-card h4{font-size:16px;margin:6px 0 8px;color:#fff}
+  .sowf-role{font-size:13px;color:var(--muted);line-height:1.65}
+  .sowf-split{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:12px}
+  .sowf-split .row b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;font-weight:700}
+  .sowf-split .row span{font-size:12.5px;color:var(--text-2);line-height:1.6}
+  .sowf-note{margin-top:22px;color:var(--text-2);font-size:14.5px;max-width:760px}
   #toTop{position:fixed;right:24px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--teal);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   #toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
   #toTop:hover{background:var(--teal-d)}
@@ -237,6 +259,8 @@
   .f-bot{padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.9}
 
   @media(max-width:960px){
+    .sowf-grid{grid-template-columns:1fr 1fr}
+    .sowf-card.t2,.sowf-card.t3,.sowf-card.t4{margin-top:0}
     .line-grid,.sol-grid,.partner-grid,.adv-grid,.ai-grid{grid-template-columns:1fr 1fr}
     .app-grid,.prod-grid,.facility-grid,.c-grid,.about-grid{grid-template-columns:1fr}
     .detail-grid{grid-template-columns:1fr 1fr}
@@ -248,6 +272,7 @@
     .service-grid{grid-template-columns:1fr}
   }
   @media(max-width:640px){
+    .sowf-grid{grid-template-columns:1fr}
     .line-grid,.sol-grid,.partner-grid,.adv-grid,.detail-grid,.ai-grid,.cert-grid{grid-template-columns:1fr}
   }
 
@@ -739,6 +764,56 @@
         <h3><span class="en">Competitive channel terms</span><span class="zh">有竞争力的渠道政策</span><span class="ko">경쟁력 있는 채널 조건</span><span class="th">เงื่อนไขช่องทางแข่งขันได้</span></h3>
         <p><span class="en">Transparent pricing with a reasonable margin for partners; regional exclusivity protects your business in the agreed territory.</span><span class="zh">定价透明，为合作方预留合理利润空间；区域独家授权在约定范围内保护你的业务。</span><span class="ko">투명한 가격과 합리적 마진을 제공하며, 지역 독점권으로 합의된 범위 내 사업을 보호합니다.</span><span class="th">ราคาชัดเจน มีอัตรากำไรที่เหมาะสม และสิทธิ์ผู้แทนเฉพาะภูมิภาคคุ้มครองธุรกิจในขอบเขตที่ตกลง</span></p>
       </div>
+    </div>
+    <div class="sowf">
+      <div class="sowf-head">
+        <div class="eyebrow"><span class="en">Partnership build-out model</span><span class="zh">合作共建模式</span><span class="ko">파트너십 구축 모델</span><span class="th">รูปแบบการสร้างความร่วมมือ</span></div>
+        <h3><span class="en">A four-level local build-out, grown together with our regional partners.</span><span class="zh">四级本地体系，与区域伙伴逐级共建成长。</span><span class="ko">4단계 현지 구축, 지역 파트너와 함께 성장합니다.</span><span class="th">สร้างระบบท้องถิ่น 4 ระดับ เติบโตไปพร้อมพันธมิตรภูมิภาค</span></h3>
+        <p><span class="en">From a showroom touchpoint to a benchmark reference site — each level is built jointly.</span><span class="zh">从展厅触点到标杆样板基地，每一级都由双方共建。</span><span class="ko">쇼룸 접점부터 벤치마크 레퍼런스까지, 각 단계를 함께 만듭니다.</span><span class="th">จากจุดสัมผัสในโชว์รูมสู่ฐานตัวอย่างระดับแนวหน้า แต่ละระดับสร้างร่วมกัน</span></p>
+      </div>
+      <div class="sowf-grid">
+        <div class="sowf-card t1">
+          <div class="sowf-badge">S</div>
+          <div class="sowf-tier"><span class="en">Tier 1 · Showroom</span><span class="zh">第一级 · 展厅</span><span class="ko">1단계 · 쇼룸</span><span class="th">ระดับ 1 · โชว์รูม</span></div>
+          <h4><span class="en">Showroom</span><span class="zh">展厅</span><span class="ko">쇼룸</span><span class="th">โชว์รูม</span></h4>
+          <p class="sowf-role"><span class="en">A local space to present machines, applications and hands-on product experience.</span><span class="zh">面向客户展示机型、应用场景，提供现场体验的本地空间。</span><span class="ko">기계와 적용 사례를 소개하고 직접 체험하는 현지 공간.</span><span class="th">พื้นที่นำเสนอเครื่องจักรและกรณีใช้งาน ให้ลูกค้าได้สัมผัสจริง</span></p>
+          <div class="sowf-split">
+            <div class="row"><b><span class="en">KMAT support</span><span class="zh">KMAT 支持</span><span class="ko">KMAT 지원</span><span class="th">สิ่งที่ KMAT สนับสนุน</span></b><span><span class="en">Product selection materials and demo-machine options.</span><span class="zh">选型资料与演示机 / 样机方案。</span><span class="ko">자재 선정 자료와 데모 장비 방안.</span><span class="th">เอกสารเลือกเครื่องและแผนเครื่องตัวอย่าง</span></span></div>
+            <div class="row"><b><span class="en">Partner builds</span><span class="zh">伙伴落地</span><span class="ko">파트너 역할</span><span class="th">บทบาทพันธมิตร</span></b><span><span class="en">Showroom space, reception and on-site product experience.</span><span class="zh">展示场地、客户接待与现场体验安排。</span><span class="ko">전시 공간, 고객 응대와 현장 체험.</span><span class="th">พื้นที่จัดแสดง การต้อนรับ และการสาธิตสินค้า</span></span></div>
+          </div>
+        </div>
+        <div class="sowf-card t2">
+          <div class="sowf-badge">O</div>
+          <div class="sowf-tier"><span class="en">Tier 2 · Office</span><span class="zh">第二级 · 营销中心</span><span class="ko">2단계 · 오피스</span><span class="th">ระดับ 2 · สำนักงาน</span></div>
+          <h4><span class="en">Regional Office</span><span class="zh">区域营销中心</span><span class="ko">지역 사무소</span><span class="th">สำนักงานภูมิภาค</span></h4>
+          <p class="sowf-role"><span class="en">Local business base for account management, sales follow-up and the after-sales front desk.</span><span class="zh">本地经营据点，负责商务对接、客户跟进与售后前台。</span><span class="ko">계약 관리, 영업 팔로업, A/S 접수를 위한 현지 거점.</span><span class="th">ฐานธุรกิจท้องถิ่นสำหรับจัดการลูกค้า ติดตามขาย และหน้าบริการหลังการขาย</span></p>
+          <div class="sowf-split">
+            <div class="row"><b><span class="en">KMAT support</span><span class="zh">KMAT 支持</span><span class="ko">KMAT 지원</span><span class="th">สิ่งที่ KMAT สนับสนุน</span></b><span><span class="en">Channel policy, sales and operation training.</span><span class="zh">渠道政策、销售与操作培训。</span><span class="ko">채널 정책, 영업·조작 교육.</span><span class="th">นโยบายช่องทาง การฝึกอบรมขายและการใช้งาน</span></span></div>
+            <div class="row"><b><span class="en">Partner builds</span><span class="zh">伙伴落地</span><span class="ko">파트너 역할</span><span class="th">บทบาทพันธมิตร</span></b><span><span class="en">A local sales and service team and day-to-day customer follow-up.</span><span class="zh">本地销售服务团队与日常客户跟进。</span><span class="ko">현지 영업·서비스팀과 일상 고객 관리.</span><span class="th">ทีมขายและบริการท้องถิ่น ติดตามลูกค้าประจำวัน</span></span></div>
+          </div>
+        </div>
+        <div class="sowf-card t3">
+          <div class="sowf-badge">W</div>
+          <div class="sowf-tier"><span class="en">Tier 3 · Warehouse</span><span class="zh">第三级 · 配件仓</span><span class="ko">3단계 · 창고</span><span class="th">ระดับ 3 · คลังอะไหล่</span></div>
+          <h4><span class="en">Spare-parts Warehouse</span><span class="zh">应急配件仓</span><span class="ko">예비품 창고</span><span class="th">คลังอะไหล่ฉุกเฉิน</span></h4>
+          <p class="sowf-role"><span class="en">A nearby stockpoint for urgent spare parts, shortening downtime on replacements.</span><span class="zh">就近备货应急备件，缩短紧急更换的停机等待。</span><span class="ko">긴급 예비품을 가까이 비축해 교체 다운타임을 줄입니다.</span><span class="th">คลังอะไหล่ฉุกเฉินใกล้สถานการณ์ ลดเวลาเครื่องหยุดรอเปลี่ยนอะไหล่</span></p>
+          <div class="sowf-split">
+            <div class="row"><b><span class="en">KMAT support</span><span class="zh">KMAT 支持</span><span class="ko">KMAT 지원</span><span class="th">สิ่งที่ KMAT สนับสนุน</span></b><span><span class="en">Spare-parts list and supply priority.</span><span class="zh">备件清单与供货优先级。</span><span class="ko">예비품 목록과 공급 우선순위.</span><span class="th">รายการอะไหล่และลำดับความสำคัญการจัดส่ง</span></span></div>
+            <div class="row"><b><span class="en">Partner builds</span><span class="zh">伙伴落地</span><span class="ko">파트너 역할</span><span class="th">บทบาทพันธมิตร</span></b><span><span class="en">Stock common emergency parts and respond to local downtime fast.</span><span class="zh">常备常用应急备件，快速响应本地停机。</span><span class="ko">상용 비상 예비품을 비축하고 현지 다운타임에 신속 대응.</span><span class="th">สต็อกอะไหล่ฉุกเฉินที่ใช้บ่อย ตอบสนองเครื่องหยุดเร็วในพื้นที่</span></span></div>
+          </div>
+        </div>
+        <div class="sowf-card t4">
+          <div class="sowf-badge">F</div>
+          <div class="sowf-tier"><span class="en">Tier 4 · Benchmark Factory</span><span class="zh">第四级 · 标杆基地</span><span class="ko">4단계 · 벤치마크 팩토리</span><span class="th">ระดับ 4 · ฐานตัวอย่างแนวหน้า</span></div>
+          <h4><span class="en">Benchmark Factory</span><span class="zh">标杆示范基地</span><span class="ko">벤치마크 공장</span><span class="th">ฐานสาธิตระดับแนวหน้า</span></h4>
+          <p class="sowf-role"><span class="en">A reference-grade site, technically and commercially proven, that other customers can visit and learn from.</span><span class="zh">技术与商务均立得住的样板基地，可供周边客户参观参考。</span><span class="ko">기술과 사업성이 검증된 레퍼런스 현장으로, 다른 고객이 방문해 배울 수 있습니다.</span><span class="th">ฐานงานที่ผ่านการพิสูจน์ด้านเทคนิคและการค้า ให้ลูกค้ารายอื่นเยี่ยมชมศึกษาได้</span></p>
+          <div class="sowf-split">
+            <div class="row"><b><span class="en">KMAT support</span><span class="zh">KMAT 支持</span><span class="ko">KMAT 지원</span><span class="th">สิ่งที่ KMAT สนับสนุน</span></b><span><span class="en">Joint technical support and a co-built visit-ready reference case.</span><span class="zh">联合技术支持，共建可参观的示范案例。</span><span class="ko">공동 기술 지원과 견학 가능한 레퍼런스 사례 구축.</span><span class="th">สนับสนุนทางเทคนิคร่วมกัน สร้างกรณีตัวอย่างที่เยี่ยมชมได้</span></span></div>
+            <div class="row"><b><span class="en">Partner builds</span><span class="zh">伙伴落地</span><span class="ko">파트너 역할</span><span class="th">บทบาทพันธมิตร</span></b><span><span class="en">A demonstration line or reference customer that hosts visits from nearby buyers.</span><span class="zh">打造示范线 / 样板客户，承接周边客户参观考察。</span><span class="ko">데모 라인·레퍼런스 고객을 구축하고 인근 바이어 방문을 접수합니다.</span><span class="th">สร้างไลน์สาธิตหรือลูกค้าตัวอย่าง รับเยี่ยมชมจากผู้ซื้อในภูมิภาค</span></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="sowf-note"><span class="en">Each level is built jointly — shared investment, shared growth, shared return.</span><span class="zh">每一级都由双方共建：共担投入、共同成长、共享回报。</span><span class="ko">각 단계는 공동으로 구축합니다 — 투자도 함께, 성장도 함께, 성과도 함께.</span><span class="th">แต่ละระดับสร้างร่วมกัน — ลงทุนร่วม เติบโตร่วม แบ่งปันผลตอบแทนร่วม</span></p>
     </div>
     <div class="partner-tags">
       <span><span class="en">Regional exclusive authorization</span><span class="zh">区域独家排他授权</span><span class="ko">지역 독점·배타적 권한</span><span class="th">สิทธิ์ผู้แทนเฉพาะภูมิภาค</span></span>
