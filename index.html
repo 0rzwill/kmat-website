@@ -339,6 +339,7 @@
   .f label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .f input,.f select,.f textarea{width:100%;border:1px solid var(--line);padding:11px 12px;font:inherit;font-size:14px;border-radius:10px;outline:none;background:#fff;color:#0C1E26;min-height:44px}
   .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,112,119,.15)}
+  .f select:disabled{opacity:.55;cursor:not-allowed;background:var(--panel-2)}
   .f textarea{resize:vertical;min-height:90px}
   form.inq button{width:100%;cursor:pointer}
 
@@ -1410,7 +1411,7 @@ function sendInquiry(ev){
       '<form id="gateForm" onsubmit="return submitGate(event)">'+
         '<div class="f-row">'+
           '<div class="f"><label for="gName"><span class="en">Name</span><span class="zh">姓名</span><span class="ko">성함</span><span class="th">ชื่อ</span></label><input id="gName" autocomplete="name" required></div>'+
-          '<div class="f"><label for="gCo"><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="gCo" autocomplete="organization"></div>'+
+          '<div class="f"><label for="gCo"><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="gCo" autocomplete="organization" required></div>'+
         '</div>'+
         '<div class="f-row">'+
           '<div class="f"><label for="gCountry"><span class="en">Country</span><span class="zh">所在国家</span><span class="ko">국가</span><span class="th">ประเทศ</span></label><input id="gCountry" autocomplete="address-level1" required></div>'+
@@ -1421,7 +1422,7 @@ function sendInquiry(ev){
           '<div class="f"><label for="gCtype"><span class="en">Customer type</span><span class="zh">客户类型</span><span class="ko">고객 유형</span><span class="th">ประเภทลูกค้า</span></label>'+
             '<select id="gCtype">'+
               '<option data-en="End user" data-zh="终端用户" data-ko="최종 사용자" data-th="ผู้ใช้ปลายทาง">End user</option>'+
-              '<option data-en="Partner / distributor" data-zh="代理商" data-ko="대리점" data-th="ตัวแทน">Partner / distributor</option>'+
+              '<option data-en="Partner / distributor" data-zh="区域代理商" data-ko="대리점" data-th="ตัวแทน">Partner / distributor</option>'+
             '</select></div>'+
           '<div class="f"><label for="gPtype"><span class="en">Partner type</span><span class="zh">代理类型</span><span class="ko">대리점 유형</span><span class="th">ประเภทตัวแทน</span></label>'+
             '<select id="gPtype">'+
@@ -1448,12 +1449,19 @@ function sendInquiry(ev){
       });
     });
   }
-  function openGate(vid){currentVid=vid;refreshOptions();overlay.classList.add('open');document.body.style.overflow='hidden';}
+  function syncPtype(){
+    var ct=document.getElementById('gCtype'),pt=document.getElementById('gPtype');
+    if(!ct||!pt)return;
+    pt.disabled=(ct.selectedIndex===0);
+  }
+  function openGate(vid){currentVid=vid;refreshOptions();syncPtype();overlay.classList.add('open');document.body.style.overflow='hidden';}
   function closeGate(){overlay.classList.remove('open');document.body.style.overflow='';}
   document.getElementById('gateClose').addEventListener('click',closeGate);
   document.getElementById('gateCancel').addEventListener('click',closeGate);
   overlay.addEventListener('click',function(e){if(e.target===overlay)closeGate();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closeGate();});
+  document.getElementById('gCtype').addEventListener('change',syncPtype);
+  syncPtype();
 
   // Production cells: gate before play; trial cells play directly.
   cells.forEach(function(c){
@@ -1474,8 +1482,8 @@ function sendInquiry(ev){
   window.submitGate=function(ev){
     ev.preventDefault();
     var v=function(id){return (document.getElementById(id).value||'').trim();};
-    var name=v('gName'),country=v('gCountry'),email=v('gEmail');
-    if(!name||!country||!email){return false;}
+    var name=v('gName'),company=v('gCo'),country=v('gCountry'),email=v('gEmail');
+    if(!name||!company||!country||!email){return false;}
     var l=document.body.dataset.lang||'en';
     var ctype=document.getElementById('gCtype').options[document.getElementById('gCtype').selectedIndex].text;
     var ptype=document.getElementById('gPtype').options[document.getElementById('gPtype').selectedIndex].text;
@@ -1487,7 +1495,7 @@ function sendInquiry(ev){
       (l==='zh'?'邮箱：':'Email: ')+email,
       (l==='zh'?'电话/WhatsApp/社交：':'Phone / WhatsApp / social: ')+v('gContact'),
       (l==='zh'?'客户类型：':'Customer type: ')+ctype,
-      (l==='zh'?'代理类型：':'Partner type: ')+ptype,
+      (l==='zh'?'代理类型：':'Partner type: ')+(document.getElementById('gPtype').disabled?'—':ptype),
       (l==='zh'?'视频 ID：':'Video ID: ')+(currentVid||'')
     ];
     window.location.href='mailto:Davwill@foxmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(rows.join('\n'));
