@@ -252,6 +252,25 @@
   @media(max-width:760px){.video-grid{grid-template-columns:1fr}}
   .video-cap{margin-top:10px;font-size:13px;color:var(--muted)}
   .video-cap b{color:var(--text-2);font-weight:600}
+
+  /* VIDEO LIBRARY: type tabs + material filter + gate */
+  .v-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:5px}
+  .v-tab{background:transparent;border:1px solid transparent;border-radius:12px;padding:8px 15px;font:inherit;font-size:13px;color:var(--text-2);cursor:pointer;min-height:40px}
+  .v-tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .video-cell.hide{display:none}
+  .v-empty{margin:24px 0;padding:28px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px;text-align:center;line-height:1.7}
+
+  /* GATE MODAL */
+  .gate-overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,15,19,.78);backdrop-filter:blur(4px)}
+  .gate-overlay.open{display:flex}
+  .gate-modal{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .gate-modal h3{margin-bottom:4px}
+  .gate-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:12px 0 20px;padding:12px 14px;background:var(--panel-2);border-left:3px solid var(--gold);border-radius:8px}
+  .gate-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--text-2);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .gate-close:hover{background:var(--line)}
+  .gate-actions{display:flex;gap:12px;margin-top:8px}
+  .gate-actions .btn{flex:1;min-height:46px;justify-content:center}
+  .gate-note-ok{font-size:13px;color:var(--text-2);line-height:1.7;margin:8px 0 0}
   #toTop{position:fixed;right:24px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--teal);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   #toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
   #toTop:hover{background:var(--teal-d)}
@@ -412,10 +431,10 @@
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <nav class="links" id="navLinks">
-      <a href="#about"><span class="en">About</span><span class="zh">关于我们</span><span class="ko">회사 소개</span><span class="th">เกี่ยวกับเรา</span></a>
-      <a href="#products"><span class="en">Products</span><span class="zh">核心产品</span><span class="ko">제품</span><span class="th">ผลิตภัณฑ์</span></a>
-      <a href="#applications"><span class="en">Applications</span><span class="zh">应用物料</span><span class="ko">적용 분야</span><span class="th">การประยุกต์ใช้</span></a>
+      <a href="#products"><span class="en">Machines</span><span class="zh">机型</span><span class="ko">기계 라인</span><span class="th">เครื่องจักร</span></a>
+      <a href="#applications"><span class="en">Materials</span><span class="zh">物料</span><span class="ko">적용 소재</span><span class="th">วัสดุ</span></a>
       <a href="#solutions"><span class="en">Solutions</span><span class="zh">应用行业</span><span class="ko">솔루션</span><span class="th">โซลูชัน</span></a>
+      <a href="#video"><span class="en">Video &amp; cases</span><span class="zh">视频案例</span><span class="ko">영상 사례</span><span class="th">วิดีโอกรณี</span></a>
       <a href="#partners"><span class="en">Partners</span><span class="zh">合作招商</span><span class="ko">파트너</span><span class="th">พันธมิตร</span></a>
       <a href="#contact" class="nav-cta"><span class="en">Get a Quote</span><span class="zh">获取报价</span><span class="ko">견적 문의</span><span class="th">ขอใบเสนอราคา</span></a>
     </nav>
@@ -528,16 +547,37 @@
     <div class="sec-head">
       <div class="eyebrow"><span class="en">Watch in action</span><span class="zh">现场演示</span><span class="ko">실제 작동 영상</span><span class="th">ดูการทำงานจริง</span></div>
       <h2><span class="en">See the sorter running on real material.</span><span class="zh">看分选机在真实物料上运行。</span><span class="ko">실제 원료로 선별기 작동하는 모습.</span><span class="th">ดูเครื่องคัดแยกทำงานกับวัตถุดิบจริง</span></h2>
+      <p><span class="en">Footage grouped by material and by kind: trial and demo runs on the shop floor, and running production lines after authorization.</span><span class="zh">视频按物料与类型分组：厂内测试试机，以及授权后的实际生产现场。</span><span class="ko">영상을 소재와 종류별로 묶었습니다: 자체 시험·데모와 인가된 생산 라인.</span><span class="th">จัดกลุ่มวิดีโอตามวัสดุและประเภท: ทดลอง·เดโมภายในโรงงาน และสายการผลิตจริงหลังได้รับอนุญาต</span></p>
     </div>
-    <div class="video-grid">
-      <div class="video-cell">
+
+    <div class="v-tabs" id="vTypeBar" role="group" aria-label="Video type">
+      <button class="v-tab on" data-vtype="trial"><span class="en">Trial &amp; demo</span><span class="zh">测试试机</span><span class="ko">시험·데모</span><span class="th">ทดลอง·เดโม</span></button>
+      <button class="v-tab" data-vtype="production"><span class="en">Production lines</span><span class="zh">实际生产现场</span><span class="ko">생산 라인</span><span class="th">สายการผลิตจริง</span></button>
+    </div>
+
+    <div class="filter-bar" id="vMatBar" role="group" aria-label="Filter materials">
+      <button class="filter-btn on" data-mat="all"><span class="en">All materials</span><span class="zh">全部物料</span><span class="ko">전체</span><span class="th">วัสดุทั้งหมด</span></button>
+      <button class="filter-btn" data-mat="dry"><span class="en">Dehydrated &amp; dry</span><span class="zh">脱水干料</span><span class="ko">건조·건식</span><span class="th">ผักอบแห้ง·แห้ง</span></button>
+      <button class="filter-btn" data-mat="fresh"><span class="en">Fresh greens</span><span class="zh">鲜切叶菜</span><span class="ko">신선 채소</span><span class="th">ผักสด</span></button>
+      <button class="filter-btn" data-mat="pickle"><span class="en">Pickled vegetables</span><span class="zh">腌渍菜</span><span class="ko">절임식품</span><span class="th">ผักดอง</span></button>
+      <button class="filter-btn" data-mat="meat"><span class="en">Meat &amp; floss</span><span class="zh">肉制品肉松</span><span class="ko">육류·육송</span><span class="th">เนื้อสัตว์·หมูหยอง</span></button>
+      <button class="filter-btn" data-mat="seafood"><span class="en">Seafood</span><span class="zh">海鲜</span><span class="ko">수산물</span><span class="th">อาหารทะเล</span></button>
+      <button class="filter-btn" data-mat="nutmush"><span class="en">Nuts &amp; mushrooms</span><span class="zh">坚果籽菌</span><span class="ko">견과·버섯</span><span class="th">ถั่ว·เห็ด</span></button>
+      <button class="filter-btn" data-mat="other"><span class="en">Other</span><span class="zh">其他</span><span class="ko">기타</span><span class="th">อื่นๆ</span></button>
+    </div>
+
+    <div class="video-grid" id="vGrid">
+      <div class="video-cell" data-vtype="trial" data-mat="pickle" data-vid="xUMdYpsgWPo">
         <div class="video-frame"><iframe title="KMAT sorter running on pickled vegetable chunks" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.youtube.com/embed/xUMdYpsgWPo?rel=0&playsinline=1"></iframe></div>
         <div class="video-cap"><b>Pickled vegetable chunks</b> — AI vision belt sorter, first feed pass.</div>
       </div>
-      <div class="video-cell">
+      <div class="video-cell" data-vtype="trial" data-mat="pickle" data-vid="sBu1-ocSIP8">
         <div class="video-frame"><iframe title="KMAT sorter for pickled leafy greens, plastic and foreign rejection" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.youtube.com/embed/sBu1-ocSIP8?rel=0&playsinline=1"></iframe></div>
         <div class="video-cap"><b>Pickled leafy greens</b> — out-grade and foreign material rejection.</div>
       </div>
+    </div>
+    <div class="v-empty" id="vEmpty" hidden>
+      <span class="en">No footage in this category yet. Production line footage is released after customer authorization.</span><span class="zh">该分类暂无视频；实际生产现场视频在客户授权后发布。</span><span class="ko">해당 분류에 영상이 아직 없습니다. 생산 라인 영상은 고객 인가 후 공개됩니다.</span><span class="th">ยังไม่มีวิดีโอในหมวดนี้ วิดีโอสายการผลิตจริงจะเผยแพร่หลังได้รับอนุญาตจากลูกค้า</span>
     </div>
   </div>
 </section>
@@ -1252,6 +1292,140 @@ function sendInquiry(ev){
       cards.forEach(function(c){c.classList.toggle('hide',!(f==='all'||c.dataset.cat===f));});
     });
   });
+})();
+
+/* VIDEO LIBRARY FILTER + GATE */
+(function(){
+  var grid=document.getElementById('vGrid');if(!grid)return;
+  var cells=[].slice.call(grid.querySelectorAll('.video-cell'));
+  var typeBar=document.getElementById('vTypeBar');
+  var matBar=document.getElementById('vMatBar');
+  var empty=document.getElementById('vEmpty');
+  var curType='trial',curMat='all';
+
+  function apply(){
+    var vis=0;
+    cells.forEach(function(c){
+      var ok=(curType==='all'||c.dataset.vtype===curType)&&(curMat==='all'||c.dataset.mat===curMat);
+      c.classList.toggle('hide',!ok);
+      if(ok)vis++;
+    });
+    if(empty)empty.hidden=vis>0;
+  }
+  if(typeBar)typeBar.querySelectorAll('.v-tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      typeBar.querySelectorAll('.v-tab').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');curType=b.dataset.vtype;apply();
+    });
+  });
+  if(matBar)matBar.querySelectorAll('.filter-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      matBar.querySelectorAll('.filter-btn').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');curMat=b.dataset.mat;apply();
+    });
+  });
+  apply();
+
+  /* ---- gate modal ---- */
+  var UNLOCK_KEY='kmat_video_gate';
+  var unlocked={};
+  try{unlocked=JSON.parse(sessionStorage.getItem(UNLOCK_KEY)||'{}');}catch(e){unlocked={};}
+  var overlay=document.createElement('div');
+  overlay.className='gate-overlay';overlay.id='gateOverlay';
+  overlay.innerHTML=
+    '<div class="gate-modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">'+
+      '<button class="gate-close" id="gateClose" aria-label="Close">×</button>'+
+      '<h3 id="gateTitle"><span class="en">Watch production footage</span><span class="zh">查看生产现场视频</span><span class="ko">생산 라인 영상 보기</span><span class="th">ดูวิดีโอสายการผลิตจริง</span></h3>'+
+      '<div class="gate-note"><span class="en">This footage is confidential reference material. Please provide your business details below; we grant access right after submission and use your details only for follow-up.</span><span class="zh">以下视频属于客户案例与实测参考资料，受数据保密保护。请填写业务信息，提交后我们将立即为您开通观看权限，信息仅用于业务对接。</span><span class="ko">해당 영상은 기밀 참고 자료입니다. 업무 정보를 입력해 주시면 제출 즉시 접근 권한을 드리고, 입력하신 정보는 후속 협의에만 사용합니다.</span><span class="th">วิดีโอเหล่านี้เป็นข้อมูลอ้างอิงที่เป็นความลับ กรุณากรอกข้อมูลธุรกิจ หลังส่งแล้วเราจะเปิดสิทธิ์ทันที และใช้ข้อมูลเพื่อติดต่อประสานงานเท่านั้น</span></div>'+
+      '<form id="gateForm" onsubmit="return submitGate(event)">'+
+        '<div class="f-row">'+
+          '<div class="f"><label for="gName"><span class="en">Name</span><span class="zh">姓名</span><span class="ko">성함</span><span class="th">ชื่อ</span></label><input id="gName" autocomplete="name" required></div>'+
+          '<div class="f"><label for="gCo"><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="gCo" autocomplete="organization"></div>'+
+        '</div>'+
+        '<div class="f-row">'+
+          '<div class="f"><label for="gCountry"><span class="en">Country</span><span class="zh">所在国家</span><span class="ko">국가</span><span class="th">ประเทศ</span></label><input id="gCountry" autocomplete="address-level1" required></div>'+
+          '<div class="f"><label for="gEmail"><span class="en">Email</span><span class="zh">邮箱</span><span class="ko">이메일</span><span class="th">อีเมล</span></label><input id="gEmail" type="email" autocomplete="email" required></div>'+
+        '</div>'+
+        '<div class="f"><label for="gContact"><span class="en">Phone / WhatsApp / social</span><span class="zh">电话 / WhatsApp / 社交账号</span><span class="ko">전화 / WhatsApp / 소셜</span><span class="th">โทรศัพท์ / WhatsApp / โซเชียล</span></label><input id="gContact" autocomplete="tel"></div>'+
+        '<div class="f-row">'+
+          '<div class="f"><label for="gCtype"><span class="en">Customer type</span><span class="zh">客户类型</span><span class="ko">고객 유형</span><span class="th">ประเภทลูกค้า</span></label>'+
+            '<select id="gCtype">'+
+              '<option data-en="End user" data-zh="终端用户" data-ko="최종 사용자" data-th="ผู้ใช้ปลายทาง">End user</option>'+
+              '<option data-en="Partner / distributor" data-zh="代理商" data-ko="대리점" data-th="ตัวแทน">Partner / distributor</option>'+
+            '</select></div>'+
+          '<div class="f"><label for="gPtype"><span class="en">Partner type</span><span class="zh">代理类型</span><span class="ko">대리점 유형</span><span class="th">ประเภทตัวแทน</span></label>'+
+            '<select id="gPtype">'+
+              '<option data-en="Regional agent" data-zh="区域代理商" data-ko="지역 대리점" data-th="ตัวแทนภูมิภาค">Regional agent</option>'+
+              '<option data-en="Machine dealer" data-zh="机械代理商" data-ko="기계 딜러" data-th="ตัวแทนเครื่องจักร">Machine dealer</option>'+
+              '<option data-en="Distributor" data-zh="经销商" data-ko="유통업체" data-th="ผู้จัดจำหน่าย">Distributor</option>'+
+            '</select></div>'+
+        '</div>'+
+        '<div class="gate-actions">'+
+          '<button class="btn btn-ghost" type="button" id="gateCancel"><span class="en">Cancel</span><span class="zh">取消</span><span class="ko">취소</span><span class="th">ยกเลิก</span></button>'+
+          '<button class="btn btn-teal" type="submit"><span class="en">Request access</span><span class="zh">申请开通</span><span class="ko">접근 요청</span><span class="th">ขอสิทธิ์ดู</span></button>'+
+        '</div>'+
+      '</form>'+
+    '</div>';
+  document.body.appendChild(overlay);
+  var currentVid=null;
+
+  function refreshOptions(){
+    var l=document.body.dataset.lang||'en';
+    ['gCtype','gPtype'].forEach(function(id){
+      var sel=document.getElementById(id);if(!sel)return;
+      [].slice.call(sel.options).forEach(function(o){
+        o.textContent=o.getAttribute('data-'+l)||o.getAttribute('data-en');
+      });
+    });
+  }
+  function openGate(vid){currentVid=vid;refreshOptions();overlay.classList.add('open');document.body.style.overflow='hidden';}
+  function closeGate(){overlay.classList.remove('open');document.body.style.overflow='';}
+  document.getElementById('gateClose').addEventListener('click',closeGate);
+  document.getElementById('gateCancel').addEventListener('click',closeGate);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)closeGate();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closeGate();});
+
+  // Production cells: gate before play; trial cells play directly.
+  cells.forEach(function(c){
+    if(c.dataset.vtype!=='production')return;
+    var fr=c.querySelector('.video-frame');
+    if(!fr)return;
+    var vid=c.dataset.vid;
+    if(unlocked[vid])return;
+    fr.innerHTML='<button class="video-placeholder gate-play" type="button" data-vid="'+vid+'">'+
+      '<span class="ph-play">▶</span><span class="ph-title"><span class="en">Production line footage</span><span class="zh">生产现场视频</span><span class="ko">생산 라인 영상</span><span class="th">วิดีโอสายการผลิตจริง</span></span>'+
+      '<span class="ph-sub"><span class="en">Request access to watch this customer line.</span><span class="zh">申请开通后查看该客户产线视频。</span><span class="ko">접근 요청 후 고객 생산 라인 영상을 시청하세요.</span><span class="th">ขอสิทธิ์แล้วจึงดูวิดีโอสายการผลิตของลูกค้า</span></span></button>';
+  });
+  overlay.addEventListener('click',function(e){
+    var p=e.target.closest('.gate-play');
+    if(p)openGate(p.dataset.vid);
+  });
+
+  window.submitGate=function(ev){
+    ev.preventDefault();
+    var v=function(id){return (document.getElementById(id).value||'').trim();};
+    var name=v('gName'),country=v('gCountry'),email=v('gEmail');
+    if(!name||!country||!email){return false;}
+    var l=document.body.dataset.lang||'en';
+    var ctype=document.getElementById('gCtype').options[document.getElementById('gCtype').selectedIndex].text;
+    var ptype=document.getElementById('gPtype').options[document.getElementById('gPtype').selectedIndex].text;
+    var subj='Video access request — '+(currentVid||'');
+    var rows=[
+      (l==='zh'?'姓名：':'Name: ')+name,
+      (l==='zh'?'公司：':'Company: ')+v('gCo'),
+      (l==='zh'?'国家：':'Country: ')+country,
+      (l==='zh'?'邮箱：':'Email: ')+email,
+      (l==='zh'?'电话/WhatsApp/社交：':'Phone / WhatsApp / social: ')+v('gContact'),
+      (l==='zh'?'客户类型：':'Customer type: ')+ctype,
+      (l==='zh'?'代理类型：':'Partner type: ')+ptype,
+      (l==='zh'?'视频 ID：':'Video ID: ')+(currentVid||'')
+    ];
+    window.location.href='mailto:Davwill@foxmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(rows.join('\n'));
+    unlocked[currentVid]=true;
+    try{sessionStorage.setItem(UNLOCK_KEY,JSON.stringify(unlocked));}catch(e){}
+    closeGate();
+    return false;
+  };
 })();
 </script>
 </body>
