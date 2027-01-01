@@ -66,8 +66,11 @@
   nav.links{margin-left:auto;display:flex;gap:24px;align-items:center}
   nav.links a{font-size:14px;font-weight:500;color:var(--text-2);padding:10px 4px;border-bottom:2px solid transparent;min-height:44px;display:inline-flex;align-items:center}
   nav.links a:hover{color:#fff;border-bottom-color:var(--teal)}
+  nav.links a.active{color:#fff;border-bottom-color:var(--teal)}
   .nav-cta{background:var(--teal);color:#fff!important;padding:10px 20px!important;border-radius:12px}
   .nav-cta:hover{background:var(--teal-d);border-bottom-color:var(--teal-d)!important}
+  .f-error{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:rgba(176,58,58,.16);border:1px solid rgba(176,58,58,.45);color:#F2B6B6;font-size:13px}
+  .f input.err,.f select.err,.f textarea.err{border-color:#B03A3A!important}
 
   .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--deep) 0%,var(--navy) 55%,#1B4A5E 100%);color:#F4F1E8}
   .hero .bg{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:center;opacity:.5;mask-image:linear-gradient(90deg,transparent 0%,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
@@ -843,6 +846,7 @@
     <form class="inq" id="inqForm" onsubmit="return sendInquiry(event)">
       <h3><span class="en">Quick inquiry</span><span class="zh">快速询盘</span><span class="ko">빠른 문의</span><span class="th">สอบถามด่วน</span></h3>
       <div class="hint"><span class="en">Your email app opens with a ready-to-send draft to Davwill@foxmail.com.</span><span class="zh">填好后将打开邮箱，生成发给 Davwill@foxmail.com 的草稿。</span><span class="ko">작성하면 이메일 앱이 열리고 Davwill@foxmail.com 로 보낼 초안이 생성됩니다.</span><span class="th">ระบบจะเปิดอีเมลและสร้างฉบับร่างถึง Davwill@foxmail.com</span></div>
+      <div id="fError" class="f-error" hidden></div>
       <div class="f-row">
         <div class="f"><label for="fName"><span class="en">Your name</span><span class="zh">您的姓名</span><span class="ko">성함</span><span class="th">ชื่อของท่าน</span></label><input id="fName" autocomplete="name" required></div>
         <div class="f"><label for="fCo"><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="fCo" autocomplete="organization"></div>
@@ -933,10 +937,38 @@ function setLang(l){
   on();
   b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 })();
+(function(){
+  var links=Array.prototype.slice.call(document.querySelectorAll('#navLinks a[href^="#"]'));
+  if(!links.length)return;
+  var map=links.map(function(a){return {a:a,id:a.getAttribute('href').slice(1)};});
+  var secs=map.map(function(x){return document.getElementById(x.id);}).filter(Boolean);
+  if(!secs.length)return;
+  function on(){
+    var y=window.scrollY+120,cur=null;
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id;});
+    if((window.innerHeight+window.scrollY)>=document.body.scrollHeight-40)cur='contact';
+    map.forEach(function(x){x.a.classList.toggle('active',x.id===cur);});
+  }
+  window.addEventListener('scroll',on,{passive:true});
+  on();
+})();
+
 function sendInquiry(ev){
   ev.preventDefault();
   var l=document.body.dataset.lang;
   var v=function(id){return (document.getElementById(id).value||'').trim();};
+  var err=document.getElementById('fError');
+  var mark=function(id,on){document.getElementById(id).classList.toggle('err',on);};
+  var name=v('fName'),contact=v('fContact');
+  var miss=!name||!contact;
+  mark('fName',!name);mark('fContact',!contact);
+  if(miss){
+    var em={zh:'请填写姓名与联系方式（邮箱 / WhatsApp），以便我们与您联系。',ko:'성함과 연락처(이메일/WhatsApp)를 입력해 주세요.',th:'กรุณากรอกชื่อและช่องทางติดต่อ (อีเมล/WhatsApp) เพื่อให้เราติดต่อกลับได้'};
+    err.textContent=(l==='zh'?em.zh:l==='ko'?em.ko:l==='th'?em.th:'Please fill in your name and contact (email / WhatsApp) so we can reach you.');
+    err.hidden=false;
+    return false;
+  }
+  err.hidden=true;
   var line=document.getElementById('fLine');
   var li=line.options[line.selectedIndex].text;
   var role=document.getElementById('fRole');
