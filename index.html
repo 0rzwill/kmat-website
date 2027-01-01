@@ -165,10 +165,19 @@
 
   /* PARTNERS */
   .partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-  .partner-card{border:1px solid var(--line);border-radius:16px;padding:28px 26px;background:var(--panel);position:relative}
+  .partner-card{border:1px solid var(--line);border-radius:16px;padding:28px 26px;background:var(--panel);position:relative;display:flex;flex-direction:column}
+  .p-icon{width:48px;height:48px;border-radius:13px;background:var(--panel-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .p-icon svg{width:24px;height:24px}
+  .p-icon.t-teal{color:#2FA9A8}
+  .p-icon.t-blue{color:#5B9BD5}
+  .p-icon.t-gold{color:var(--gold)}
   .partner-card .p-idx{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
-  .partner-card h3{font-size:17px;margin:12px 0 10px;color:#fff}
+  .partner-card h3{font-size:17px;margin:10px 0 10px;color:#fff}
   .partner-card p{font-size:13.5px;color:var(--muted);line-height:1.7}
+  .p-points{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);display:grid;gap:11px;list-style:none}
+  .p-points li{display:flex;gap:10px;font-size:13px;color:var(--text-2);line-height:1.55}
+  .p-points li::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-top:7px}
+  .p-points li b{color:#fff;font-weight:600}
   .partner-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
   .partner-tags span{border:1px solid rgba(14,112,119,.5);background:rgba(14,112,119,.12);color:#9FD9D2;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500}
   .partner-note{margin-top:26px;color:var(--text-2);font-size:15px;max-width:760px}
@@ -182,9 +191,11 @@
   .cb-text{flex:1 1 260px;min-width:240px}
   .cb-text .cb-tag{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
   .cb-text p{font-size:15px;color:var(--text-2);line-height:1.6}
-  .cb-slot{flex:0 0 auto;width:64px;height:64px;border:1.5px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted)}
-  .cb-slot svg{width:24px;height:24px}
-  .cb-slot span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .cb-badges{flex:1 1 220px;display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .cb-badge{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:11px 14px;background:var(--panel-2)}
+  .cb-badge svg{width:20px;height:20px;color:var(--teal);flex:0 0 auto}
+  .cb-badge .cb-b-txt{font-size:12px;color:var(--muted);line-height:1.35}
+  .cb-badge .cb-b-txt b{display:block;font-size:12.5px;color:#fff;font-weight:700;margin-bottom:2px}
 
   /* SOWF build-out model */
   .sowf{margin-top:48px}
@@ -353,7 +364,7 @@
     .line-grid,.sol-grid,.partner-grid,.adv-grid,.detail-grid,.ai-grid,.cert-grid{grid-template-columns:1fr}
     .showroom-grid{grid-template-columns:repeat(2,1fr)}
     .co-builder{flex-direction:column;align-items:flex-start;gap:16px}
-    .cb-slot{display:none}
+    .cb-badges{justify-content:flex-start}
   }
 
   /* Anchor offset for sticky header */
@@ -894,29 +905,83 @@
         <p class="cb-tag"><span class="en">Joint build-out</span><span class="zh">联手共建</span><span class="ko">공동 구축</span><span class="th">สร้างร่วมกัน</span></p>
         <p><span class="en">Ready to build the regional system together with our next strategic partner.</span><span class="zh">等待与下一位战略伙伴联手，共建区域合作体系。</span><span class="ko">다음 전략 파트너와 함께 지역 협력 체계를 구축합니다.</span><span class="th">พร้อมร่วมสร้างระบบความร่วมมือภูมิภาคกับพันธมิตรเชิงกลยุทธ์รายต่อไป</span></p>
       </div>
-      <div class="cb-slot" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="7" width="9" height="9" rx="1.5" stroke="currentColor" stroke-dasharray="2.5 2.5"/>
-          <rect x="12" y="3" width="9" height="9" rx="1.5" stroke="currentColor" stroke-dasharray="2.5 2.5" opacity=".7"/>
-        </svg>
-        <span>Partner</span>
+      <div class="cb-badges">
+        <div class="cb-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="7" width="10" height="10" rx="2"/>
+            <circle cx="12" cy="12" r="2.2"/>
+            <path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>
+          </svg>
+          <div class="cb-b-txt"><b><span class="en">Technology base</span><span class="zh">技术底座</span><span class="ko">기술 기반</span><span class="th">ฐานเทคโนโลยี</span></b><span class="en">In-house AI vision</span><span class="zh">自研 AI 视觉</span><span class="ko">자체 AI 비전</span><span class="th">วิสัยทัศน์ AI พัฒนาเอง</span></div>
+        </div>
+        <div class="cb-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <div class="cb-b-txt"><b><span class="en">Regional exclusivity</span><span class="zh">区域独家</span><span class="ko">지역 독점</span><span class="th">สิทธิ์เฉพาะภูมิภาค</span></b><span class="en">Protected territory</span><span class="zh">保护约定区域</span><span class="ko">보호 지역</span><span class="th">พื้นที่ที่คุ้มครอง</span></div>
+        </div>
+        <div class="cb-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12a8 8 0 0113.6-5.6M20 12a8 8 0 01-13.6 5.6"/>
+            <path d="M17.5 3.5v3h-3M6.5 20.5v-3h3"/>
+          </svg>
+          <div class="cb-b-txt"><b><span class="en">Long-term build-out</span><span class="zh">长期共建</span><span class="ko">장기 동반</span><span class="th">ร่วมสร้างระยะยาว</span></b><span class="en">Grown together</span><span class="zh">与伙伴共成长</span><span class="ko">함께 성장</span><span class="th">เติบโตไปด้วยกัน</span></div>
+        </div>
       </div>
     </div>
     <div class="partner-grid">
       <div class="partner-card">
+        <div class="p-icon t-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="7" width="10" height="10" rx="2"/>
+            <circle cx="12" cy="12" r="2.2"/>
+            <path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>
+          </svg>
+        </div>
         <div class="p-idx">01</div>
         <h3><span class="en">Differentiated technology</span><span class="zh">差异化技术壁垒</span><span class="ko">차별화 기술</span><span class="th">เทคโนโลยีเฉพาะด้าน</span></h3>
         <p><span class="en">In-house AI vision sorters with proprietary grading algorithms, utility-model patents and a registered trademark — a product line that stands apart in its category.</span><span class="zh">自主研发 AI 视觉分选机与分级算法，持有实用新型专利与注册商标，产品在同类机型中形成差异化。</span><span class="ko">자체 개발 AI 비전 선별기와 등급 알고리즘, 실용신안 특허·등록 상표를 보유해 동종 기기와 차별화됩니다.</span><span class="th">เครื่องคัดแยกภาพ AI และอัลกอริทึมคัดเกรดพัฒนาเอง มีสิทธิบัตรรุ่นประโยชน์และเครื่องหมายการค้าจดทะเบียน</span></p>
+        <ul class="p-points">
+          <li><span class="en">In-house AI vision sorters with grading algorithms</span><span class="zh">自研 AI 视觉分选机与分级算法</span><span class="ko">자체 개발 AI 비전 선별기와 등급 알고리즘</span><span class="th">เครื่องคัดแยกภาพ AI และอัลกอริทึมคัดเกรดพัฒนาเอง</span></li>
+          <li><span class="en">Utility-model patents held</span><span class="zh">持有实用新型专利</span><span class="ko">실용신안 특허 보유</span><span class="th">มีสิทธิบัตรรุ่นประโยชน์</span></li>
+          <li><span class="en">Registered trademark</span><span class="zh">持有注册商标</span><span class="ko">등록 상표 보유</span><span class="th">มีเครื่องหมายการค้าจดทะเบียน</span></li>
+        </ul>
       </div>
       <div class="partner-card">
+        <div class="p-icon t-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16"/>
+            <rect x="5" y="14" width="3.4" height="5" rx="1"/>
+            <rect x="10.3" y="9.5" width="3.4" height="9.5" rx="1"/>
+            <rect x="15.6" y="5" width="3.4" height="14" rx="1"/>
+            <path d="M15.6 5H19v3.4"/>
+          </svg>
+        </div>
         <div class="p-idx">02</div>
         <h3><span class="en">Steady, growing demand</span><span class="zh">赛道需求稳定增长</span><span class="ko">안정적 성장 수요</span><span class="th">ความต้องการเติบโตมั่นคง</span></h3>
         <p><span class="en">Food and industrial sorting keeps replacing manual inspection, with steady demand and repeat-purchase room for reliable suppliers.</span><span class="zh">食品与工业分选持续替代人工目检，需求稳定，可靠供应商的复购空间明确。</span><span class="ko">식품·산업 검사의 자동화 전환이 지속되어 수요가 안정적이고 신뢰할 수 있는 공급업체의 재구매 여력이 확보됩니다.</span><span class="th">การตรวจสอบอาหารและอุตสาหกรรมเปลี่ยนจากแรงงานมาใช้เครื่องจักร ความต้องการเสถียรและมีช่องทางซื้อซ้ำสำหรับผู้จำหน่ายที่น่าเชื่อถือ</span></p>
+        <ul class="p-points">
+          <li><span class="en">Replaces manual inspection in food and industrial lines</span><span class="zh">食品与工业产线替代人工目检</span><span class="ko">식품·산업 라인의 수동 검사 대체</span><span class="th">ทดแทนการตรวจด้วยคนในสายอาหารและอุตสาหกรรม</span></li>
+          <li><span class="en">Steady demand for reliable suppliers</span><span class="zh">可靠供应商需求稳定</span><span class="ko">신뢰 공급업체 수요 안정</span><span class="th">ความต้องการเสถียรสำหรับผู้จำหน่ายน่าเชื่อถือ</span></li>
+          <li><span class="en">Repeat-purchase room in the market</span><span class="zh">市场复购空间明确</span><span class="ko">재구매 여력 확보</span><span class="th">มีช่องทางซื้อซ้ำในตลาด</span></li>
+        </ul>
       </div>
       <div class="partner-card">
+        <div class="p-icon t-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
         <div class="p-idx">03</div>
         <h3><span class="en">Competitive channel terms</span><span class="zh">有竞争力的渠道政策</span><span class="ko">경쟁력 있는 채널 조건</span><span class="th">เงื่อนไขช่องทางแข่งขันได้</span></h3>
         <p><span class="en">Transparent pricing with a reasonable margin for partners; regional exclusivity protects your business in the agreed territory.</span><span class="zh">定价透明，为合作方预留合理利润空间；区域独家授权在约定范围内保护你的业务。</span><span class="ko">투명한 가격과 합리적 마진을 제공하며, 지역 독점권으로 합의된 범위 내 사업을 보호합니다.</span><span class="th">ราคาชัดเจน มีอัตรากำไรที่เหมาะสม และสิทธิ์ผู้แทนเฉพาะภูมิภาคคุ้มครองธุรกิจในขอบเขตที่ตกลง</span></p>
+        <ul class="p-points">
+          <li><span class="en">Transparent pricing, no hidden terms</span><span class="zh">定价透明，无隐藏条款</span><span class="ko">가격 투명, 숨은 조건 없음</span><span class="th">ราคาชัดเจน ไม่มีเงื่อนไขแอบแฝง</span></li>
+          <li><span class="en">Reasonable margin reserved for partners</span><span class="zh">为合作方预留合理利润空间</span><span class="ko">합리적 마진 확보</span><span class="th">มีอัตรากำไรที่เหมาะสมสำหรับพันธมิตร</span></li>
+          <li><span class="en">Regional exclusivity protects the agreed territory</span><span class="zh">区域独家保护约定范围</span><span class="ko">지역 독점권이 합의 범위를 보호</span><span class="th">สิทธิ์เฉพาะภูมิภาคคุ้มครองขอบเขตที่ตกลง</span></li>
+        </ul>
       </div>
     </div>
     <div class="sowf">
