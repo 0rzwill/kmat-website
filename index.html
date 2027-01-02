@@ -120,6 +120,26 @@
   .l-cap h5{font-size:14px;font-weight:600;color:var(--text)}
   .l-cap p{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.5}
 
+  /* MARQUEE CAROUSEL */
+  .mq{position:relative;overflow:hidden;margin-top:18px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .detail-grid.mq,.showroom-grid.mq,.cert-grid.mq,.cust-grid.mq{display:block}
+  .mq-viewport{overflow:hidden}
+  .mq-track{display:flex;gap:18px;width:max-content;animation:mq-scroll var(--mq-speed,46s) linear infinite}
+  .mq:hover .mq-track{animation-play-state:paused}
+  .mq-track>*{flex:0 0 auto;min-width:0}
+  .mq-track .line-card{flex-basis:300px}
+  .mq-track .sol-card{flex-basis:280px}
+  .mq-track .d-card{flex-basis:260px}
+  .mq-track .sh-item{flex-basis:220px}
+  .mq-track .cert-card{flex-basis:230px}
+  .mq-track .cust-card{flex-basis:170px}
+  @keyframes mq-scroll{to{transform:translateX(-50%)}}
+  .mq-track img{transition:transform .4s cubic-bezier(.2,.6,.2,1)}
+  .mq-track>*:hover img{transform:scale(1.07)}
+  @media(max-width:600px){.mq-track .line-card,.mq-track .sol-card,.mq-track .d-card,.mq-track .sh-item,.mq-track .cert-card,.mq-track .cust-card{flex-basis:80%}}
+
   .detail-group{margin-top:28px}
   .detail-group:first-of-type{margin-top:18px}
   .detail-group .g-title{font-size:15px;font-weight:600;color:var(--text)}
@@ -194,6 +214,7 @@
   .sol-card{border:1px solid var(--line);border-radius:14px;padding:26px 24px;background:var(--panel)}
   .sol-card h3{font-size:16px;margin-bottom:8px}
   .sol-card p{font-size:13.5px;color:var(--muted)}
+  .sol-sub{grid-column:1/-1;margin:14px 0 2px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 
   /* PARTNERS */
   .partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
@@ -656,7 +677,8 @@
       <div class="eyebrow"><span class="en">02 — Product lines</span><span class="zh">02 · 核心产品</span><span class="ko">02 · 제품 라인</span><span class="th">02 · ผลิตภัณฑ์</span></div>
       <h2><span class="en">Sorters and graders by product type.</span><span class="zh">按物料类型划分的分选与分级机型。</span><span class="ko">원료별 선별기·등급선별기.</span><span class="th">เครื่องคัดแยกและคัดเกรดตามชนิดวัตถุดิบ</span></h2>
     </div>
-    <div class="line-grid">
+    <div class="mq" id="mqLines">
+      <div class="mq-viewport"><div class="mq-track">
       <div class="line-card">
         <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmd-light.png" alt="KMD light-material sorter"></div>
         <div class="l-cap"><h5>KMD Series · Light-material sorter</h5><p>Belt-fed optical sorter for light, loose product.</p></div>
@@ -681,6 +703,7 @@
         <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmz-rs.png" alt="KMZ-RS meat-floss sorter"></div>
         <div class="l-cap"><h5>KMZ-RS Series · Meat-floss sorting</h5><p>Set up for floss and fine fragmented product.</p></div>
       </div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -1066,9 +1089,11 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow"><span class="en">08 — Solutions</span><span class="zh">08 · 应用行业</span><span class="ko">08 · 적용 분야</span><span class="th">08 · โซลูชัน</span></div>
-      <h2><span class="en">Nine food and industry categories, one sorting workflow.</span><span class="zh">九大类食品与工业物料，一套分选方案。</span><span class="ko">9개 식품·산업 카테고리에 대응하는 선별 솔루션.</span><span class="th">9 กลุ่มอาหารและอุตสาหกรรม พร้อมโซลูชันการคัดแยก</span></h2>
+      <h2><span class="en">Food and industrial materials, one sorting workflow.</span><span class="zh">食品与工业物料，一套分选方案。</span><span class="ko">식품·산업 소재에 대응하는 하나의 선별 솔루션.</span><span class="th">วัสดุอาหารและอุตสาหกรรม หนึ่งโซลูชันการคัดแยก</span></h2>
     </div>
-    <div class="sol-grid">
+      <div class="sol-sub"><span class="en">Food applications</span><span class="zh">食品应用</span><span class="ko">식품 응용</span><span class="th">การประยุกต์อาหาร</span></div>
+      <div class="mq" id="mqSolFood">
+        <div class="mq-viewport"><div class="mq-track">
       <div class="sol-card"><h3><span class="en">Dehydrated Fruit &amp; Vegetables</span><span class="zh">脱水果蔬</span><span class="ko">탈수 과일·채소</span><span class="th">ผักผลไม้อบแห้ง</span></h3><p><span class="en">Dried scallion, carrot slices, garlic slices, chili rings, basil, strawberry slices, nori flakes…</span><span class="zh">脱水大葱、胡萝卜片、蒜片、辣椒圈、罗勒碎、草莓片、海苔碎等。</span><span class="ko">건조 파, 당근 슬라이스, 마늘 슬라이스, 고추 링, 바질, 딸기 슬라이스, 김 가루 등.</span><span class="th">หัวหอมอบแห้ง แคร์รอตชิ้น กระเทียมชิ้น พริกแว่น โหระพา สตรอว์เบอร์รีชิ้น สาหร่ายฝอย ฯลฯ</span></p></div>
       <div class="sol-card"><h3><span class="en">Pickled Foods</span><span class="zh">腌制食品</span><span class="ko">절임식품</span><span class="th">อาหารดอง</span></h3><p><span class="en">Chopped chili, pickled peppers, mustard greens, dried mustard, fermented beans, salted fiddlehead, pickled garlic, pickled cabbage.</span><span class="zh">剁椒、泡椒、雪菜、梅干菜、豆豉、腌豆角、腌蒜、酸菜。</span><span class="ko">다진 고추, 절임 고추, 절임 채소, 된장 콩, 절임 콩나물, 절임 마늘, 절임 양배추.</span><span class="th">พริกสับ พริกดอง ผักดอง ผักดองแห้ง ถั่วหมัก ถั่วฝักยาวดอง กระเทียมดอง กะหล่ำปลีดอง</span></p></div>
       <div class="sol-card"><h3><span class="en">Meat Products</span><span class="zh">肉制品</span><span class="ko">육가공품</span><span class="th">เนื้อสัตว์แปรรูป</span></h3><p><span class="en">Beef and chicken floss, chicken drumettes, fish balls, beef dices, grilled sausages.</span><span class="zh">牛肉松、鸡肉松、鸡翅根、鱼丸、牛肉粒、烤肠。</span><span class="ko">소고기·닭고기 육송, 닭날개, 어묵, 소고기 알, 그릴 소시지.</span><span class="th">หมูหยองเนื้อวัว/ไก่ น่องไก่ ลูกชิ้นปลา เนื้อวัวหั่นลูกชิ้น ไส้กรอกย่าง</span></p></div>
@@ -1078,7 +1103,19 @@
       <div class="sol-card"><h3><span class="en">Pet Food</span><span class="zh">宠物食品</span><span class="ko">반려동물 사료</span><span class="th">อาหารสัตว์เลี้ยง</span></h3><p><span class="en">Raw bone pet food, diced duck, shredded chicken, chicken tenders.</span><span class="zh">生骨肉、鸭肉粒、鸡肉碎、鸡小胸。</span><span class="ko">생골 반려식품, 오리 알, 닭고기 채, 닭 가슴살.</span><span class="th">อาหารสัตว์เนื้อ-กระดิบดิบ เนื้อเป็ดหั่นลูกชิ้น ไก่สับ ไก่เส้นใอก</span></p></div>
       <div class="sol-card"><h3><span class="en">Nori Sheets</span><span class="zh">海苔片</span><span class="ko">김(해태)</span><span class="th">แผ่นสาหร่าย</span></h3><p><span class="en">Striped laver (sushi nori) grading: surface contaminants, embedded foreign material, shells, feathers, threads, cotton.</span><span class="zh">条斑海苔片分级：表面异物、嵌入异物、贝壳、羽毛、丝线、棉线。</span><span class="ko">김 등급선별: 표면 이물, 내재 이물, 조개껍질, 깃털, 실, 면사.</span><span class="th">คัดเกรดแผ่นนูริ: สิ่งแปลกปลอมบนผิว ในเนื้อ เปลือกหอย ขนสัตว์ เส้นด้าย ไหมพรม</span></p></div>
       <div class="sol-card"><h3><span class="en">Nuts &amp; Mushrooms</span><span class="zh">坚果与菌菇</span><span class="ko">견과류·버섯</span><span class="th">ถั่วและเห็ด</span></h3><p><span class="en">Walnuts, peanuts, cashews, morels — graded by quality, customizable to your criteria.</span><span class="zh">核桃、花生、腰果、羊肚菌等，按品质分级，标准可定制。</span><span class="ko">호두, 땅콩, 캐슈넛, 양버섯, 품질별 등급 분류, 기준 커스텀 가능.</span><span class="th">วอลนัท ถั่วลิสง เม็ดมะม่วงหิมพานต์ เห็ดมอเรล แบ่งเกรดตามคุณภาพ ปรับเกณฑ์ได้</span></p></div>
-    </div>
+        </div></div>
+      </div>
+      <div class="sol-sub"><span class="en">Industrial applications</span><span class="zh">工业应用</span><span class="ko">산업 응용</span><span class="th">งานอุตสาหกรรม</span></div>
+      <div class="mq" id="mqSolInd">
+        <div class="mq-viewport"><div class="mq-track">
+      <div class="sol-card"><h3><span class="en">Glass Recycling</span><span class="zh">玻璃回收</span><span class="ko">유리 재활용</span><span class="th">การรีไซเคิลแก้ว</span></h3><p><span class="en">Cullet and waste glass: discolored pieces, inclusions and contaminants are sorted before further processing.</span><span class="zh">碎玻璃与废玻璃：异色、夹杂与杂质分选后再加工。</span><span class="ko">폐유리·유리 파편: 이색·혼입·이물 선별 후 후가공.</span><span class="th">เศษแก้วและแก้วใช้แล้ว: แยกชิ้นสีผิด สิ่งเจือปนก่อนแปรรูป</span></p></div>
+      <div class="sol-card"><h3><span class="en">Plastic Recycling</span><span class="zh">塑料回收</span><span class="ko">플라스틱 재활용</span><span class="th">การรีไซเคิลพลาสติก</span></h3><p><span class="en">Post-consumer plastic flakes and granules: mixed colors and foreign pieces separated for recycling lines.</span><span class="zh">回收塑料片与颗粒：分选异色与杂物，供回收产线。</span><span class="ko">회수 플라스틱 플레이크·그래뉴: 이색·이물 선별 후 재활용 라인으로.</span><span class="th">เม็ดและเศษพลาสติกรีไซเคิล: แยกเม็ดสีผิด สิ่งแปลกปลอมป้อนสายรีไซเคิล</span></p></div>
+      <div class="sol-card"><h3><span class="en">Catalyst Granules</span><span class="zh">催化剂颗粒</span><span class="ko">촉매 입자</span><span class="th">เม็ดตัวเร่งปฏิกิริยา</span></h3><p><span class="en">Black, white and zirconium catalyst granules, graded by appearance and contamination.</span><span class="zh">黑色、白色与锆系催化剂颗粒，按外观与杂质分级。</span><span class="ko">흑색·백색·지르코늄 촉매 입자: 외관·이물 기준 등급 선별.</span><span class="th">เม็ดตัวเร่งปฏิกิริยาดำ-ขาว-เซอร์โคเนียม: แบ่งเกรดตามลักษณะและสิ่งเจือปน</span></p></div>
+      <div class="sol-card"><h3><span class="en">Lithium-ion Battery Materials</span><span class="zh">锂电池料</span><span class="ko">리튬배터리 소재</span><span class="th">วัสดุแบตเตอรี่ลิเธียม</span></h3><p><span class="en">Recycled lithium-ion battery materials and LFP cells, checked by vision on the line.</span><span class="zh">回收锂电池料与 LFP 电芯，在线视觉复检。</span><span class="ko">회수 리튬배터리 소재·LFP 셀: 라인 상에서 비전 검사.</span><span class="th">วัสดุแบตเตอรี่ลิเธียมและเซลล์ LFP: ตรวจด้วยภาพบนสายการผลิต</span></p></div>
+      <div class="sol-card"><h3><span class="en">Metal Fasteners</span><span class="zh">五金紧固件</span><span class="ko">금속 체결류</span><span class="th">ชิ้นส่วนยึดโลหะ</span></h3><p><span class="en">Steel nails and metal fasteners: surface defects and mixed pieces sorted on the line.</span><span class="zh">钢钉与金属紧固件：表面缺陷与混杂件在线分选。</span><span class="ko">강철 못·금속 체결류: 표면 결함·혼입품 선별.</span><span class="th">ตะปูและชิ้นส่วนยึดโลหะ: แยกตำหนิพื้นผิวและชิ้นปนกัน</span></p></div>
+      <div class="sol-card"><h3><span class="en">Minerals &amp; Abrasives</span><span class="zh">矿石研磨料</span><span class="ko">광물·연마재</span><span class="th">แร่และวัสดุขัด</span></h3><p><span class="en">Alumina and mineral granules: size and appearance sorting for abrasive and industrial use.</span><span class="zh">氧化铝与矿石颗粒：研磨及工业用粒度与外观分选。</span><span class="ko">알루미나·광물 입자: 연마·공업용 입도·외관 선별.</span><span class="th">ผงอะลูมินาและแร่แกรนูล: คัดขนาดและลักษณะสำหรับงานขัดและอุตสาหกรรม</span></p></div>
+        </div></div>
+      </div>
 
     <div class="cust-wrap">
       <div class="cust-head">
@@ -1581,6 +1618,37 @@ function sendInquiry(ev){
   car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   car.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));restart();}x0=null;},{passive:true});
   go(0);play();
+})();
+
+/* MARQUEE CAROUSELS */
+(function(){
+  // 把无筛选的静态图廊 grid 包装成 marquee 容器
+  function upgradeGrid(grid){
+    var cards=[].slice.call(grid.children);
+    if(!cards.length)return;
+    var vp=document.createElement('div'); vp.className='mq-viewport';
+    var track=document.createElement('div'); track.className='mq-track';
+    cards.forEach(function(c){track.appendChild(c);});
+    vp.appendChild(track);
+    grid.classList.add('mq');
+    grid.appendChild(vp);
+  }
+  ['detail-grid','showroom-grid','cert-grid','cust-grid'].forEach(function(cls){
+    document.querySelectorAll('.'+cls).forEach(upgradeGrid);
+  });
+  // 复制一份卡片做无缝衔接
+  var mqs=[].slice.call(document.querySelectorAll('.mq'));
+  mqs.forEach(function(el){
+    var track=el.querySelector('.mq-track');
+    if(!track)return;
+    var items=[].slice.call(track.children);
+    if(!items.length)return;
+    items.forEach(function(it){
+      var clone=it.cloneNode(true);
+      clone.setAttribute('aria-hidden','true');
+      track.appendChild(clone);
+    });
+  });
 })();
 
 /* LIGHTBOX */
