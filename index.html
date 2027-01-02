@@ -321,6 +321,20 @@
   .video-cap{margin-top:10px;font-size:13px;color:var(--muted)}
   .video-cap b{color:var(--text-2);font-weight:600}
 
+  /* HOW IT WORKS: principle animation */
+  .how-media{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  .how-video{aspect-ratio:16/9;background:#101012}
+  .how-video video{width:100%;height:100%;object-fit:contain;display:block}
+  .how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 24px}
+  .how-step h5{font-size:14px;font-weight:600;color:var(--text)}
+  .how-step p{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.5}
+  @media(max-width:760px){.how-steps{grid-template-columns:1fr}}
+
+  /* HONOR WALL: facility-wide certificate wall photo */
+  .wall-media{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+  .wall-media img{width:100%;display:block;object-fit:cover;aspect-ratio:16/9}
+  .wall-cap{padding:12px 16px;font-size:12.5px;color:var(--muted)}
+
   /* VIDEO LIBRARY: type tabs + material filter + gate */
   .v-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:5px}
   .v-tab{background:transparent;border:1px solid transparent;border-radius:12px;padding:8px 15px;font:inherit;font-size:13px;color:var(--text-2);cursor:pointer;min-height:40px}
@@ -703,7 +717,40 @@
         <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmz-rs.png" alt="KMZ-RS meat-floss sorter"></div>
         <div class="l-cap"><h5>KMZ-RS Series · Meat-floss sorting</h5><p>Set up for floss and fine fragmented product.</p></div>
       </div>
+      <div class="line-card">
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/kmf-meat.jpg" alt="Belt-fed sorter for meat and frozen product"></div>
+        <div class="l-cap"><h5>KMF Series · Meat &amp; frozen product</h5><p>Belt-fed sorter for meat, frozen and fragmented product.</p></div>
+      </div>
+      <div class="line-card">
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/nori-plate.jpg" alt="Seaweed and laver sheet plate-line sorter"></div>
+        <div class="l-cap"><h5>Seaweed &amp; laver sheet sorter</h5><p>Plate-line sorting for dried seaweed and laver sheets.</p></div>
+      </div>
+      <div class="line-card">
+        <div class="l-img"><img decoding="async" loading="lazy" src="assets/lines/ind-lithium.jpg" alt="Vision inspection line for lithium-ion battery materials"></div>
+        <div class="l-cap"><h5>Industrial · Battery materials</h5><p>Vision inspection line for lithium-ion battery materials.</p></div>
+      </div>
       </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="en">04 — How it works</span><span class="zh">04 · 工作原理</span><span class="ko">04 · 작동 원리</span><span class="th">04 · หลักการทำงาน</span></div>
+      <h2><span class="en">How the sorter works.</span><span class="zh">分选机如何工作。</span><span class="ko">선별기는 이렇게 작동합니다.</span><span class="th">เครื่องคัดแยกทำงานอย่างไร</span></h2>
+      <p><span class="en">A short walk-through: vision capture, AI identification, then ejection and grading on the belt line.</span><span class="zh">一段流程演示：视觉采集、AI 识别，再在皮带线上完成剔除与分级。</span><span class="ko">시각 촬영 → AI 식별 → 벨트 라인에서의 배제·등급 선별 흐름입니다.</span><span class="th">ภาพรวม: เก็บภาพ → AI วิเคราะห์ → คัดแยกและตัดสินค้าบนสายพาน</span></p>
+    </div>
+    <div class="how-media">
+      <div class="how-video">
+        <video src="assets/how-it-works/principle.mp4" poster="assets/how-it-works/poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Principle animation: vision capture, AI identification, ejection and grading"></video>
+      </div>
+      <div class="how-steps">
+        <div class="how-step"><h5><span class="en">Vision capture</span><span class="zh">视觉采集</span><span class="ko">비전 촬영</span><span class="th">เก็บภาพด้วยระบบภาพ</span></h5><p><span class="en">Product on the belt line is captured by the vision unit.</span><span class="zh">皮带线上的物料由视觉单元采集。</span><span class="ko">벨트 라인의 원료를 비전 유닛이 촬영합니다.</span><span class="th">ระบบภาพบันทึกวัตถุดิบบนสายพาน</span></p></div>
+        <div class="how-step"><h5><span class="en">AI identification</span><span class="zh">AI 识别</span><span class="ko">AI 식별</span><span class="th">AI วิเคราะห์</span></h5><p><span class="en">The AI model flags quality issues and foreign material in real time.</span><span class="zh">AI 模型实时标记品质问题与异物。</span><span class="ko">AI 모델이 품질 문제와 이물을 실시간으로 식별합니다.</span><span class="th">โมเดล AI ระบุตำหนิและสิ่งแปลกปลอมแบบเรียลไทม์</span></p></div>
+        <div class="how-step"><h5><span class="en">Ejection &amp; grading</span><span class="zh">剔除与分级</span><span class="ko">배제·등급 선별</span><span class="th">ตัดสินค้าและแบ่งเกรด</span></h5><p><span class="en">Out-of-grade and defective pieces are ejected; conforming product keeps flowing.</span><span class="zh">次品与不合格件被剔除，合格料继续流转。</span><span class="ko">하급·불량품은 배제되고 적합품은 계속 흘러갑니다.</span><span class="th">ชิ้นงานไม่ได้เกรดและเสียหายถูกตัดออก สินค้าที่ได้เกรดไหลต่อไป</span></p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1380,6 +1427,10 @@
       <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/patent_2.jpg" alt="Utility model patent: conveyor"></div><div class="cert-cap"><h5>Utility Model · Conveyor</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 输送机构</span><span class="ko">실용신안 · 컨베이어</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · สายพาน</span></p></div></div>
       <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/patent_3.jpg" alt="Utility model patent: detection assembly"></div><div class="cert-cap"><h5>Utility Model · Detection Assembly</h5><p><span class="en">Utility model patent</span><span class="zh">实用新型专利 · 检测总成</span><span class="ko">실용신안 · 검출 어셈블리</span><span class="th">สิทธิบัตรรุ่นประโยชน์ · ชุดตรวจสอบ</span></p></div></div>
       <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/software_copyright.jpg" alt="Software copyright certificate, AI auto-training system"></div><div class="cert-cap"><h5>Software Copyright</h5><p><span class="en">AI Auto-Training System</span><span class="zh">软件著作权 · AI 自动训练系统</span><span class="ko">소프트웨어 저작권 · AI 자동 학습 시스템</span><span class="th">ลิขสิทธิ์ซอฟต์แวร์ · ระบบฝึกโมเดลอัตโนมัติ</span></p></div></div>
+    </div>
+    <div class="wall-media">
+      <img decoding="async" loading="lazy" src="assets/certs/honor-wall.jpg" alt="Honor wall: certificates and patents displayed at the facility">
+      <div class="wall-cap"><span class="en">Honor wall — certificates and patents on display at the facility.</span><span class="zh">资质墙 — 厂区内展示的证书与专利。</span><span class="ko">인증·특허 현판 — 공장에 전시된 인증서와 특허.</span><span class="th">ผนังเกียรติประวัติ — ใบรับรองและสิทธิบัตรที่จัดแสดงในโรงงาน</span></div>
     </div>
     <p class="honor-note"><span class="en">Certificates and patents are issued to Langfang Qianmu Technology Co., Ltd.; KMAT is the export brand.</span><span class="zh">证书与专利由廊坊千目科技有限公司持有；KMAT 为出口品牌。</span><span class="ko">인증·특허는 Langfang Qianmu Technology Co., Ltd. 명의로 발급되었으며 KMAT는 수출 브랜드입니다.</span><span class="th">ใบรับรองและสิทธิบัตรออกในนาม Langfang Qianmu Technology Co., Ltd.; KMAT เป็นแบรนด์ส่งออก</span></p>
   </div>
