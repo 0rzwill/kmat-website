@@ -3,25 +3,93 @@
   <url>
     <loc>https://www.kmatvision.com/</loc>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.kmatvision.com/privacy.html</loc>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.kmatvision.com/policies/returns.html</loc>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.kmatvision.com/policies/delivery.html</loc>
     <lastmod>2027-01-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/products/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/products/optical-color-sorter/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/products/kmd-light-material-sorter/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/products/kmd-corrosive-material-sorter/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/products/kmf-multiview-belt-sorter/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/products/kmht-grader/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/products/kmt-multi-function-sorter/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/products/kmz-rs-meat-floss-sorter/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/dehydrated-vegetables/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/nuts-seeds-coffee/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/tea-and-herbs/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/meat-seafood-pet-food/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/nori-laver/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/pickled-and-fresh-produce/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/candy-and-confections/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/glass-and-plastic-recycling/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/applications/industrial-materials/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kmatvision.com/videos/</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,9 @@
+{
+  "name": "kmat-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seo:build": "node scripts/generate-seo-pages.mjs",
+    "seo:check": "node scripts/seo-check.mjs"
+  }
+}
