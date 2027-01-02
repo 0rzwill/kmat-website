@@ -397,6 +397,12 @@
   .svc p{font-size:14px;margin-top:0;color:var(--text-2)}
   .quote{margin-top:34px;font-size:18px;color:var(--gold);border-top:1px solid var(--line);padding-top:26px}
 
+  .faq-list{display:grid;gap:12px;max-width:920px}
+  .faq-list details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+  .faq-list summary{cursor:pointer;font-weight:600;color:var(--text);font-size:16px}
+  .faq-list details[open] summary{margin-bottom:10px;color:var(--teal)}
+  .faq-list details p{margin:0;color:var(--text-2);font-size:14.5px}
+
   .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
   .c-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 32px}
   .c-card h3{color:var(--text);font-size:22px}
@@ -591,12 +597,7 @@
       "url": "https://www.kmatvision.com/",
       "name": "KMAT",
       "publisher": {"@id": "https://www.kmatvision.com/#organization"},
-      "inLanguage": "en",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.kmatvision.com/search/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "en"
     },
     {
       "@type": "ItemList",
@@ -1584,6 +1585,34 @@
       <span class="zh">“产品是基础，服务是灵魂。”</span>
       <span class="ko">“제품은 기본, 서비스는 영혼입니다.”</span>
       <span class="th">“ผลิตภัณฑ์คือรากฐาน บริการคือจิตวิญญาณ”</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2><span class="en">Frequently asked questions</span><span class="zh">常见问题</span><span class="ko">자주 묻는 질문</span><span class="th">คำถามที่พบบ่อย</span></h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary><span class="en">What is the official KMAT website?</span><span class="zh">KMAT 官网是哪一个？</span><span class="ko">KMAT 공식 웹사이트는 무엇인가요?</span><span class="th">เว็บไซต์ทางการของ KMAT คืออะไร?</span></summary>
+        <p><span class="en">https://www.kmatvision.com/ is the official website of KMAT, the export brand of Langfang Qianmu Technology Co., Ltd.</span><span class="zh">https://www.kmatvision.com/ 是 KMAT（廊坊乾木科技有限公司出口品牌）的官方网站。</span><span class="ko">https://www.kmatvision.com/ 은 Langfang Qianmu Technology Co., Ltd. 의 수출 브랜드 KMAT 공식 웹사이트입니다.</span><span class="th">https://www.kmatvision.com/ คือเว็บไซต์ทางการของ KMAT แบรนด์ส่งออกของ Langfang Qianmu Technology Co., Ltd.</span></p>
+      </details>
+      <details>
+        <summary><span class="en">What does KMAT manufacture?</span><span class="zh">KMAT 生产什么设备？</span><span class="ko">KMAT은 어떤 장비를 제조하나요?</span><span class="th">KMAT ผลิตเครื่องอะไรบ้าง?</span></summary>
+        <p><span class="en">KMAT manufactures AI optical sorting machines, color sorters and grading systems for food and industrial materials.</span><span class="zh">KMAT 生产用于食品及工业物料的 AI 光学分选机、色选机和分级系统。</span><span class="ko">KMAT은 식품 및 산업용 원료를 위한 AI 광학 선별기, 컬러 소터 및 등급 분류 시스템을 제조합니다.</span><span class="th">KMAT ผลิตเครื่องคัดแยกออปติคอล AI, เครื่องคัดสี และระบบคัดเกรดสำหรับวัตถุดิบอาหารและอุตสาหกรรม</span></p>
+      </details>
+      <details>
+        <summary><span class="en">Where is KMAT's factory?</span><span class="zh">KMAT 工厂在哪里？</span><span class="ko">KMAT 공장은 어디에 있나요?</span><span class="th">โรงงาน KMAT อยู่ที่ไหน?</span></summary>
+        <p><span class="en">KMAT's headquarters and in-house manufacturing facility are in Langfang, Hebei, China, with a regional office in Samut Sakhon, Thailand.</span><span class="zh">KMAT 总部及自有制造工厂位于中国河北廊坊，并在泰国北榄府设有区域办公室。</span><span class="ko">KMAT 본사 및 자체 생산 공장은 중국 허베이성 랑팡에 있으며 태국 사뭇사콘에 지역 사무소를 운영합니다.</span><span class="th">สำนักงานใหญ่และโรงงานผลิตของ KMAT อยู่ที่เมืองหลางฟัง มณฑลเหbei ประเทศจีน และมีสำนักงานภูมิภาคที่สมุทรสาคร ประเทศไทย</span></p>
+      </details>
+      <details>
+        <summary><span class="en">How do I request a material sorting test?</span><span class="zh">如何申请物料试机？</span><span class="ko">원료 시험은 어떻게 요청하나요?</span><span class="th">ขอทดสอบวัตถุดิบได้อย่างไร?</span></summary>
+        <p><span class="en">Send representative good product and examples of each defect or foreign-material class through the inquiry form or email Davwill@foxmail.com.</span><span class="zh">请通过询盘表单或发送邮件至 Davwill@foxmail.com，提供合格品样品及各类缺陷、异物样本。</span><span class="ko">정상 제품과 각 결함·이물질 유형의 샘플을 문의 양식 또는 Davwill@foxmail.com 으로 보내주세요.</span><span class="th">ส่งตัวอย่างสินค้าดีและตัวอย่างของแต่ละประเภทของตำหนิหรือสิ่งปนเปื้อนผ่านแบบฟอร์มสอบถามหรืออีเมล Davwill@foxmail.com</span></p>
+      </details>
     </div>
   </div>
 </section>
