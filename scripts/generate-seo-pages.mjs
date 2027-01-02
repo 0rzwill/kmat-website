@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -1414,12 +1415,29 @@ function orgSchema() {
     "@type": "Organization",
     "@id": `${ORIGIN}/#organization`,
     name: "KMAT",
-    alternateName: ["KMAT Vision", "KMAT Sorting", "Langfang Qianmu Technology"],
+    alternateName: ["KMAT Vision", "KMAT Vision Sorting", "KMAT Sorting", "Langfang Qianmu Technology"],
     legalName: "Langfang Qianmu Technology Co., Ltd.",
     url: `${ORIGIN}/`,
     logo: `${ORIGIN}/assets/logo-kmat-HD.png`,
     email: "sales@kmatvision.com",
-    telephone: "+86 188 7501 8254",
+    telephone: "+8618875018254",
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: "sales@kmatvision.com",
+        telephone: "+8618875018254",
+        availableLanguage: ["English", "Chinese", "Thai"],
+        areaServed: "Worldwide",
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: "+660644832026",
+        availableLanguage: ["English", "Thai"],
+        areaServed: "TH",
+      },
+    ],
     sameAs: [
       "https://www.youtube.com/@kmat.vision",
       "https://x.com/kmatvision",
@@ -1427,6 +1445,23 @@ function orgSchema() {
       "https://t.me/kmatvision",
       "https://www.facebook.com/profile.php?id=61598033083511",
       "https://www.tiktok.com/@kmatvision",
+    ],
+    address: [
+      {
+        "@type": "PostalAddress",
+        addressCountry: "CN",
+        addressRegion: "Hebei",
+        addressLocality: "Langfang",
+        streetAddress: "Building #3, 29 Ruixue Road, Anci District",
+      },
+      {
+        "@type": "PostalAddress",
+        addressCountry: "TH",
+        addressRegion: "Samut Sakhon",
+        addressLocality: "Krathum Baen District",
+        streetAddress: "139/9 Moo 6",
+        postalCode: "74110",
+      },
     ],
   };
 }
@@ -1453,7 +1488,11 @@ function card(key) {
       imageAlt: "KMAT sorter working on real material",
     };
   } else {
-    item = pageMap.get(key) ?? hubPages.find((page) => page.key === key);
+    const companyPath = `/${key}/`;
+    item =
+      pageMap.get(key) ??
+      hubPages.find((page) => page.key === key) ??
+      companyPages.find((page) => page.path === companyPath);
     if (!item) throw new Error(`Unknown related page: ${key}`);
   }
   return `<article class="card">
@@ -1471,9 +1510,11 @@ function card(key) {
 function pageHeader(current) {
   const nav = [
     ["Home", "/"],
+    ["About", "/about/"],
     ["Products", "/products/"],
     ["Applications", "/applications/"],
     ["Videos", "/videos/"],
+    ["Contact", "/contact/"],
   ];
   return `<header class="site-header">
     <div class="nav-wrap">
@@ -1497,10 +1538,14 @@ function pageFooter() {
         <p>Langfang Qianmu Technology Co., Ltd.</p>
       </div>
       <nav aria-label="Footer navigation">
+        <a href="/about/">About</a>
+        <a href="/factory/">Factory</a>
+        <a href="/certifications/">Certifications</a>
         <a href="/products/">Products</a>
         <a href="/applications/">Applications</a>
         <a href="/videos/">Videos</a>
-        <a href="/#contact">Contact</a>
+        <a href="/contact/">Contact</a>
+        <a href="/contact/#sample-test">Sample test</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/policies/returns.html">Returns</a>
         <a href="/policies/delivery.html">Delivery</a>
@@ -1859,6 +1904,445 @@ function renderVideosPage() {
 `;
 }
 
+function videoSlug(video) {
+  const base = video.title
+    .toLowerCase()
+    .split("|")[0]
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .replace(/-+/g, "-");
+  return `${video.id.toLowerCase()}-${base}`.slice(0, 110).replace(/-+$/g, "");
+}
+
+function videoPageTitle(video) {
+  const shortName = video.title.split("|")[0].trim();
+  return `${shortName} | KMAT`.slice(0, 65).replace(/\s+\|\s+KMAT$/i, "") + " | KMAT";
+}
+
+const videoApplicationMap = {
+  "pet food": "applications/meat-seafood-pet-food",
+  meat: "applications/meat-seafood-pet-food",
+  poultry: "applications/meat-seafood-pet-food",
+  "herbal tea": "applications/tea-and-herbs",
+  tea: "applications/tea-and-herbs",
+  pickle: "applications/pickled-and-fresh-produce",
+  nori: "applications/nori-laver",
+  other: "applications/dehydrated-vegetables",
+};
+
+const videoProducts = [
+  "products/optical-color-sorter",
+  "products/kmf-multiview-belt-sorter",
+  "products/kmd-light-material-sorter",
+];
+
+function renderVideoDetailPage(video) {
+  const pagePath = `/videos/${videoSlug(video)}/`;
+  const canonical = `${ORIGIN}${pagePath}`;
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Videos", path: "/videos/" },
+    { name: video.title, path: pagePath },
+  ];
+  const applicationKey = videoApplicationMap[video.material] ?? "applications/dehydrated-vegetables";
+  const application = pageMap.get(applicationKey);
+  const relatedKeys = Array.from(new Set([applicationKey, ...videoProducts]));
+  const videoObject = {
+    "@type": "VideoObject",
+    "@id": `${canonical}#video`,
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: [video.thumbnail],
+    uploadDate: video.uploadDate,
+    duration: `PT${video.duration}S`,
+    contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
+    embedUrl: `https://www.youtube.com/embed/${video.id}`,
+    url: canonical,
+    publisher: { "@id": `${ORIGIN}/#organization` },
+    isFamilyFriendly: true,
+    inLanguage: "en",
+  };
+  const graph = [
+    orgSchema(),
+    websiteSchema(),
+    {
+      "@type": "VideoPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: video.title,
+      description: video.description,
+      isPartOf: { "@id": `${ORIGIN}/#website` },
+      about: { "@id": `${ORIGIN}${application.path}#service` },
+      primaryImageOfPage: { "@type": "ImageObject", url: video.thumbnail },
+      breadcrumb: { "@id": `${canonical}#breadcrumb` },
+      inLanguage: "en",
+    },
+    { ...breadcrumbSchema(breadcrumbs), "@id": `${canonical}#breadcrumb` },
+    videoObject,
+    {
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Can KMAT run a trial on my own material?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Send representative conforming product plus examples of the defects and foreign material you need to remove. KMAT will review the sample and discuss the validation steps.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Does this trial guarantee the same result for every production line?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "No. Trial footage shows a representative run. Final sorting rules and acceptance criteria are confirmed after testing your own material, feed method and output requirements.",
+          },
+        },
+      ],
+    },
+  ];
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(videoPageTitle(video))}</title>
+  <meta name="description" content="${escapeHtml(video.description)} Watch the official KMAT material trial and explore the matching sorting solution.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="${canonical}">
+  <link rel="icon" type="image/png" href="/assets/logo-kmat-HD.png">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="KMAT">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:title" content="${escapeHtml(videoPageTitle(video))}">
+  <meta property="og:description" content="${escapeHtml(video.description)}">
+  <meta property="og:image" content="${video.thumbnail}">
+  <meta property="og:image:alt" content="${escapeHtml(video.title)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@kmatvision">
+  <meta name="twitter:title" content="${escapeHtml(videoPageTitle(video))}">
+  <meta name="twitter:description" content="${escapeHtml(video.description)}">
+  <meta name="twitter:image" content="${video.thumbnail}">
+  <style>${baseCss}</style>
+  ${jsonLd({ "@context": "https://schema.org", "@graph": graph })}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  ${pageHeader("/videos/")}
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/videos/">Videos</a></li><li aria-current="page">${escapeHtml(video.material)} trial</li></ol></nav>
+  <main id="main">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">${escapeHtml(video.material)} trial · ${video.duration}s</div>
+        <h1>${escapeHtml(video.title)}</h1>
+        <p class="lede">${escapeHtml(video.description)} This public demonstration is hosted on KMAT's official YouTube channel.</p>
+        <div class="actions">
+          <a class="btn" href="https://www.youtube.com/watch?v=${video.id}" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="btn secondary" href="/contact/#sample-test">Test my material</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <a href="https://www.youtube.com/watch?v=${video.id}" target="_blank" rel="noopener" aria-label="${escapeHtml(video.title)}">
+          <img src="${video.thumbnail}" alt="${escapeHtml(video.title)}" width="900" height="675" loading="lazy" decoding="async">
+        </a>
+      </div>
+    </section>
+    <div class="content">
+      <section class="section" id="trial-context">
+        <h2>About this material trial</h2>
+        <div class="section-body">
+          <p>The footage shows a KMAT AI vision sorting trial on ${escapeHtml(video.material)}. It is intended to illustrate how the material is fed, inspected and separated on a representative configuration.</p>
+          <p>Explore the <a href="${application.path}">${escapeHtml(application.shortTitle)} application page</a> for typical defects, sample guidance and suitable machine families, or review the <a href="/videos/">full public trial library</a>.</p>
+        </div>
+      </section>
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details><summary>Can KMAT run a trial on my own material?</summary><p>Yes. Send representative conforming product plus examples of the defects and foreign material you need to remove. KMAT will review the sample and discuss the validation steps.</p></details>
+          <details><summary>Does this trial guarantee the same result for every production line?</summary><p>No. Trial footage shows a representative run. Final sorting rules and acceptance criteria are confirmed after testing your own material, feed method and output requirements.</p></details>
+        </div>
+      </section>
+      <section class="directory" aria-labelledby="related-title">
+        <div class="eyebrow">Related pages</div>
+        <h2 id="related-title">Continue by application or machine</h2>
+        <div class="card-grid">${relatedKeys.map((key) => card(key)).join("")}</div>
+      </section>
+      <section class="cta">
+        <div>
+          <h2>Send samples or describe your material</h2>
+          <p>KMAT will review the product, required output classes and line details, then recommend a configuration and next validation step.</p>
+        </div>
+        <a class="btn" href="/contact/#sample-test">Start an inquiry</a>
+      </section>
+    </div>
+  </main>
+  ${pageFooter()}
+</body>
+</html>
+`;
+}
+
+const companyPages = [
+  {
+    path: "/about/",
+    title: "About KMAT | AI Optical Sorter Manufacturer | Langfang Qianmu",
+    description:
+      "Learn about KMAT, the export brand of Langfang Qianmu Technology Co., Ltd., an AI optical sorting machine manufacturer based in Langfang, China.",
+    h1: "About KMAT · AI Visual Sorting Specialist",
+    shortTitle: "About KMAT",
+    eyebrow: "Company",
+    image: "/assets/facility/factory.jpg",
+    imageAlt: "KMAT in-house manufacturing facility in Langfang",
+    lede:
+      "KMAT is the export brand of Langfang Qianmu Technology Co., Ltd., headquartered in Langfang, Hebei, China. We develop and manufacture AI optical sorting machines for food and industrial materials.",
+    highlights: [
+      ["Legal entity", "Langfang Qianmu Technology Co., Ltd."],
+      ["Headquarters", "Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China"],
+      ["Regional office", "Samut Sakhon, Thailand"],
+    ],
+    intro: [
+      "Headquartered in Langfang, Hebei, KMAT specializes in AI-powered visual inspection and sorting technology. Our AI sorters are used in dehydrated vegetables, nuts, herbs, fresh-cut produce, pre-made meals and meat processing, helping processors address labour shortages, low efficiency and inconsistent quality.",
+      "KMAT keeps R&D, manufacturing and commissioning support in-house. Each application is configured around the customer's actual material, defect classes and output requirements rather than a single universal accuracy claim.",
+    ],
+    sections: [
+      {
+        id: "what-we-make",
+        title: "What KMAT manufactures",
+        paragraphs: [
+          "KMAT builds belt-fed optical sorters, multi-view sorting systems, piece graders and dedicated configurations for difficult food and industrial materials.",
+        ],
+        bullets: [
+          "KMD light-material and corrosive-material belt sorters",
+          "KMF multi-view belt sorters for meat, frozen and fragmented products",
+          "KMHT piece graders and KMT multi-output sorting systems",
+          "KMZ-RS configurations for meat floss and fine shredded product",
+        ],
+      },
+      {
+        id: "how-we-work",
+        title: "From sample review to commissioning",
+        paragraphs: [
+          "A project starts with representative conforming product and examples of each defect or foreign-material class. KMAT reviews the material, recommends a configuration, builds and validates the sorting model, then supports installation and operator training.",
+        ],
+      },
+      {
+        id: "official-channels",
+        title: "Official KMAT channels",
+        paragraphs: [
+          "KMAT publishes material trials and company updates across its official media channels. All official profiles and product documentation point to kmatvision.com as the single company website.",
+        ],
+        bullets: [
+          "YouTube: https://www.youtube.com/@kmat.vision",
+          "Facebook: https://www.facebook.com/profile.php?id=61598033083511",
+          "Instagram: https://www.instagram.com/kmat.vision/",
+          "TikTok: https://www.tiktok.com/@kmatvision",
+          "X: https://x.com/kmatvision",
+          "Telegram: https://t.me/kmatvision",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the relationship between KMAT and Langfang Qianmu Technology Co., Ltd.?",
+        a: "KMAT is the export brand of Langfang Qianmu Technology Co., Ltd. Certificates and patents are issued to the legal entity, while KMAT is the brand used across machines, documentation and official media channels.",
+      },
+      {
+        q: "Where is the KMAT factory located?",
+        a: "The headquarters and in-house manufacturing facility are at Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China. KMAT also operates a Thailand office in Samut Sakhon.",
+      },
+      {
+        q: "Which website is the official KMAT website?",
+        a: "https://www.kmatvision.com/ is the official KMAT website for products, applications, material trial videos, company information and inquiries.",
+      },
+    ],
+    related: ["factory", "certifications", "products/optical-color-sorter", "videos", "contact"],
+  },
+  {
+    path: "/factory/",
+    title: "KMAT Factory & In-House Manufacturing | Optical Sorter Supplier",
+    description:
+      "Explore KMAT's in-house R&D, manufacturing, AI model training, commissioning and operator training facilities in Langfang, China.",
+    h1: "KMAT Factory & In-House Manufacturing",
+    shortTitle: "Factory",
+    eyebrow: "Manufacturing",
+    image: "/assets/facility/factory.jpg",
+    imageAlt: "KMAT production building in Langfang",
+    lede:
+      "KMAT handles R&D, assembly, AI model training and commissioning support in-house, giving customers one accountable team from sample review to handover.",
+    highlights: [
+      ["R&D and assembly", "In-house facility in Langfang, Hebei, China"],
+      ["AI model workflow", "On-site sample capture, annotation, training and validation"],
+      ["Field support", "Installation, commissioning and operator training"],
+    ],
+    intro: [
+      "KMAT's manufacturing approach is built around real-material validation. Cameras capture customer samples, good and defective pieces are labeled, and the resulting training set is used to iterate the vision model for the specific application.",
+      "The same team supports commissioning and handover training, so the operating standard agreed during sample validation carries through to production.",
+    ],
+    sections: [
+      {
+        id: "facility",
+        title: "Inside the facility",
+        paragraphs: [
+          "The Langfang facility supports machine assembly, testing, hardware inspection and export preparation.",
+        ],
+        bullets: [
+          "In-house manufacturing and assembly",
+          "Sample capture and AI image annotation",
+          "Machine commissioning and operator training",
+          "Export packing and preparation",
+        ],
+      },
+      {
+        id: "quality-control",
+        title: "Quality control and after-sales support",
+        paragraphs: [
+          "KMAT provides installation and commissioning, operation guidance, troubleshooting and maintenance support. Acceptance criteria are agreed with each customer before release.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can customers visit the KMAT factory?",
+        a: "Contact the KMAT sales team to arrange a visit and confirm the material samples you would like to review during the trip.",
+      },
+      {
+        q: "Does KMAT build the sorting model for each material?",
+        a: "Yes. The model is built and refined from representative customer samples and the defect classes agreed for the application.",
+      },
+    ],
+    related: ["about", "certifications", "products", "contact"],
+  },
+  {
+    path: "/certifications/",
+    title: "KMAT Certifications, Patents & Quality Standards",
+    description:
+      "Review KMAT certifications held by Langfang Qianmu Technology Co., Ltd., including ISO 9001, ISO 14001, ISO 45001, CE, high-tech enterprise status and patents.",
+    h1: "Certifications, Patents & Quality Standards",
+    shortTitle: "Certifications",
+    eyebrow: "Trust & compliance",
+    image: "/assets/certs/cert_iso9001.jpg",
+    imageAlt: "ISO 9001 quality management certificate",
+    lede:
+      "Certificates and patents are issued to Langfang Qianmu Technology Co., Ltd., the legal entity behind the KMAT export brand.",
+    highlights: [
+      ["Management systems", "ISO 9001, ISO 14001, ISO 45001"],
+      ["Product compliance", "CE Conformity Declaration"],
+      ["Innovation", "National High-Tech Enterprise, patents and software copyright"],
+    ],
+    intro: [
+      "KMAT documents its quality, environmental and occupational safety management systems, product conformity and proprietary sorting technology. Copies of certificates can be provided during commercial review.",
+    ],
+    sections: [
+      {
+        id: "certificates",
+        title: "Certifications and recognition",
+        paragraphs: [
+          "The following credentials are held by Langfang Qianmu Technology Co., Ltd.",
+        ],
+        bullets: [
+          "ISO 9001 Quality Management System",
+          "ISO 14001 Environmental Management System",
+          "ISO 45001 Occupational Health & Safety Management System",
+          "CE Conformity Declaration",
+          "National High-Tech Enterprise",
+          "Hebei Sci-Tech SME and Hebei Innovative SME",
+          "Registered Trademark Certificate",
+        ],
+      },
+      {
+        id: "ip",
+        title: "Patents and software copyright",
+        paragraphs: [
+          "Utility-model patents cover sorting mechanisms, conveyors and detection assemblies. KMAT also holds software copyright for its AI Auto-Training System V1.0.",
+        ],
+      },
+      {
+        id: "verification",
+        title: "Document verification",
+        paragraphs: [
+          "For tenders, distributor onboarding or regulatory review, request the current certificate package directly from sales@kmatvision.com.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Who holds the ISO and CE certificates?",
+        a: "Certificates are issued to Langfang Qianmu Technology Co., Ltd. KMAT is the company's export brand.",
+      },
+      {
+        q: "Can I receive copies of the certificates?",
+        a: "Yes. Email sales@kmatvision.com with your company details and the documents required for your review.",
+      },
+    ],
+    related: ["about", "factory", "products/optical-color-sorter", "contact"],
+  },
+  {
+    path: "/contact/",
+    title: "Contact KMAT | Optical Sorter Quote & Sample Test",
+    description:
+      "Contact KMAT for an AI optical sorting machine quote, material sample test, factory visit or regional partnership inquiry. Email sales@kmatvision.com.",
+    h1: "Contact KMAT · Quote & Sample Test",
+    shortTitle: "Contact",
+    eyebrow: "Get in touch",
+    image: "/assets/korea/hero_shot_white.jpg",
+    imageAlt: "KMAT AI optical sorting machine",
+    lede:
+      "Tell us what you need to sort and share representative samples or line details. KMAT will recommend a configuration and next validation step.",
+    highlights: [
+      ["Email", "sales@kmatvision.com"],
+      ["WhatsApp / WeChat", "+86 188 7501 8254"],
+      ["Thailand office", "+66 064 483 2026"],
+    ],
+    intro: [
+      "Use the inquiry form on the homepage or contact the sales team directly. For the fastest recommendation, describe the product, target output grades, defects or foreign material, approximate capacity and destination port.",
+    ],
+    sections: [
+      {
+        id: "sample-test",
+        title: "How to prepare a material sample test",
+        paragraphs: [
+          "A useful sample package includes conforming product from normal production lots plus examples of every defect and foreign-material class that must be removed.",
+        ],
+        bullets: [
+          "Good product from each expected grade or recipe",
+          "Typical rejects, borderline pieces and foreign contaminants",
+          "Photos or a short video of the current feeding and discharge points",
+          "Target throughput, acceptance criteria, destination port and timeline",
+        ],
+      },
+      {
+        id: "offices",
+        title: "Offices",
+        paragraphs: [
+          "Headquarters: Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China.",
+          "Thailand office: 139/9 Moo 6, Krathum Baen District, Samut Sakhon 74110, Thailand.",
+        ],
+      },
+      {
+        id: "official-channels",
+        title: "Official channels",
+        paragraphs: [
+          "YouTube @kmat.vision · Facebook KMAT Vision Sorting · Instagram @kmat.vision · TikTok @kmatvision · X @kmatvision · Telegram @kmatvision.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How do I get a quote for an optical sorting machine?",
+        a: "Send your material description, sample details, target output classes, capacity and destination port to sales@kmatvision.com or submit the homepage inquiry form.",
+      },
+      {
+        q: "Can KMAT test material that is not listed on the website?",
+        a: "Yes. New materials are reviewed from representative samples before a configuration is recommended.",
+      },
+    ],
+    related: ["about", "products/optical-color-sorter", "applications", "videos", "factory"],
+  },
+];
+
 for (const page of products) {
   page.schemaProduct = page.slug === "optical-color-sorter" ? "KMAT AI optical and color sorter machine" : `KMAT ${page.shortTitle}`;
 }
@@ -1899,7 +2383,28 @@ for (const page of applications) {
 }
 
 await mkdir(path.join(ROOT, "videos"), { recursive: true });
+await rm(path.join(ROOT, "videos"), { recursive: true, force: true });
+await mkdir(path.join(ROOT, "videos"), { recursive: true });
 await writeFile(path.join(ROOT, "videos/index.html"), renderVideosPage(), "utf8");
+
+for (const page of companyPages) {
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: page.shortTitle, path: page.path },
+  ];
+  const output = path.join(ROOT, page.path, "index.html");
+  await mkdir(path.dirname(output), { recursive: true });
+  await writeFile(output, renderGenericPage(page, page.path, crumbs), "utf8");
+}
+
+const videoDetailPaths = [];
+for (const video of videos) {
+  const pagePath = `/videos/${videoSlug(video)}/`;
+  const output = path.join(ROOT, pagePath, "index.html");
+  await mkdir(path.dirname(output), { recursive: true });
+  await writeFile(output, renderVideoDetailPage(video), "utf8");
+  videoDetailPaths.push(pagePath);
+}
 
 const staticPages = [
   "/",
@@ -1909,7 +2414,9 @@ const staticPages = [
   ...hubPages.map((page) => page.path),
   ...products.map((page) => page.path),
   ...applications.map((page) => page.path),
+  ...companyPages.map((page) => page.path),
   "/videos/",
+  ...videoDetailPaths,
 ];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
