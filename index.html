@@ -10,18 +10,24 @@
 <link rel="icon" type="image/png" href="assets/logo-kmat-HD.png">
 <link rel="apple-touch-icon" href="assets/logo-kmat-HD.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KMAT">
 <meta property="og:url" content="https://www.kmatvision.com/">
 <meta property="og:title" content="KMAT · AI Visual Sorting Specialist">
 <meta property="og:description" content="KMAT designs and manufactures AI optical sorters and graders that remove foreign material and grade by quality for food and industry.">
 <meta property="og:image" content="https://www.kmatvision.com/assets/korea/hero_shot_white.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="KMAT AI optical sorting machine">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@kmatvision">
 <meta name="twitter:title" content="KMAT · AI Visual Sorting Specialist">
 <meta name="twitter:description" content="AI optical sorters and graders for food and industry.">
 <meta name="twitter:image" content="https://www.kmatvision.com/assets/korea/hero_shot_white.jpg">
+<meta name="twitter:image:alt" content="KMAT AI optical sorting machine">
 <link rel="preload" as="image" href="assets/korea/hero_shot_white.jpg">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=Noto+Sans+KR:wght@400;600;700&amp;family=Noto+Sans+Thai:wght@400;600;700&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap">
 <style>
   :root{
     --bg:#FFFFFF; --deep:#F5F5F7; --navy:#ECECEF; --panel:#FFFFFF; --panel-2:#F5F5F7;
@@ -79,7 +85,13 @@
   .nav-cta{background:var(--teal);color:#fff!important;padding:10px 20px!important;border-radius:12px}
   .nav-cta:hover{background:var(--teal-d);border-bottom-color:var(--teal-d)!important}
   .f-error{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:rgba(176,58,58,.10);border:1px solid rgba(176,58,58,.35);color:#B03A3A;font-size:13px}
+  .f-success{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:rgba(20,126,105,.10);border:1px solid rgba(20,126,105,.35);color:#0E6C5B;font-size:13px}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .consent{display:flex;gap:9px;align-items:flex-start;margin:4px 0 16px;color:var(--muted);font-size:12px;line-height:1.55;letter-spacing:0}
+  .consent input{flex:0 0 auto;width:16px;height:16px;min-height:0;margin-top:2px;accent-color:var(--teal)}
+  .consent a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
   .f input.err,.f select.err,.f textarea.err{border-color:#B03A3A!important}
+  .btn:disabled{opacity:.6;cursor:wait}
 
   .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#FFFFFF 0%,#F5F5F7 60%,#ECEFF3 100%);color:var(--text)}
   .hero .bg{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:center;opacity:.32;mask-image:linear-gradient(90deg,transparent 0%,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
@@ -485,12 +497,32 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://www.kmatvision.com/#organization",
   "name": "KMAT",
+  "alternateName": ["KMAT Vision", "KMAT Sorting", "Langfang Qianmu Technology"],
   "legalName": "Langfang Qianmu Technology Co., Ltd.",
+  "description": "Manufacturer of AI optical sorters and graders for food and industrial materials.",
   "url": "https://www.kmatvision.com/",
   "logo": "https://www.kmatvision.com/assets/logo-kmat-HD.png",
-  "email": ["Davwill@foxmail.com", "orzwill@gmail.com"],
-  "telephone": ["+86 188 7501 8254"],
+  "email": "sales@kmatvision.com",
+  "telephone": "+86 188 7501 8254",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "sales@kmatvision.com",
+      "telephone": "+86 188 7501 8254",
+      "availableLanguage": ["English", "Chinese", "Thai"],
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+66 064 483 2026",
+      "availableLanguage": ["English", "Thai"],
+      "areaServed": "TH"
+    }
+  ],
   "sameAs": ["https://www.youtube.com/@kmat.vision", "https://x.com/kmatvision", "https://www.instagram.com/kmat.vision/", "https://t.me/kmatvision", "https://www.facebook.com/profile.php?id=61598033083511", "https://www.tiktok.com/@kmatvision"],
   "address": [
     {
@@ -519,9 +551,7 @@
   <div class="topbar-in">
     <div class="contacts">
       <a href="tel:+8618875018254"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1L6.6 10.8z"/></svg></span><span class="en">+86 188 7501 8254</span><span class="zh">+86 188 7501 8254（中国）</span><span class="ko">+86 188 7501 8254 (중국)</span><span class="th">+86 188 7501 8254 (จีน)</span></a>
-      <a href="mailto:Davwill@foxmail.com"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="en">Davwill@foxmail.com</span><span class="zh">Davwill@foxmail.com</span><span class="ko">Davwill@foxmail.com</span><span class="th">Davwill@foxmail.com</span></a>
-      <a href="mailto:orzwill@gmail.com"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="en">orzwill@gmail.com</span><span class="zh">orzwill@gmail.com</span><span class="ko">orzwill@gmail.com</span><span class="th">orzwill@gmail.com</span></a>
-      <a class="legacy-pill" href="https://www.kmsortex.com" target="_blank" rel="noopener" title="This website is retired and no longer maintained. The current KMAT website is https://www.kmatvision.com/."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span class="en">Retired — kmatvision.com is current</span><span class="zh">已停用 · 本站 kmatvision.com 为现行官网</span><span class="ko">사용 중단 — kmatvision.com이 현재 사이트</span><span class="th">เลิกใช้แล้ว — kmatvision.com คือเว็บปัจจุบัน</span></a>
+      <a href="mailto:sales@kmatvision.com"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span>sales@kmatvision.com</span></a>
     </div>
     <div class="topbar-right">
       <div class="socials">
@@ -1485,7 +1515,7 @@
       </div>
 
       <div class="c-row"><b><span class="en">WhatsApp / WeChat</span><span class="zh">微信 / WhatsApp</span><span class="ko">WhatsApp / WeChat</span><span class="th">WhatsApp / WeChat</span></b><a href="https://wa.me/8618875018254" target="_blank" rel="noopener">+86 188 7501 8254</a></div>
-      <div class="c-row"><b><span class="en">Email</span><span class="zh">邮箱</span><span class="ko">이메일</span><span class="th">อีเมล</span></b><span class="c-mails"><a href="mailto:Davwill@foxmail.com">Davwill@foxmail.com</a><span class="c-sep">·</span><a href="mailto:orzwill@gmail.com">orzwill@gmail.com</a></span></div>
+      <div class="c-row"><b><span class="en">Email</span><span class="zh">邮箱</span><span class="ko">이메일</span><span class="th">อีเมล</span></b><a href="mailto:sales@kmatvision.com">sales@kmatvision.com</a></div>
       <div class="c-row"><b><span class="en">YouTube</span><span class="zh">YouTube</span><span class="ko">유튜브</span><span class="th">YouTube</span></b><a href="https://www.youtube.com/@kmat.vision" target="_blank" rel="noopener">@kmat.vision</a></div>
       <div class="c-row"><b><span class="en">X (Twitter)</span><span class="zh">X（推特）</span><span class="ko">X (트위터)</span><span class="th">X (Twitter)</span></b><a href="https://x.com/kmatvision" target="_blank" rel="noopener">@kmatvision</a></div>
       <div class="c-row"><b><span class="en">Instagram</span><span class="zh">Instagram</span><span class="ko">인스타그램</span><span class="th">Instagram</span></b><a href="https://www.instagram.com/kmat.vision/" target="_blank" rel="noopener">@kmat.vision</a></div>
@@ -1515,13 +1545,15 @@
 
     <form class="inq" id="inqForm" onsubmit="return sendInquiry(event)">
       <h3><span class="en">Quick inquiry</span><span class="zh">快速询盘</span><span class="ko">빠른 문의</span><span class="th">สอบถามด่วน</span></h3>
-      <div class="hint"><span class="en">Your email app opens with a ready-to-send draft to Davwill@foxmail.com.</span><span class="zh">填好后将打开邮箱，生成发给 Davwill@foxmail.com 的草稿。</span><span class="ko">작성하면 이메일 앱이 열리고 Davwill@foxmail.com 로 보낼 초안이 생성됩니다.</span><span class="th">ระบบจะเปิดอีเมลและสร้างฉบับร่างถึง Davwill@foxmail.com</span></div>
-      <div id="fError" class="f-error" hidden></div>
+      <div class="hint"><span class="en">Submitting sends this inquiry directly to our sales team.</span><span class="zh">提交后，询盘会直接发送至销售团队。</span><span class="ko">제출하시면 영업팀으로 문의가 바로 전송됩니다.</span><span class="th">เมื่อส่งแล้ว ข้อสอบถามจะถูกส่งถึงทีมขายโดยตรง</span></div>
+      <div id="fError" class="f-error" role="alert" aria-live="polite" tabindex="-1" hidden></div>
+      <div id="fSuccess" class="f-success" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      <div class="hp" aria-hidden="true"><label for="fWebsite">Website</label><input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="f-row">
         <div class="f"><label for="fName"><span class="en">Your name</span><span class="zh">您的姓名</span><span class="ko">성함</span><span class="th">ชื่อของท่าน</span></label><input id="fName" autocomplete="name" required></div>
         <div class="f"><label for="fCo"><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="fCo" autocomplete="organization"></div>
       </div>
-      <div class="f"><label for="fContact"><span class="en">Email / WhatsApp</span><span class="zh">邮箱 / WhatsApp</span><span class="ko">이메일 / WhatsApp</span><span class="th">อีเมล / WhatsApp</span></label><input id="fContact" autocomplete="email" required></div>
+      <div class="f"><label for="fContact"><span class="en">Email / WhatsApp</span><span class="zh">邮箱 / WhatsApp</span><span class="ko">이메일 / WhatsApp</span><span class="th">อีเมล / WhatsApp</span></label><input id="fContact" autocomplete="off" required></div>
       <div class="f"><label for="fRole"><span class="en">Partnership type</span><span class="zh">合作意向类型</span><span class="ko">협력 유형</span><span class="th">ประเภทความร่วมมือ</span></label>
         <select id="fRole">
           <option data-en="Regional exclusive partner" data-zh="区域独家代理" data-ko="지역 독점 파트너" data-th="พันธมิตรเฉพาะภูมิภาค">Regional exclusive partner</option>
@@ -1545,7 +1577,8 @@
       </div>
       <div class="f"><label for="fRegion"><span class="en">Region / country</span><span class="zh">所在地区 / 国家</span><span class="ko">지역 / 국가</span><span class="th">ภูมิภาค / ประเทศ</span></label><input id="fRegion" autocomplete="address-level1" placeholder="e.g. Thailand / South Korea / Vietnam / Middle East"></div>
       <div class="f"><label for="fMsg"><span class="en">What do you need?</span><span class="zh">具体需求</span><span class="ko">문의 내용</span><span class="th">รายละเอียดที่ต้องการ</span></label><textarea id="fMsg" autocomplete="off" placeholder="Material, capacity, quantity, target date…"></textarea></div>
-      <button class="btn btn-teal" type="submit"><span class="en">Open email draft</span><span class="zh">生成邮件草稿</span><span class="ko">이메일 초안 열기</span><span class="th">สร้างฉบับร่างอีเมล</span> →</button>
+      <label class="consent" for="fPrivacy"><input id="fPrivacy" type="checkbox" required><span><span class="en">I agree to KMAT's <a href="/privacy.html" target="_blank">Privacy Policy</a> and consent to being contacted about this inquiry.</span><span class="zh">我已阅读并同意 KMAT 的<a href="/privacy.html" target="_blank">隐私政策</a>，同意贵司就本次询盘与我联系。</span><span class="ko">KMAT의 <a href="/privacy.html" target="_blank">개인정보 처리방침</a>에 동의하며, 본 문의와 관련하여 연락받는 것에 동의합니다.</span><span class="th">ฉันยอมรับ<a href="/privacy.html" target="_blank">นโยบายความเป็นส่วนตัว</a>ของ KMAT และยินยอมให้ติดต่อกลับเกี่ยวกับคำขอครั้งนี้</span></span></label>
+      <button class="btn btn-teal" type="submit"><span class="en">Send inquiry</span><span class="zh">提交询盘</span><span class="ko">문의 보내기</span><span class="th">ส่งข้อสอบถาม</span> →</button>
     </form>
   </div>
 </section>
@@ -1561,6 +1594,7 @@
         <a href="#partners"><span class="en">Partners</span><span class="zh">合作招商</span><span class="ko">파트너</span><span class="th">พันธมิตร</span></a>
         <a href="#service"><span class="en">Service</span><span class="zh">服务</span><span class="ko">서비스</span><span class="th">บริการ</span></a>
         <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span><span class="ko">문의</span><span class="th">ติดต่อ</span></a>
+        <a href="/privacy.html"><span class="en">Privacy</span><span class="zh">隐私政策</span><span class="ko">개인정보</span><span class="th">ความเป็นส่วนตัว</span></a>
       </div>
     </div>
     <div class="f-social">
@@ -1571,13 +1605,11 @@
       <a href="https://t.me/kmatvision" target="_blank" rel="noopener"><span class="en">Telegram</span><span class="zh">Telegram</span><span class="ko">텔레그램</span><span class="th">Telegram</span></a>
       <a href="https://www.facebook.com/profile.php?id=61598033083511" target="_blank" rel="noopener"><span class="en">Facebook</span><span class="zh">Facebook</span><span class="ko">페이스북</span><span class="th">Facebook</span></a>
       <a href="https://wa.me/8618875018254" target="_blank" rel="noopener">WhatsApp / WeChat</a>
-      <a href="mailto:Davwill@foxmail.com">Davwill@foxmail.com</a>
-      <a href="mailto:orzwill@gmail.com">orzwill@gmail.com</a>
-      <a class="legacy-pill" href="https://www.kmsortex.com" target="_blank" rel="noopener" title="This website is retired and no longer maintained. The current KMAT website is https://www.kmatvision.com/."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span class="en">Legacy site (retired) — kmatvision.com is the current website</span><span class="zh">旧网站（已停用）— 本站 kmatvision.com 为现行官网</span><span class="ko">이전 사이트 (사용 중단) — kmatvision.com이 현재 공식 사이트</span><span class="th">เว็บไซต์เดิม (เลิกใช้แล้ว) — kmatvision.com คือเว็บปัจจุบัน</span></a>
+      <a href="mailto:sales@kmatvision.com">sales@kmatvision.com</a>
     </div>
     <div class="f-bot">
-      <div>© 2026 KMAT · AI Visual Sorting · Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China</div>
-      <div>Davwill@foxmail.com · orzwill@gmail.com · +86 188 7501 8254</div>
+      <div>© 2027 KMAT · AI Visual Sorting · Building #3, 29 Ruixue Road, Anci District, Langfang, Hebei, China</div>
+      <div>sales@kmatvision.com · +86 188 7501 8254</div>
     </div>
   </div>
 </footer>
@@ -1598,7 +1630,13 @@ function setLang(l){
   });
   try{localStorage.setItem('dy_lang',l);}catch(e){}
 }
-(function(){try{var s=localStorage.getItem('dy_lang');if(s)setLang(s);}catch(e){}})();
+(function(){
+  var allowed=['en','zh','ko','th'];
+  var s='';
+  try{s=new URLSearchParams(window.location.search).get('lang')||'';}catch(e){}
+  if(!allowed.includes(s)){try{s=localStorage.getItem('dy_lang')||'';}catch(e){}}
+  if(allowed.includes(s))setLang(s);
+})();
 
 (function(){
   var t=document.getElementById('navToggle'),n=document.getElementById('navLinks');
@@ -1636,30 +1674,72 @@ function setLang(l){
   on();
 })();
 
-function sendInquiry(ev){
+async function sendInquiry(ev){
   ev.preventDefault();
   var l=document.body.dataset.lang;
   var v=function(id){return (document.getElementById(id).value||'').trim();};
   var err=document.getElementById('fError');
+  var ok=document.getElementById('fSuccess');
   var mark=function(id,on){document.getElementById(id).classList.toggle('err',on);};
-  var name=v('fName'),contact=v('fContact');
-  var miss=!name||!contact;
+  var name=v('fName'),contact=v('fContact'),privacy=document.getElementById('fPrivacy').checked;
+  var miss=!name||!contact||!privacy;
   mark('fName',!name);mark('fContact',!contact);
+  ok.hidden=true;
   if(miss){
-    var em={zh:'请填写姓名与联系方式（邮箱 / WhatsApp），以便我们与您联系。',ko:'성함과 연락처(이메일/WhatsApp)를 입력해 주세요.',th:'กรุณากรอกชื่อและช่องทางติดต่อ (อีเมล/WhatsApp) เพื่อให้เราติดต่อกลับได้'};
-    err.textContent=(l==='zh'?em.zh:l==='ko'?em.ko:l==='th'?em.th:'Please fill in your name and contact (email / WhatsApp) so we can reach you.');
+    var em={
+      zh:'请填写姓名、联系方式并勾选隐私政策同意项。',
+      ko:'성함과 연락처를 입력하고 개인정보 처리방침에 동의해 주세요.',
+      th:'กรุณากรอกชื่อและช่องทางติดต่อ และยอมรับนโยบายความเป็นส่วนตัว',
+      en:'Please enter your name and contact details and accept the Privacy Policy.'
+    };
+    err.textContent=em[l]||em.en;
     err.hidden=false;
+    document.getElementById(!name?'fName':!contact?'fContact':'fPrivacy').focus();
     return false;
   }
+  if(v('fWebsite'))return false;
   err.hidden=true;
   var line=document.getElementById('fLine');
   var li=line.options[line.selectedIndex].text;
   var role=document.getElementById('fRole');
   var ri=role.options[role.selectedIndex].text;
-  var subj=(l==='zh'?'询盘：':l==='ko'?'문의:':l==='th'?'สอบถาม:':'Inquiry: ')+ri+(li?' | '+li:'')+(v('fPort')?' | '+v('fPort'):'');
-  var labels={zh:['姓名：','公司：','联系方式：','合作意向：','产品线：','目的港：','地区/国家：','需求：'],ko:['성함:','회사:','연락처:','협력 유형:','제품:','목적항:','지역/국가:','문의 내용:'],th:['ชื่อ:','บริษัท:','ช่องทางติดต่อ:','ประเภทความร่วมมือ:','ผลิตภัณฑ์:','ท่าเรือ:','ภูมิภาค/ประเทศ:','รายละเอียด:'],en:['Name: ','Company: ','Contact: ','Partnership type: ','Product line: ','Destination port: ','Region / country: ','Requirement: ']}[l];
-  var rows=[labels[0]+v('fName'),labels[1]+v('fCo'),labels[2]+v('fContact'),labels[3]+ri,labels[4]+li,labels[5]+v('fPort'),labels[6]+v('fRegion'),labels[7]+v('fMsg')];
-  window.location.href='mailto:Davwill@foxmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(rows.join('\n'));
+  var btn=ev.submitter||document.querySelector('#inqForm button[type="submit"]');
+  btn.disabled=true;btn.setAttribute('aria-busy','true');
+  try{
+    var res=await fetch('https://contact.kmatvision.com/api/contact',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        type:'general',language:l,name:name,company:v('fCo'),contact:contact,
+        partnerType:ri,productLine:li,destinationPort:v('fPort'),region:v('fRegion'),
+        message:v('fMsg'),website:v('fWebsite'),
+        source:(window.location.origin+window.location.pathname)
+      })
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    var success={
+      zh:'询盘已送达，感谢您联系我们。销售团队将在 1 个工作日内回复。',
+      ko:'문의가 정상적으로 전송되었습니다. 영업팀이 영업일 기준 1일 이내에 답변드리겠습니다.',
+      th:'ส่งข้อสอบถามเรียบร้อยแล้ว ทีมขายจะติดต่อกลับภายใน 1 วันทำการ',
+      en:'Your inquiry was sent successfully. Our sales team will reply within one business day.'
+    };
+    ok.textContent=success[l]||success.en;
+    ok.hidden=false;
+    document.getElementById('inqForm').reset();
+    ok.focus();
+  }catch(e){
+    var fail={
+      zh:'暂时无法发送。请稍后重试，或直接发送邮件至 sales@kmatvision.com。',
+      ko:'전송하지 못했습니다. 잠시 후 다시 시도하시거나 sales@kmatvision.com 으로 이메일을 보내주세요.',
+      th:'ยังไม่สามารถส่งได้ กรุณาลองใหม่อีกครั้งหรืออีเมลไปที่ sales@kmatvision.com',
+      en:'We could not send this inquiry. Please try again or email sales@kmatvision.com.'
+    };
+    err.textContent=fail[l]||fail.en;
+    err.hidden=false;
+    err.focus();
+  }finally{
+    btn.disabled=false;btn.removeAttribute('aria-busy');
+  }
   return false;
 }
 
@@ -1803,8 +1883,11 @@ function sendInquiry(ev){
     '<div class="gate-modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">'+
       '<button class="gate-close" id="gateClose" aria-label="Close">×</button>'+
       '<h3 id="gateTitle"><span class="en">Watch the footage</span><span class="zh">查看演示视频</span><span class="ko">영상 시청하기</span><span class="th">ดูวิดีโอ</span></h3>'+
-      '<div class="gate-note"><span class="en">This footage is confidential reference material. Please provide your business details below; we grant access right after submission and use your details only for follow-up.</span><span class="zh">以下视频属于客户案例与实测参考资料，受数据保密保护。请填写业务信息，提交后我们将立即为您开通观看权限，信息仅用于业务对接。</span><span class="ko">해당 영상은 기밀 참고 자료입니다. 업무 정보를 입력해 주시면 제출 즉시 접근 권한을 드리고, 입력하신 정보는 후속 협의에만 사용합니다.</span><span class="th">วิดีโอเหล่านี้เป็นข้อมูลอ้างอิงที่เป็นความลับ กรุณากรอกข้อมูลธุรกิจ หลังส่งแล้วเราจะเปิดสิทธิ์ทันที และใช้ข้อมูลเพื่อติดต่อประสานงานเท่านั้น</span></div>'+
+      '<div class="gate-note"><span class="en">Please share your business details to watch this demo. We use them only to respond to your inquiry; the videos are hosted on YouTube.</span><span class="zh">请填写业务信息后观看演示。信息仅用于本次业务联系，视频托管于 YouTube。</span><span class="ko">데모 영상을 보시려면 업무 정보를 입력해 주세요. 입력하신 정보는 이번 문의 응대에만 사용하며 영상은 YouTube에 호스팅됩니다.</span><span class="th">กรุณากรอกข้อมูลธุรกิจเพื่อชมเดโม เราใช้ข้อมูลนี้เพื่อตอบกลับคำขอครั้งนี้เท่านั้น และวิดีโอโฮสต์อยู่บน YouTube</span></div>'+
       '<form id="gateForm" onsubmit="return submitGate(event)">'+
+        '<div id="gError" class="f-error" role="alert" aria-live="polite" tabindex="-1" hidden></div>'+
+        '<div id="gSuccess" class="f-success" role="status" aria-live="polite" tabindex="-1" hidden></div>'+
+        '<div class="hp" aria-hidden="true"><label for="gWebsite">Website</label><input id="gWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>'+
         '<div class="f-row">'+
           '<div class="f"><label for="gName"><span class="en">Name</span><span class="zh">姓名</span><span class="ko">성함</span><span class="th">ชื่อ</span></label><input id="gName" autocomplete="name" required></div>'+
           '<div class="f"><label for="gCo"><span class="en">Company</span><span class="zh">公司</span><span class="ko">회사</span><span class="th">บริษัท</span></label><input id="gCo" autocomplete="organization" required></div>'+
@@ -1827,9 +1910,10 @@ function sendInquiry(ev){
               '<option data-en="Distributor" data-zh="经销商" data-ko="유통업체" data-th="ผู้จัดจำหน่าย">Distributor</option>'+
             '</select></div>'+
         '</div>'+
+        '<label class="consent" for="gPrivacy"><input id="gPrivacy" type="checkbox" required><span><span class="en">I agree to KMAT\'s <a href="/privacy.html" target="_blank">Privacy Policy</a> and consent to being contacted about this request.</span><span class="zh">我已阅读并同意 KMAT 的<a href="/privacy.html" target="_blank">隐私政策</a>，同意贵司就本次申请与我联系。</span><span class="ko">KMAT의 <a href="/privacy.html" target="_blank">개인정보 처리방침</a>에 동의하며, 본 요청과 관련하여 연락받는 것에 동의합니다.</span><span class="th">ฉันยอมรับ<a href="/privacy.html" target="_blank">นโยบายความเป็นส่วนตัว</a>ของ KMAT และยินยอมให้ติดต่อกลับเกี่ยวกับคำขอครั้งนี้</span></span></label>'+
         '<div class="gate-actions">'+
           '<button class="btn btn-ghost" type="button" id="gateCancel"><span class="en">Cancel</span><span class="zh">取消</span><span class="ko">취소</span><span class="th">ยกเลิก</span></button>'+
-          '<button class="btn btn-teal" type="submit"><span class="en">Request access</span><span class="zh">申请开通</span><span class="ko">접근 요청</span><span class="th">ขอสิทธิ์ดู</span></button>'+
+          '<button class="btn btn-teal" type="submit"><span class="en">Send request</span><span class="zh">提交申请</span><span class="ko">요청 보내기</span><span class="th">ส่งคำขอ</span></button>'+
         '</div>'+
       '</form>'+
     '</div>';
@@ -1850,7 +1934,12 @@ function sendInquiry(ev){
     if(!ct||!pt)return;
     pt.disabled=(ct.selectedIndex===0);
   }
-  function openGate(vid){currentVid=vid;refreshOptions();syncPtype();overlay.classList.add('open');document.body.style.overflow='hidden';}
+  function openGate(vid){
+    currentVid=vid;refreshOptions();syncPtype();
+    var err=document.getElementById('gError'),ok=document.getElementById('gSuccess');
+    if(err)err.hidden=true;if(ok)ok.hidden=true;
+    overlay.classList.add('open');document.body.style.overflow='hidden';
+  }
   function closeGate(){overlay.classList.remove('open');document.body.style.overflow='';}
   document.getElementById('gateClose').addEventListener('click',closeGate);
   document.getElementById('gateCancel').addEventListener('click',closeGate);
@@ -1894,31 +1983,65 @@ function sendInquiry(ev){
     if(p)openGate(p.dataset.vid);
   });
 
-  window.submitGate=function(ev){
+  window.submitGate=async function(ev){
     ev.preventDefault();
     var v=function(id){return (document.getElementById(id).value||'').trim();};
     var name=v('gName'),company=v('gCo'),country=v('gCountry'),email=v('gEmail');
-    if(!name||!company||!country||!email){return false;}
     var l=document.body.dataset.lang||'en';
+    var privacy=document.getElementById('gPrivacy').checked;
+    var err=document.getElementById('gError'),ok=document.getElementById('gSuccess');
+    ok.hidden=true;
+    if(!name||!company||!country||!email||!privacy){
+      var em={
+        zh:'请完整填写必填项并勾选隐私政策同意项。',
+        ko:'필수 항목을 모두 입력하고 개인정보 처리방침에 동의해 주세요.',
+        th:'กรุณากรอกข้อมูลที่จำเป็นให้ครบและยอมรับนโยบายความเป็นส่วนตัว',
+        en:'Please complete all required fields and accept the Privacy Policy.'
+      };
+      err.textContent=em[l]||em.en;err.hidden=false;
+      return false;
+    }
+    if(v('gWebsite'))return false;
+    err.hidden=true;
     var ctype=document.getElementById('gCtype').options[document.getElementById('gCtype').selectedIndex].text;
     var ptype=document.getElementById('gPtype').options[document.getElementById('gPtype').selectedIndex].text;
-    var subj='Video access request — '+(currentVid||'');
-    var rows=[
-      (l==='zh'?'姓名：':'Name: ')+name,
-      (l==='zh'?'公司：':'Company: ')+v('gCo'),
-      (l==='zh'?'国家：':'Country: ')+country,
-      (l==='zh'?'邮箱：':'Email: ')+email,
-      (l==='zh'?'电话/WhatsApp/社交：':'Phone / WhatsApp / social: ')+v('gContact'),
-      (l==='zh'?'客户类型：':'Customer type: ')+ctype,
-      (l==='zh'?'代理类型：':'Partner type: ')+(document.getElementById('gPtype').disabled?'—':ptype),
-      (l==='zh'?'视频 ID：':'Video ID: ')+(currentVid||'')
-    ];
-    window.location.href='mailto:Davwill@foxmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(rows.join('\n'));
-    unlocked[currentVid]=true;
-    try{sessionStorage.setItem(UNLOCK_KEY,JSON.stringify(unlocked));}catch(e){}
-    var cell=cells.find(function(c){return c.dataset.vid===currentVid;});
-    if(cell)injectFrame(cell);
-    closeGate();
+    var btn=ev.submitter||document.querySelector('#gateForm button[type="submit"]');
+    btn.disabled=true;btn.setAttribute('aria-busy','true');
+    try{
+      var res=await fetch('https://contact.kmatvision.com/api/contact',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          type:'video',language:l,name:name,company:company,country:country,email:email,
+          contact:v('gContact'),customerType:ctype,partnerType:document.getElementById('gPtype').disabled?'':ptype,
+          videoId:currentVid||'',website:v('gWebsite'),
+          source:(window.location.origin+window.location.pathname)
+        })
+      });
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      var success={
+        zh:'申请已提交，视频已为您打开。',
+        ko:'요청이 전송되었습니다. 영상을 열겠습니다.',
+        th:'ส่งคำขอแล้ว กำลังเปิดวิดีโอให้คุณ',
+        en:'Your request was sent. Opening the video now.'
+      };
+      ok.textContent=success[l]||success.en;ok.hidden=false;
+      unlocked[currentVid]=true;
+      try{sessionStorage.setItem(UNLOCK_KEY,JSON.stringify(unlocked));}catch(e){}
+      var cell=cells.find(function(c){return c.dataset.vid===currentVid;});
+      if(cell)injectFrame(cell);
+      setTimeout(closeGate,700);
+    }catch(e){
+      var fail={
+        zh:'暂时无法提交。请稍后重试，或直接联系 sales@kmatvision.com。',
+        ko:'요청을 전송하지 못했습니다. 잠시 후 다시 시도하거나 sales@kmatvision.com 으로 연락해 주세요.',
+        th:'ยังไม่สามารถส่งคำขอได้ กรุณาลองใหม่หรือติดต่อ sales@kmatvision.com',
+        en:'We could not send your request. Please try again or contact sales@kmatvision.com.'
+      };
+      err.textContent=fail[l]||fail.en;err.hidden=false;err.focus();
+    }finally{
+      btn.disabled=false;btn.removeAttribute('aria-busy');
+    }
     return false;
   };
 })();
