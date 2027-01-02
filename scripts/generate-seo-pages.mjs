@@ -1418,7 +1418,7 @@ function orgSchema() {
     legalName: "Langfang Qianmu Technology Co., Ltd.",
     url: `${ORIGIN}/`,
     logo: `${ORIGIN}/assets/logo-kmat-HD.png`,
-    email: "sales@kmatvision.com",
+    email: ["Davwill@foxmail.com", "orzwill@gmail.com"],
     telephone: "+86 188 7501 8254",
     sameAs: [
       "https://www.youtube.com/@kmat.vision",
