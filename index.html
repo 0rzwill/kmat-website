@@ -328,6 +328,13 @@
   .how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 24px}
   .how-step h5{font-size:14px;font-weight:600;color:var(--text)}
   .how-step p{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.5}
+  .how-points{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 24px 22px}
+  .how-point{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .how-point h6{font-size:13.5px;font-weight:600;color:var(--teal);display:flex;align-items:center;gap:8px}
+  .how-point h6 .pt-dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--teal)}
+  .how-point p{color:var(--muted);font-size:12.5px;margin-top:5px;line-height:1.5}
+  @media(max-width:760px){.how-points{grid-template-columns:1fr 1fr;padding:0 16px 18px}}
+  @media(max-width:480px){.how-points{grid-template-columns:1fr}}
   @media(max-width:760px){.how-steps{grid-template-columns:1fr}}
 
   /* HONOR WALL: facility-wide certificate wall photo */
@@ -750,6 +757,12 @@
         <div class="how-step"><h5><span class="en">Vision capture</span><span class="zh">视觉采集</span><span class="ko">비전 촬영</span><span class="th">เก็บภาพด้วยระบบภาพ</span></h5><p><span class="en">Product on the belt line is captured by the vision unit.</span><span class="zh">皮带线上的物料由视觉单元采集。</span><span class="ko">벨트 라인의 원료를 비전 유닛이 촬영합니다.</span><span class="th">ระบบภาพบันทึกวัตถุดิบบนสายพาน</span></p></div>
         <div class="how-step"><h5><span class="en">AI identification</span><span class="zh">AI 识别</span><span class="ko">AI 식별</span><span class="th">AI วิเคราะห์</span></h5><p><span class="en">The AI model flags quality issues and foreign material in real time.</span><span class="zh">AI 模型实时标记品质问题与异物。</span><span class="ko">AI 모델이 품질 문제와 이물을 실시간으로 식별합니다.</span><span class="th">โมเดล AI ระบุตำหนิและสิ่งแปลกปลอมแบบเรียลไทม์</span></p></div>
         <div class="how-step"><h5><span class="en">Ejection &amp; grading</span><span class="zh">剔除与分级</span><span class="ko">배제·등급 선별</span><span class="th">ตัดสินค้าและแบ่งเกรด</span></h5><p><span class="en">Out-of-grade and defective pieces are ejected; conforming product keeps flowing.</span><span class="zh">次品与不合格件被剔除，合格料继续流转。</span><span class="ko">하급·불량품은 배제되고 적합품은 계속 흘러갑니다.</span><span class="th">ชิ้นงานไม่ได้เกรดและเสียหายถูกตัดออก สินค้าที่ได้เกรดไหลต่อไป</span></p></div>
+      </div>
+      <div class="how-points">
+        <div class="how-point"><h6><span class="pt-dot"></span><span class="en">Continuous online scan</span><span class="zh">连续在线扫描</span><span class="ko">연속 온라인 스캔</span><span class="th">สแกนออนไลน์ต่อเนื่อง</span></h6><p><span class="en">Product passes continuously on the belt, piece by piece, with no stop for inspection.</span><span class="zh">物料随皮带连续通过，逐件成像，检测不停机。</span><span class="ko">벨트를 따라 원료가 연속 통과하며 한 조각씩 촬영하고 검사가 멈추지 않습니다.</span><span class="th">วัตถุดิบไหลผ่านสายพานต่อเนื่องทีละชิ้น ตรวจสอบโดยไม่หยุดสาย</span></p></div>
+        <div class="how-point"><h6><span class="pt-dot"></span><span class="en">Multi-angle vision</span><span class="zh">多视角视觉成像</span><span class="ko">다각도 비전</span><span class="th">ภาพหลายมุม</span></h6><p><span class="en">Multi-angle lighting captures color difference, surface defects and foreign material.</span><span class="zh">多角度光源捕捉色差、表面缺陷与异物。</span><span class="ko">다각도 조명이 색차·표면 결함·이물을 포착합니다.</span><span class="th">แสงหลายมุมจับภาพสี ตำหนิบนผิว และสิ่งแปลกปลอม</span></p></div>
+        <div class="how-point"><h6><span class="pt-dot"></span><span class="en">Real-time AI judgment</span><span class="zh">AI 实时判别</span><span class="ko">실시간 AI 판단</span><span class="th">AI ตัดสินเรียลไทม์</span></h6><p><span class="en">The model distinguishes conforming, defective and foreign items in real time.</span><span class="zh">AI 实时区分合格品、次品与异物。</span><span class="ko">AI가 적합품·불량품·이물을 실시간으로 구분합니다.</span><span class="th">AI แยกสินค้าได้เกรด ชิ้นเสีย และสิ่งแปลกปลอมแบบเรียลไทม์</span></p></div>
+        <div class="how-point"><h6><span class="pt-dot"></span><span class="en">Material-adaptable models</span><span class="zh">多物料建模适配</span><span class="ko">소재별 모델 학습</span><span class="th">ปรับโมเดลตามวัสดุ</span></h6><p><span class="en">Models can be trained separately for different food and industrial materials.</span><span class="zh">可针对不同食品与工业物料分别建模。</span><span class="ko">식품·공업 원료별로 모델을 따로 학습시킬 수 있습니다.</span><span class="th">ฝึกโมเดลแยกตามวัสดุอาหารและวัสดุอุตสาหกรรมได้</span></p></div>
       </div>
     </div>
   </div>
@@ -1408,6 +1421,8 @@
     </div>
     <ul class="honor-list">
       <li><span class="en">ISO 9001 Quality Management System</span><span class="zh">ISO 9001 质量管理体系认证</span><span class="ko">ISO 9001 품질경영시스템 인증</span><span class="th">ใบรับรองระบบบริหารคุณภาพ ISO 9001</span></li>
+      <li><span class="en">ISO 14001 Environmental Management System</span><span class="zh">ISO 14001 环境管理体系认证</span><span class="ko">ISO 14001 환경경영시스템 인증</span><span class="th">ใบรับรองระบบบริหารสิ่งแวดล้อม ISO 14001</span></li>
+      <li><span class="en">ISO 45001 Occupational Health &amp; Safety Management System</span><span class="zh">ISO 45001 职业健康安全管理体系认证</span><span class="ko">ISO 45001 직업보건안전관리시스템 인증</span><span class="th">ใบรับรองระบบบริหารอาชีวอนามัยและความปลอดภัย ISO 45001</span></li>
       <li><span class="en">CE Conformity Declaration</span><span class="zh">CE 符合性声明</span><span class="ko">CE 적합성 선언</span><span class="th">ใบรับรองความสอดคล้อง CE</span></li>
       <li><span class="en">National High-Tech Enterprise</span><span class="zh">国家高新技术企业</span><span class="ko">국가급 하이테크기업</span><span class="th">วิสาหกิจเทคโนโลยีชั้นสูงระดับชาติ</span></li>
       <li><span class="en">Hebei Sci-Tech SME</span><span class="zh">河北省科技型中小企业</span><span class="ko">허베이 과학기술 중소기업</span><span class="th">วิสาหกิจขนาดกลางและย่อมด้านวิทย์เทคโนโลยี มณฑลเหอเป่ย</span></li>
@@ -1419,6 +1434,8 @@
     <div class="cert-grid">
       <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_ce.jpg" alt="CE Declaration of Conformity"></div><div class="cert-cap"><h5>CE Declaration of Conformity</h5><p><span class="en">Machinery Directive</span><span class="zh">机械指令符合性声明</span><span class="ko">기계 지침 적합성 선언</span><span class="th">ประกาศความสอดคล้องตามคำสั่งเครื่องจักร</span></p></div></div>
       <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_iso9001.jpg" alt="ISO 9001 Quality Management Certificate"></div><div class="cert-cap"><h5>ISO 9001 Quality Management</h5><p><span class="en">Quality Management System</span><span class="zh">质量管理体系认证</span><span class="ko">품질경영시스템 인증</span><span class="th">ใบรับรองระบบบริหารคุณภาพ</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_iso14001.jpg" alt="ISO 14001 Environmental Management Certificate"></div><div class="cert-cap"><h5>ISO 14001 Environmental Management</h5><p><span class="en">Environmental Management System</span><span class="zh">环境管理体系认证</span><span class="ko">환경경영시스템 인증</span><span class="th">ระบบบริหารสิ่งแวดล้อม</span></p></div></div>
+      <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_iso45001.jpg" alt="ISO 45001 Occupational Health and Safety Certificate"></div><div class="cert-cap"><h5>ISO 45001 Health &amp; Safety</h5><p><span class="en">Occupational Health &amp; Safety Management</span><span class="zh">职业健康安全管理体系</span><span class="ko">직업보건안전관리시스템</span><span class="th">อาชีวอนามัยและความปลอดภัย</span></p></div></div>
       <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_hightech.jpg" alt="National High-Tech Enterprise Certificate"></div><div class="cert-cap"><h5>National High-Tech Enterprise</h5><p><span class="en">High-tech Enterprise Certificate</span><span class="zh">国家高新技术企业证书</span><span class="ko">국가급 하이테크기업 인증</span><span class="th">ใบรับรองวิสาหกิจเทคโนโลยีชั้นสูง</span></p></div></div>
       <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_hebei_sme_tech.jpg" alt="Hebei Sci-Tech SME certificate"></div><div class="cert-cap"><h5>Hebei Sci-Tech SME</h5><p><span class="en">Sci-Tech SME Certificate</span><span class="zh">河北省科技型中小企业</span><span class="ko">과학기술 중소기업</span><span class="th">วิสาหกิจวิทย์เทคโนโลยี</span></p></div></div>
       <div class="cert-card"><div class="cert-img"><img decoding="async" loading="lazy" src="assets/certs/cert_hebei_sme_innov.jpg" alt="Hebei Innovative SME certificate"></div><div class="cert-cap"><h5>Hebei Innovative SME</h5><p><span class="en">Innovative SME Certificate</span><span class="zh">河北省创新型中小企业</span><span class="ko">혁신형 중소기업</span><span class="th">วิสาหกิจเชิงนวัตกรรม</span></p></div></div>
