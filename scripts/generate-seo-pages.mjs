@@ -1419,13 +1419,13 @@ function orgSchema() {
     legalName: "Langfang Qianmu Technology Co., Ltd.",
     url: `${ORIGIN}/`,
     logo: `${ORIGIN}/assets/logo-kmat-HD.png`,
-    email: "sales@kmatvision.com",
-    telephone: "+8618875018254",
+    email: ["Davwill@foxmail.com", "orzwill@gmail.com"],
+    telephone: "+86 188 7501 8254",
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        email: "sales@kmatvision.com",
+        email: "Davwill@foxmail.com",
         telephone: "+8618875018254",
         availableLanguage: ["English", "Chinese", "Thai"],
         areaServed: "Worldwide",
@@ -2263,7 +2263,7 @@ const companyPages = [
         id: "verification",
         title: "Document verification",
         paragraphs: [
-          "For tenders, distributor onboarding or regulatory review, request the current certificate package directly from sales@kmatvision.com.",
+          "For tenders, distributor onboarding or regulatory review, request the current certificate package directly from Davwill@foxmail.com.",
         ],
       },
     ],
@@ -2274,7 +2274,7 @@ const companyPages = [
       },
       {
         q: "Can I receive copies of the certificates?",
-        a: "Yes. Email sales@kmatvision.com with your company details and the documents required for your review.",
+        a: "Yes. Email Davwill@foxmail.com with your company details and the documents required for your review.",
       },
     ],
     related: ["about", "factory", "products/optical-color-sorter", "contact"],
@@ -2283,7 +2283,7 @@ const companyPages = [
     path: "/contact/",
     title: "Contact KMAT | Optical Sorter Quote & Sample Test",
     description:
-      "Contact KMAT for an AI optical sorting machine quote, material sample test, factory visit or regional partnership inquiry. Email sales@kmatvision.com.",
+      "Contact KMAT for an AI optical sorting machine quote, material sample test, factory visit or regional partnership inquiry. Email Davwill@foxmail.com.",
     h1: "Contact KMAT · Quote & Sample Test",
     shortTitle: "Contact",
     eyebrow: "Get in touch",
@@ -2292,7 +2292,7 @@ const companyPages = [
     lede:
       "Tell us what you need to sort and share representative samples or line details. KMAT will recommend a configuration and next validation step.",
     highlights: [
-      ["Email", "sales@kmatvision.com"],
+      ["Email", "Davwill@foxmail.com"],
       ["WhatsApp / WeChat", "+86 188 7501 8254"],
       ["Thailand office", "+66 064 483 2026"],
     ],
@@ -2332,7 +2332,7 @@ const companyPages = [
     faqs: [
       {
         q: "How do I get a quote for an optical sorting machine?",
-        a: "Send your material description, sample details, target output classes, capacity and destination port to sales@kmatvision.com or submit the homepage inquiry form.",
+        a: "Send your material description, sample details, target output classes, capacity and destination port to Davwill@foxmail.com or submit the homepage inquiry form.",
       },
       {
         q: "Can KMAT test material that is not listed on the website?",
